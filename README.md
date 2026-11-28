@@ -11,7 +11,7 @@
 
 ## Slides
 
-[Apresentação (PDF)](assets/slides/apresentacao.pdf) · [roteiro de fala](assets/slides/roteiro.md) (10 min, divisão entre os 5 membros)
+[Apresentação (PDF)](assets/slides/apresentacao.pdf) (15 min, com demonstração ao vivo)
 
 ## Demonstração Executável
 
@@ -399,7 +399,7 @@ A explicação principal é a **distância entre as entidades**. No MACCROBAT, a
 
 *(% dos pares marcados como relação; calculado no notebook a partir de [`maccrobat_pairs.csv`](data/interim/maccrobat_pairs.csv) e [`predictions/maccrobat.csv`](data/processed/predictions/maccrobat.csv).)*
 
-Há também uma diferença de **convenção**. O MACCROBAT anota cada relação numa menção só, enquanto o guia do P2, usado no prompt, pergunta se a frase afirma a relação. Parte dos "falsos positivos" do LLM são pares que a frase relaciona, mas que o anotador não marcou. Além disso, o estilo do MACCROBAT é diferente do MultiCaRe de treino: há adjetivos anotados como sítio anatômico e "procedimentos" que são medidas.
+Há também uma diferença de **convenção**. O MACCROBAT anota cada relação numa menção só, enquanto o guia do P2, usado no prompt, pergunta se a frase afirma a relação. Parte dos "falsos positivos" do LLM são pares que a frase relaciona, mas que o anotador não marcou. Em exame–local isso pesa muito: nas 260 relações `PERFORMED_ON` do gabarito, exame e local estão a 2 tokens de distância na mediana (75% com até 3), e há 338 pares em que o LLM diz `PERFORMED_ON` e o P2 e o gabarito dizem `NONE`, como *"Physical examination revealed rebound tenderness and guarding over the abdomen"*, em que o anotador ligou *abdomen* ao sinal, e não ao exame. O ponto cego do P2 coincide com a convenção do MACCROBAT. Além disso, o estilo do MACCROBAT é diferente do MultiCaRe de treino: há adjetivos anotados como sítio anatômico e "procedimentos" que são medidas.
 
 Os estudantes exageram mais que o professor por dois motivos prováveis. Na LogReg, o `class_weight="balanced"` herdado do P2 dá pouco peso ao `NONE`, que nos rótulos do LLM é a classe mais comum (45%). No BiomedBERT, a mudança de estilo do MACCROBAT empurra o modelo para fora do que ele viu no treino: nos 500 pares separados do MultiCaRe ele concorda com o professor em 78%, mas no MACCROBAT marca relação em 88% dos pares em qualquer distância.
 

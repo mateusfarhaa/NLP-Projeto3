@@ -12,3 +12,6 @@ __pycache__/
 data/external/*
 !data/external/.gitkeep
 models/
+
+# roteiro de fala da apresentação (só local)
+assets/slides/roteiro.md

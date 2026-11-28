@@ -134,7 +134,7 @@
       <span class="tag">pipeline em até 8 h (levou ≈ 1,7 h)</span>
     </div>
   </div>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Ponto de partida · 2/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Ponto de partida · 2/15</span></footer>
 </section>
 
 <!-- ============================== 3. Método ============================== -->
@@ -150,7 +150,7 @@
     <div class="box"><b>Grafo</b>agregado em 3.482 casos</div><div class="arrow">→</div>
     <div class="box"><b>Aplicação</b>explorador + diagnóstico</div>
   </div>
-  <p class="tiny" style="margin:6px 0 8px">Avaliação (slide 5): <b>MACCROBAT</b> e silver do P2 → relações · <b>PrimeKG</b> → grafo · <b>MeSH</b> + <i>major_mesh_terms</i> da NLM → modo diagnóstico.</p>
+  <p class="tiny" style="margin:6px 0 8px">Avaliação (slide 6): <b>MACCROBAT</b> e silver do P2 → relações · <b>PrimeKG</b> → grafo · <b>MeSH</b> + <i>major_mesh_terms</i> da NLM → modo diagnóstico.</p>
   <div class="grid4" style="grid-template-columns:1.3fr 1.35fr 0.78fr 1.27fr;gap:14px;align-items:stretch">
     <div class="card">
       <h3><span class="num">1</span>Par de treino real</h3>
@@ -181,7 +181,7 @@
       <p class="small" style="font-size:15.5px;margin:8px 0 0"><b>P(<code>PERFORMED_ON</code>) = 0,98.</b> O par está entre os 500 separados: fora do treino dele. A LogReg do P3 também: 0,96.</p>
     </div>
   </div>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Método · 3/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Método · 3/15</span></footer>
 </section>
 
 <!-- ============================== 4. Professor ============================== -->
@@ -226,10 +226,58 @@
       </table>
     </div>
   </div>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Professor · 4/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Professor · 4/15</span></footer>
 </section>
 
-<!-- ============================== 5. Avaliação ============================== -->
+<!-- ============================== 5. Estudantes ============================== -->
+<section class="slide">
+  <div class="kicker">Os estudantes · destilação</div>
+  <h1>Dois estudantes imitam o professor e rotulam os 39.596 pares</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr 0.92fr;gap:18px;align-items:stretch">
+    <div class="card">
+      <h3><span class="num">1</span>LogReg do P2</h3>
+      <p class="small" style="font-size:16px;margin-bottom:10px">O melhor modelo do P2, <b>sem mudar nada</b>: só troca quem deu o rótulo de treino.</p>
+      <div class="pre" style="font-size:13.5px;margin-bottom:10px">TF-IDF de uni+bigramas
+  <span class="m">do trecho entre E1 e E2</span>
++ 3 palavras de cada lado
++ tipo do par, ordem, distância
+<span class="k">→ Regressão Logística</span>
+  <span class="m">class_weight="balanced"</span></div>
+      <p class="small" style="font-size:16px;margin-bottom:6px"><b>Treino:</b> 4 s na CPU.</p>
+      <p class="small" style="font-size:16px;margin:0;color:#92400e">Não vê a frase inteira: uma negação fora da janela passa despercebida.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span>BiomedBERT</h3>
+      <p class="small" style="font-size:16px;margin-bottom:10px">BERT pré-treinado em textos do <b>PubMed</b>, ajustado para a tarefa. <b>Lê a frase inteira</b>, com as entidades marcadas.</p>
+      <div class="pre" style="font-size:13.5px;margin-bottom:10px"><span class="m">[CLS]</span> <span class="k">exam - anatomical site</span> <span class="m">[SEP]</span>
+... <span class="y">[E1]</span> biopsy <span class="y">[/E1]</span> of the
+<span class="y">[E2]</span> kidney <span class="y">[/E2]</span> ... <span class="m">[SEP]</span></div>
+      <p class="small" style="font-size:16px;margin-bottom:6px"><b>Treino:</b> 3 épocas, AdamW, lr 2e-5, lote 16, até 128 tokens.</p>
+      <p class="small" style="font-size:16px;margin:0">15,6 min na GPU de um Mac M2 Pro.</p>
+    </div>
+    <div>
+      <div class="sec">Quanto imitam o professor</div>
+      <p class="tiny" style="margin:0 0 10px">500 pares (10%) separados antes do treino, só para esta medida.</p>
+      <div style="display:grid;grid-template-columns:100px 1fr;row-gap:6px;column-gap:10px;align-items:center;font-size:16px">
+        <!-- escala: 100% = 230 px -->
+        <div class="tiny" style="grid-column:1/3;margin-top:2px">acurácia contra o professor</div>
+        <div style="text-align:right">LogReg</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:158px"></div><span class="tab"><b>68,8%</b></span></div>
+        <div style="text-align:right">BiomedBERT</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-dark" style="width:180px"></div><span class="tab"><b>78,4%</b></span></div>
+        <div class="tiny" style="grid-column:1/3;margin-top:8px">kappa</div>
+        <div style="text-align:right">LogReg</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:142px"></div><span class="tab"><b>0,62</b></span></div>
+        <div style="text-align:right">BiomedBERT</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-dark" style="width:162px"></div><span class="tab"><b>0,71</b></span></div>
+      </div>
+      <p class="small" style="font-size:16px;margin:16px 0 0">Depois do treino, cada estudante rotula os <b>39.596 pares</b> de treino em minutos, sem chamar o LLM, e gera <b>um grafo</b>.</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:18px">
+    <p class="small" style="margin:0 0 6px"><b>Por que dois estudantes:</b> a LogReg isola o efeito do <b>rótulo</b> (mesmo modelo e mesmos pares sorteados do controle com as regras do P2). O BiomedBERT testa se um <b>modelo</b> que lê a frase inteira aproveita melhor os mesmos rótulos.</p>
+    <p class="small" style="margin:0;color:#92400e"><b>Destilação só com o rótulo:</b> a API do Gemini não devolve probabilidades, então o estudante não vê a incerteza do professor.</p>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Estudantes · 5/15</span></footer>
+</section>
+
+<!-- ============================== 6. Avaliação ============================== -->
 <section class="slide">
   <div class="kicker">Avaliação sem anotação nova · fontes adicionais</div>
   <h1>Quatro gabaritos externos, cada um com o seu viés</h1>
@@ -267,10 +315,10 @@
     <p class="small" style="margin:0 0 6px"><b>É a "segunda fonte de dados" do enunciado:</b> MACCROBAT, PrimeKG, MeSH 2025 e metadados da NLM, <b>4 fontes com 3 papéis</b>: gabarito humano das relações, conferência do grafo, gabarito e vocabulário da aplicação.</p>
     <p class="small" style="margin:0">Nenhum gabarito principal foi gerado por LLM. Ficam sem gabarito humano <code>TREATED_BY</code>, <code>CONFIRMS</code>, <code>REVEALS</code> e <code>EXCLUDES</code>.</p>
   </div>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Avaliação · 5/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Avaliação · 6/15</span></footer>
 </section>
 
-<!-- ============================== 6. Seis sistemas ============================== -->
+<!-- ============================== 7. Seis sistemas ============================== -->
 <section class="slide">
   <div class="kicker">Resultados · seis sistemas, uma mudança por vez</div>
   <h1>No gabarito humano o P2 vence; o LLM só ganha no silver</h1>
@@ -324,10 +372,47 @@
       </div>
     </div>
   </div>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Resultados · 6/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Resultados · 7/15</span></footer>
 </section>
 
-<!-- ============================== 7. Por que / complementar ============================== -->
+<!-- ============================== 8. Por tipo de relação ============================== -->
+<section class="slide">
+  <div class="kicker">Resultados · por tipo de relação</div>
+  <h1>O LLM só vence em <code style="font-size:.85em">TARGETS</code>; em <code style="font-size:.85em">PERFORMED_ON</code> pesa a convenção</h1>
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:30px">
+    <div>
+      <div class="sec">F1 no MACCROBAT por tipo de par</div>
+      <table class="t" style="font-size:16px">
+        <tr><th>Tipo · relação</th><th class="n">rel.</th><th class="n">P1</th><th class="n">P2</th><th class="n">LLM</th><th class="n">LogReg<br>+LLM</th><th class="n">BERT<br>+LLM</th><th class="n" style="color:#64748b">P2 ∩<br>LLM</th></tr>
+        <tr><td>exame–local <span class="tiny">PERFORMED_ON</span></td><td class="n">260</td><td class="n">0,43</td><td class="n"><b>0,68</b></td><td class="n">0,49</td><td class="n">0,43</td><td class="n">0,44</td><td class="n muted">0,69</td></tr>
+        <tr><td>doença–local <span class="tiny">LOCATED_IN</span></td><td class="n">117</td><td class="n">0,41</td><td class="n"><b>0,55</b></td><td class="n">0,53</td><td class="n">0,42</td><td class="n">0,42</td><td class="n muted">0,59</td></tr>
+        <tr><td>tratamento–local <span class="tiny">TARGETS</span></td><td class="n">99</td><td class="n">0,44</td><td class="n">0,56</td><td class="n" style="background:#eff6ff"><b>0,59</b></td><td class="n">0,46</td><td class="n">0,50</td><td class="n muted">0,63</td></tr>
+        <tr><td>sintoma–doença <span class="tiny">SUPPORTS, parcial</span></td><td class="n">12</td><td class="n">0,10</td><td class="n">0,12</td><td class="n"><b>0,22</b></td><td class="n">0,11</td><td class="n">0,17</td><td class="n muted">0,26</td></tr>
+      </table>
+      <p class="tiny" style="margin:6px 0 14px">rel. = relações no gabarito humano. Em negrito, o melhor sistema único da linha.</p>
+      <div class="sec">No silver do P2 (as 8 relações)</div>
+      <p class="small" style="font-size:16px;margin:0 0 6px"><b>exame–local:</b> P2 <b>0,35</b> → LLM <b>0,80</b>, e os dois estudantes chegam a <b>0,65</b>: aprenderam com o professor a corrigir o ponto cego do P2.</p>
+      <p class="small" style="font-size:16px;margin:0"><b>exame–doença:</b> o BiomedBERT nunca prevê <code>CONFIRMS</code> (só 56 exemplos nos 5.000 rótulos) e cai para 0,29.</p>
+    </div>
+    <div>
+      <div class="sec">Por que o LLM perde em exame–local no MACCROBAT</div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:4px"><span class="big" style="font-size:40px">2 palavras</span></div>
+      <p class="small" style="font-size:16px;margin:0 0 12px">é a distância mediana entre exame e local nas 260 relações do gabarito (75% com até 3): <i>chest radiography</i>, <i>abdominal CT</i>.</p>
+      <div class="card" style="padding:12px 16px;margin-bottom:12px">
+        <p class="small" style="font-size:16px;margin:0 0 8px">"<span class="chip exam">Physical examination</span> <i>revealed rebound tenderness and guarding over the</i> <span class="chip anat">abdomen</span>."</p>
+        <p class="small" style="font-size:15.5px;margin:0 0 4px"><b>Gabarito:</b> <i>abdomen</i> modifica o sinal (<i>guarding</i>), não o exame → <span class="lbl none">NONE</span></p>
+        <p class="small" style="font-size:15.5px;margin:0">P2: <span class="lbl none">NONE</span> <span class="ok">✓</span> · LLM: <span class="lbl">PERFORMED_ON</span> <span class="bad">✗</span> <span class="muted">(defensável pelo guia do P2)</span></p>
+      </div>
+      <p class="small" style="font-size:16px;margin:0"><b>338 pares</b> como esse: o LLM diz <code>PERFORMED_ON</code>, o P2 e o gabarito dizem <code>NONE</code> (distância mediana de 11 palavras).</p>
+    </div>
+  </div>
+  <div class="callout warn" style="margin-top:16px;padding:12px 22px">
+    <p class="small" style="margin:0"><b>O ponto cego do P2 coincide com a convenção do MACCROBAT</b>, que quase só anota exame e local colados. Nesta relação nenhum gabarito é neutro: o silver favorece o LLM, e o MACCROBAT favorece o P2.</p>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Por tipo · 8/15</span></footer>
+</section>
+
+<!-- ============================== 9. Por que / complementar ============================== -->
 <section class="slide">
   <div class="kicker">Análise · superar ou complementar?</div>
   <h1>P2 e LLM erram em lugares diferentes: juntos, F1 0,62</h1>
@@ -377,10 +462,10 @@
       <div class="tiny">P2 sozinho: 0,558 · P 0,42</div>
     </div>
   </div>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Análise · 7/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Análise · 9/15</span></footer>
 </section>
 
-<!-- ============================== 8. Grafo + PrimeKG ============================== -->
+<!-- ============================== 10. Grafo + PrimeKG ============================== -->
 <section class="slide">
   <div class="kicker">Grafo agregado · PrimeKG</div>
   <h1>No PrimeKG, os grafos mal superam a coocorrência</h1>
@@ -424,39 +509,56 @@
     <div class="card" style="padding:14px 18px"><p class="small" style="margin:0"><b>A frequência pesa mais:</b> arestas vistas em ≥ 2 casos são confirmadas cerca de <b>2×</b> mais, em qualquer grafo.</p></div>
     <div class="card" style="padding:14px 18px"><p class="small" style="margin:0"><b><code>SUPPORTS</code>:</b> ninguém se afasta da taxa base (25,6–29,6% no PrimeKG).</p></div>
   </div>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Grafo · 8/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Grafo · 10/15</span></footer>
 </section>
 
-<!-- ============================== 9. Aplicação ============================== -->
+<!-- ============================== 11. Modo diagnóstico: como funciona ============================== -->
 <section class="slide">
-  <div class="kicker">Aplicação · explorador clínico</div>
-  <h1>O grafo agregado, consultado por doença e por caso novo</h1>
-  <div style="display:grid;grid-template-columns:650px 1fr;column-gap:26px;row-gap:12px;align-items:start">
-    <!-- recorte: x 8–1000, y 140–444 da imagem de 1500 px; escala 0,655 -->
-    <div class="crop" style="width:650px;height:192px"><img src="../images/app_por_diagnostico.png" style="width:983px;left:-5px;top:-92px"></div>
-    <div>
-      <h3 style="font-size:19px;margin:0 0 6px;display:flex;align-items:center"><span class="num">1</span>Por diagnóstico</h3>
-      <p class="small" style="font-size:16px;margin:0">Uma das 435 doenças (≥ 3 casos) num dos 4 grafos: exames (<code>CONFIRMS</code>/<code>REVEALS</code>/<code>EXCLUDES</code>), tratamentos, sintomas e sítios, com nº de casos, confiança, frase de evidência e selo PrimeKG.</p>
+  <div class="kicker">Modo diagnóstico · como funciona</div>
+  <h1>Esconder os diagnósticos do caso e tentar adivinhá-los</h1>
+  <div style="display:grid;grid-template-columns:500px 1fr;gap:28px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card" style="padding:12px 16px">
+        <h3 style="font-size:18px;margin-bottom:4px"><span class="num">1</span>200 casos novos</h3>
+        <p class="small" style="font-size:15.5px;margin:0">Artigos do MultiCaRe com um caso só, fora dos 4.000 de treino e dos 56 do P1.</p>
+      </div>
+      <div class="card" style="padding:12px 16px">
+        <h3 style="font-size:18px;margin-bottom:4px"><span class="num">2</span>Achados visíveis: 14,1 por caso</h3>
+        <p class="small" style="font-size:15.5px;margin:0 0 4px">Sintomas, exames e sítios anatômicos que o NER do P1 achou no texto.</p>
+        <p class="small" style="font-size:15.5px;margin:0"><b>Escondidos:</b> os diagnósticos; os tratamentos (levotiroxina entrega o hipotireoidismo); 216 "exames" que são remédio com dose (<i>methylprednisolone 500 mg</i>); 21 achados que são a própria doença do gabarito.</p>
+      </div>
+      <div class="card" style="padding:12px 16px">
+        <h3 style="font-size:18px;margin-bottom:4px"><span class="num">3</span>Gabarito da NLM: 2,02 doenças por caso</h3>
+        <p class="small" style="font-size:15.5px;margin:0">Os <i>major_mesh_terms</i> do artigo que são doença. Acerto <b>exato</b> ou <b>pela árvore MeSH</b>: <i>Blood Coagulation Disorders</i> ≈ <i>Hemophilia A</i>. Raízes de categoria (<i>Neoplasms</i>) não contam.</p>
+      </div>
     </div>
-    <!-- recorte: x 15–1050, y 435–753; escala 0,628 -->
-    <div class="crop" style="width:650px;height:192px"><img src="../images/app_modo_diagnostico.png" style="width:942px;left:-9px;top:-273px"></div>
     <div>
-      <h3 style="font-size:19px;margin:0 0 6px;display:flex;align-items:center"><span class="num">2</span>Modo diagnóstico</h3>
-      <p class="small" style="font-size:16px;margin:0">Um dos 200 casos novos, diagnósticos escondidos. Cada método propõe 5 doenças a partir dos achados; <b>"Revelar diagnóstico"</b> mostra o gabarito e marca os acertos. Embaixo, os caminhos achado → sugestão no grafo.</p>
-    </div>
-    <p class="tiny" style="margin:0">Acima, o caso PMC3240924_01 (gabarito <i>Appendicitis</i>): o BiomedBERT põe a apendicite em 3º, puxada por <i>Appendicitis –LOCATED_IN→ Appendix</i> (6 casos de treino).</p>
-    <div>
-      <h3 style="font-size:19px;margin:0 0 4px;display:flex;align-items:center"><span class="num">3</span>Comparador P1 × P2 × P3</h3>
-      <p class="small" style="font-size:16px;margin:0">Os 56 casos do P1 em 5 sistemas, lado a lado ou em modo diferença.</p>
+      <div class="sec">Pelo grafo: uma regra só, fixada antes dos resultados</div>
+      <div class="card blue" style="padding:12px 18px;margin-bottom:8px;text-align:center">
+        <div style="font-size:25px;font-weight:600;letter-spacing:.01em">score(<i>d</i>) = <span style="font-size:30px">Σ</span><sub style="font-size:15px">f</sub> idf(<i>f</i>) · w(<i>f</i>, <i>d</i>) &nbsp;/&nbsp; √n(<i>d</i>)</div>
+      </div>
+      <p class="small" style="font-size:15px;margin:0 0 3px"><b>w</b>: em quantos casos de treino o extrator ligou o achado <i>f</i> à doença <i>d</i> (<code>EXCLUDES</code> conta contra).</p>
+      <p class="small" style="font-size:15px;margin:0 0 3px"><b>idf</b>: tira o peso de achados ligados a quase tudo (<i>Pain</i>, <i>Blood</i>).</p>
+      <p class="small" style="font-size:15px;margin:0 0 10px"><b>√n(d)</b>: meio-termo entre premiar as doenças comuns e as vistas uma vez só. Linhas de base: popularidade e coocorrência.</p>
+      <div class="sec">Pelo LLM: os mesmos achados, sem texto nem id</div>
+      <div class="pre" style="font-size:13.5px;margin-bottom:8px">Patient 1: age 19 years, sex female
+  symptoms: Abdominal Pain; Abscess; Pelvic Pain; ...
+  exams: Vital Signs
+  anatomical sites: Abdomen; Appendix; Cecum; ...</div>
+      <table class="t tight" style="font-size:15px">
+        <tr><td style="width:34%"><b>Só LLM</b></td><td>devolve 5 doenças (nomes MeSH)</td></tr>
+        <tr><td><b>LLM reordena o grafo</b></td><td>escolhe 5 dos 10 candidatos do grafo (GraphRAG)</td></tr>
+        <tr><td><b>LLM + dicas do grafo</b></td><td>os 10 só como dica; qualquer doença</td></tr>
+      </table>
+      <p class="tiny" style="margin:6px 0 0">Esse paciente (caso 66 do explorador, gabarito escondido) volta na demonstração.</p>
     </div>
   </div>
-  <p class="small" style="font-size:15px;margin:10px 0 0;color:#475569">Online: <span class="mono" style="color:#1d4ed8;font-size:14.5px">htmlpreview.github.io/?https://github.com/mateusfarhaa/NLP-Projeto3-V2/blob/main/assets/app/index.html</span></p>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Aplicação · 9/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Modo diagnóstico · 11/15</span></footer>
 </section>
 
-<!-- ============================== 10. Modo diagnóstico ============================== -->
+<!-- ============================== 12. Modo diagnóstico: resultados ============================== -->
 <section class="slide">
-  <div class="kicker">Modo diagnóstico · 200 casos novos</div>
+  <div class="kicker">Modo diagnóstico · resultados nos 200 casos novos</div>
   <h1>O LLM sozinho acerta o dobro; com o grafo, ele piorou</h1>
   <div style="display:grid;grid-template-columns:594px 1fr;gap:26px">
     <div>
@@ -491,10 +593,71 @@
       </div>
     </div>
   </div>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Modo diagnóstico · 10/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Modo diagnóstico · 12/15</span></footer>
 </section>
 
-<!-- ============================== 11. Fechamento ============================== -->
+<!-- ============================== 13. Aplicação ============================== -->
+<section class="slide">
+  <div class="kicker">Aplicação · explorador clínico</div>
+  <h1>O grafo agregado, consultado por doença e por caso novo</h1>
+  <div style="display:grid;grid-template-columns:650px 1fr;column-gap:26px;row-gap:12px;align-items:start">
+    <!-- recorte: x 8–1000, y 140–444 da imagem de 1500 px; escala 0,655 -->
+    <div class="crop" style="width:650px;height:192px"><img src="../images/app_por_diagnostico.png" style="width:983px;left:-5px;top:-92px"></div>
+    <div>
+      <h3 style="font-size:19px;margin:0 0 6px;display:flex;align-items:center"><span class="num">1</span>Por diagnóstico</h3>
+      <p class="small" style="font-size:16px;margin:0">Uma das 435 doenças (≥ 3 casos) num dos 4 grafos: exames (<code>CONFIRMS</code>/<code>REVEALS</code>/<code>EXCLUDES</code>), tratamentos, sintomas e sítios, com nº de casos, confiança, frase de evidência e selo PrimeKG.</p>
+    </div>
+    <!-- recorte: x 15–1050, y 435–753; escala 0,628 -->
+    <div class="crop" style="width:650px;height:192px"><img src="../images/app_modo_diagnostico.png" style="width:942px;left:-9px;top:-273px"></div>
+    <div>
+      <h3 style="font-size:19px;margin:0 0 6px;display:flex;align-items:center"><span class="num">2</span>Modo diagnóstico</h3>
+      <p class="small" style="font-size:16px;margin:0">Um dos 200 casos novos, diagnósticos escondidos. Cada método propõe 5 doenças a partir dos achados; <b>"Revelar diagnóstico"</b> mostra o gabarito e marca os acertos. Embaixo, os caminhos achado → sugestão no grafo.</p>
+    </div>
+    <p class="tiny" style="margin:0">Acima, o caso PMC3240924_01 (gabarito <i>Appendicitis</i>): o BiomedBERT põe a apendicite em 3º, puxada por <i>Appendicitis –LOCATED_IN→ Appendix</i> (6 casos de treino).</p>
+    <div>
+      <h3 style="font-size:19px;margin:0 0 4px;display:flex;align-items:center"><span class="num">3</span>Comparador P1 × P2 × P3</h3>
+      <p class="small" style="font-size:16px;margin:0">Os 56 casos do P1 em 5 sistemas, lado a lado ou em modo diferença.</p>
+    </div>
+  </div>
+  <p class="small" style="font-size:15px;margin:10px 0 0;color:#475569">Online: <span class="mono" style="color:#1d4ed8;font-size:14.5px">htmlpreview.github.io/?https://github.com/mateusfarhaa/NLP-Projeto3-V2/blob/main/assets/app/index.html</span> · <b style="color:#1e293b">ao vivo a seguir</b></p>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Aplicação · 13/15</span></footer>
+</section>
+
+<!-- ============================== 14. Demonstração ao vivo ============================== -->
+<section class="slide">
+  <div class="kicker">Demonstração ao vivo · ≈ 2,5 min</div>
+  <h1>Do caso novo ao grafo, e do grafo de volta à frase</h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch">
+    <div class="card" style="border-top:5px solid #15803d;padding:16px 20px">
+      <h3 style="font-size:21px;margin-bottom:10px"><span class="num">1</span>Modo diagnóstico</h3>
+      <p class="small" style="font-size:17.5px;margin:0 0 4px"><b>Caso 66</b> · 19 anos, fem.</p>
+      <p class="small" style="font-size:17px;margin:0 0 10px">"Revelar": <i>Appendicitis</i>. Os grafos a põem em 2º ou 3º; o LLM sozinho, em 2º. <b>Com as dicas do grafo, o LLM a sobe para 1º.</b></p>
+      <p class="small" style="font-size:17.5px;margin:0 0 4px"><b>Caso 8</b> · 56 anos, fem. <span class="muted" style="font-size:15px">(o do slide 12)</span></p>
+      <p class="small" style="font-size:17px;margin:0">Só o LLM sozinho acerta (túnel do carpo e acromegalia). Com as dicas, ele segue o grafo para <i>Osteoarthritis</i>: a <b>ancoragem</b>.</p>
+    </div>
+    <div class="card" style="border-top:5px solid #2a78d6;padding:16px 20px">
+      <h3 style="font-size:21px;margin-bottom:10px"><span class="num">2</span>Por diagnóstico</h3>
+      <p class="small" style="font-size:17.5px;margin:0 0 4px"><b>Pulmonary Embolism</b></p>
+      <p class="small" style="font-size:17px;margin:0 0 8px">Grafo <b>P2 · LogReg</b>: angiografia e tomografia aparecem como <span class="lbl" style="font-size:13.5px">REVEALS</span> (11 e 10 casos).</p>
+      <p class="small" style="font-size:17px;margin:0 0 8px">Grafo <b>P3 · BiomedBERT</b>: as mesmas como <span class="lbl" style="font-size:13.5px">EXCLUDES</span> (9 e 9), com a frase <i>"... was negative for pulmonary embolism"</i>.</p>
+      <p class="small" style="font-size:17px;margin:0"><i>Warfarin</i> e <i>Dalteparin</i> com o selo <b>PrimeKG</b>.</p>
+    </div>
+    <div class="card" style="border-top:5px solid #b45309;padding:16px 20px">
+      <h3 style="font-size:21px;margin-bottom:10px"><span class="num">3</span>Comparador P2 × LLM</h3>
+      <p class="small" style="font-size:17.5px;margin:0 0 4px"><b>PMC9529523_01</b> · modo Diferença</p>
+      <p class="small" style="font-size:17px;margin:0 0 6px"><span style="color:#1c7ed6;font-weight:700">Azul, só no LLM:</span> <code>PERFORMED_ON</code> passa de 7 para 14 (<i>Biopsy → Heart</i>).</p>
+      <p class="small" style="font-size:17px;margin:0 0 6px"><span style="color:#c26a00;font-weight:700">Laranja, rótulo mudou:</span> <i>biopsy showed no features of myocarditis</i>, de <code>REVEALS</code> para <code>EXCLUDES</code> (slide 2).</p>
+      <p class="small" style="font-size:17px;margin:0"><span style="color:#d6336c;font-weight:700">Rosa, só no P2:</span> <i>Myocarditis</i> <code>TREATED_BY</code> <i>Hydroxychloroquine</i>, que na verdade causou a cardiomiopatia.</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:22px;padding:12px 22px">
+    <p class="small" style="margin:0 0 4px"><b>Explorador:</b> <span class="mono" style="color:#1d4ed8;font-size:14.5px">assets/app/index.html</span> &nbsp;·&nbsp; <b>Comparador:</b> <span class="mono" style="color:#1d4ed8;font-size:14.5px">assets/graph_viewer/index.html</span></p>
+    <p class="tiny" style="margin:0">Páginas estáticas, sem servidor: abrem do arquivo local ou pelo htmlpreview do GitHub. Se a demonstração falhar, as capturas do slide 13 mostram o explorador nos mesmos exemplos.</p>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Demonstração · 14/15</span></footer>
+</section>
+
+<!-- ============================== 15. Fechamento ============================== -->
 <section class="slide">
   <div class="kicker">Fechamento</div>
   <h1>Não supera, complementa; na aplicação, o LLM sozinho vence</h1>
@@ -517,7 +680,7 @@
     <div style="font-size:34px;font-weight:700">Obrigado</div>
     <span style="display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-weight:700;font-size:21px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 18px">github.com/mateusfarhaa/NLP-Projeto3-V2</span>
   </div>
-  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Fechamento · 11/11</span></footer>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Fechamento · 15/15</span></footer>
 </section>
 
 <!-- ============================== A. Referências ============================== -->
