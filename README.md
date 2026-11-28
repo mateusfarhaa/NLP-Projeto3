@@ -11,7 +11,7 @@
 
 ## Slides
 
-[Apresentação (PDF)](assets/slides/apresentacao.pdf) (15 min, com demonstração ao vivo)
+[Apresentação (PDF)](assets/slides/apresentacao.pdf)
 
 ## Demonstração Executável
 
