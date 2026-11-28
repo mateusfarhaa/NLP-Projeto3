@@ -1,0 +1,10 @@
+pandas
+pyarrow
+requests
+scikit-learn==1.6.1
+joblib
+matplotlib
+networkx
+torch
+transformers
+accelerate

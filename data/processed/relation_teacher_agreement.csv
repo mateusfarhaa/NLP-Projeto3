@@ -1,0 +1,3 @@
+model,n_train,n_holdout,accuracy,kappa,precision,recall,f1
+logreg_llm,4500,500,0.688,0.619,0.635,0.938,0.757
+biomedbert,4500,500,0.784,0.706,0.769,0.832,0.799

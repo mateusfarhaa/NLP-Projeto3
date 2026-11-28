@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador de Grafos P1 × P2 × P3</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f8fafc; color: #1e293b; }
+  header { display: flex; align-items: center; gap: 8px 12px; padding: 10px 16px; background: white; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; color: #475569; font-weight: 600; }
+  header a { color: #1d4ed8; text-decoration: none; font-size: 12.5px; }
+  select, button { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 13px; background: white; cursor: pointer; color: #1e293b; }
+  button:hover, select:hover { border-color: #94a3b8; }
+  .group { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #475569; }
+  .group input[type=range] { width: 110px; }
+  #thr-value { font-variant-numeric: tabular-nums; min-width: 2.6em; }
+  #stats { color: #64748b; font-size: 12.5px; margin-left: auto; }
+  .layout { display: flex; height: calc(100vh - 100px); min-height: 560px; }
+  .panes { flex: 1; display: flex; min-width: 0; }
+  .pane { flex: 1; position: relative; min-width: 0; }
+  .pane + .pane { border-left: 1px solid #e2e8f0; }
+  .pane .cy { position: absolute; inset: 0; }
+  .caption { position: absolute; top: 8px; left: 10px; z-index: 2; font-size: 12px; font-weight: 600; color: #475569; background: rgba(248,250,252,.9); padding: 3px 8px; border-radius: 6px; border: 1px solid #e2e8f0; pointer-events: none; }
+  #layout-host { position: absolute; left: -10000px; top: 0; width: 1000px; height: 800px; visibility: hidden; }
+  #side { width: 390px; overflow-y: auto; padding: 14px; background: white; border-left: 1px solid #e2e8f0; font-size: 12.5px; line-height: 1.5; }
+  #side h2 { font-size: 13px; margin: 18px 0 6px; color: #475569; }
+  #side h2:first-child { margin-top: 0; }
+  .hint { color: #94a3b8; }
+  .muted { color: #64748b; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 3px 4px; text-align: right; border-bottom: 1px solid #f1f5f9; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: #64748b; font-weight: 600; font-size: 11.5px; }
+  tr.total td { font-weight: 600; border-top: 1px solid #cbd5e1; }
+  tr.ab td { background: #f8fafc; font-weight: 600; }
+  td.cur { outline: 2px solid #1d4ed8; outline-offset: -2px; font-weight: 700; }
+  .legend-item { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
+  .line { width: 26px; height: 0; border-top-width: 3px; flex-shrink: 0; }
+  .legend-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .pair-title { font-weight: 600; margin-bottom: 6px; }
+  .mention { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; }
+  .mention .tags { color: #64748b; font-size: 11.5px; margin-top: 3px; }
+  mark { background: #fef08a; color: inherit; border-radius: 2px; padding: 0 1px; }
+  .note { color: #64748b; font-style: italic; margin: 4px 0; }
+  .pk { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; font-weight: 600; }
+  .pk.no { background: #f8fafc; color: #64748b; border-color: #cbd5e1; font-weight: 500; }
+  .gold { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-weight: 600; }
+  #case-text { white-space: pre-wrap; color: #334155; background: #f8fafc; padding: 8px; border-radius: 6px; max-height: 260px; overflow-y: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Comparador de Grafos — P1 × P2 × P3</h1>
+  <button id="prev-btn" title="Caso anterior">‹</button>
+  <select id="case-select" aria-label="Caso"></select>
+  <button id="next-btn" title="Próximo caso">›</button>
+  <button id="random-btn">🎲 aleatório</button>
+  <select id="mode-select" aria-label="Modo">
+    <option value="side">Modo: Lado a lado</option>
+    <option value="diff">Modo: Diferença</option>
+    <option value="single">Modo: Só o sistema A</option>
+  </select>
+  <label class="group">A <select id="sys-a" aria-label="Sistema A"></select></label>
+  <label class="group">B <select id="sys-b" aria-label="Sistema B"></select></label>
+  <a href="../app/index.html">Explorador clínico →</a>
+</header>
+<header style="padding-top:6px;padding-bottom:6px">
+  <select id="layout-select" aria-label="Layout">
+    <option value="concentric">Layout: Concêntrico (por tipo)</option>
+    <option value="cose">Layout: Forças</option>
+  </select>
+  <label class="group"><input type="checkbox" id="show-all"> Mostrar entidades sem relação</label>
+  <label class="group" title="Esconde as arestas com probabilidade menor (P2 e P3; P1 e o LLM não dão probabilidade)">Prob. mín. <input type="range" id="thr" min="0" max="1" step="0.05" value="0"> <span id="thr-value">0.00</span></label>
+  <span id="stats"></span>
+</header>
+<div class="layout">
+  <div class="panes">
+    <div class="pane" id="pane-a"><div class="caption" id="caption-a"></div><div class="cy" id="cy-a"></div></div>
+    <div class="pane" id="pane-b"><div class="caption" id="caption-b"></div><div class="cy" id="cy-b"></div></div>
+  </div>
+  <div id="side">
+    <h2>Seleção</h2>
+    <div id="details"></div>
+    <h2>A × B neste caso</h2>
+    <div id="case-table"></div>
+    <h2>A × B nos 56 casos</h2>
+    <div id="global-table"></div>
+    <h2>Concordância entre os sistemas (pares candidatos)</h2>
+    <div id="agreement"></div>
+    <h2>Legenda</h2>
+    <div id="edge-legend"></div>
+    <div id="legend" class="legend-cols" style="margin-top:8px"></div>
+    <h2>Paciente</h2>
+    <div id="patient-info" class="muted"></div>
+    <h2>Texto do caso</h2>
+    <div id="case-text"></div>
+  </div>
+</div>
+<div id="layout-host"></div>
+<script>
+const DATA = __DATA__;
+const SYSTEMS = __SYSTEMS__;
+const GRAPHS = __GRAPHS__;
+const COLORS = __COLORS__;
+const RINGS = __RINGS__;
+const S = Object.keys(SYSTEMS);
+const RELATIONS = ["TREATED_BY", "SUPPORTS", "LOCATED_IN", "TARGETS", "PERFORMED_ON", "CONFIRMS", "EXCLUDES", "REVEALS"];
+const TYPE_NAMES = { symptom: "Sintoma", exam: "Exame", diagnosis: "Diagnóstico", treatment: "Tratamento", anatomical_site: "Sítio anatômico" };
+// Cores da comparação (as mesmas do P2, validadas para daltonismo); "só A" também é tracejada.
+const DIFF = { both: "#94a3b8", onlya: "#d6336c", onlyb: "#1c7ed6", changed: "#c26a00", plain: "#94a3b8" };
+const caseIds = Object.keys(DATA).sort();
+
+const $ = id => document.getElementById(id);
+const state = { caseId: null, mode: "side", a: "p1_rules", b: S.includes("biomedbert") ? "biomedbert" : S[S.length - 1], layout: "concentric", thr: 0, showAll: false };
+let panes = [];          // [{cy, view}]
+const posCache = {};
+
+const LAYOUTS = {
+  concentric: { name: "concentric", concentric: n => RINGS[n.data("type")] ?? 0, levelWidth: () => 1, minNodeSpacing: 30, animate: false, avoidOverlap: true },
+  cose: { name: "cose", animate: false, nodeRepulsion: 500000, idealEdgeLength: 100, edgeElasticity: 80, gravity: 15, numIter: 3000, nodeOverlap: 40, randomize: true },
+};
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = p => (p === null || p === undefined) ? "" : p.toFixed(2);
+const name = s => SYSTEMS[s] || s;
+
+// ---------- relação de um sistema numa aresta (par de entidades), já com o limiar ----------
+function rel(e, sys) {
+  const i = S.indexOf(sys);
+  const r = e.r[i], p = e.p[i];
+  if (!r) return null;
+  if (p !== null && p < state.thr) return null;
+  return r;
+}
+function compare(e) {
+  const ra = rel(e, state.a), rb = rel(e, state.b);
+  return { ra, rb, both: !!ra && ra === rb, changed: !!ra && !!rb && ra !== rb, onlyA: !!ra && !rb, onlyB: !!rb && !ra };
+}
+
+function nodeElements(c) {
+  let ids = null;
+  if (!state.showAll) {
+    ids = new Set();
+    for (const e of c.edges) {
+      const k = compare(e);
+      if (k.ra || (state.mode !== "single" && k.rb)) { ids.add(e.s); ids.add(e.t); }
+    }
+  }
+  return c.nodes.filter(n => !ids || ids.has(n.id)).map(n => ({ data: { ...n } }));
+}
+
+// view: "a" | "b" | "diff"; colorize: pinta pela comparação (lado a lado / diferença)
+function edgeElements(c, view, colorize) {
+  const out = [];
+  const push = (e, r, cls, label, sys) => {
+    const data = { id: `${view}|${e.s}|${e.t}|${r}`, source: e.s, target: e.t, label, pair: `${e.s}|${e.t}` };
+    const p = sys ? e.p[S.indexOf(sys)] : null;
+    if (p !== null && p !== undefined) data.prob = p;
+    out.push({ data, classes: cls });
+  };
+  const label = (e, sys, r) => { const p = e.p[S.indexOf(sys)]; return p !== null ? `${r} ${fmt(p)}` : r; };
+  for (const e of c.edges) {
+    const k = compare(e);
+    if (view === "a" && k.ra) push(e, k.ra, !colorize ? "plain" : k.both ? "both" : k.changed ? "changed" : "onlya", label(e, state.a, k.ra), state.a);
+    if (view === "b" && k.rb) push(e, k.rb, !colorize ? "plain" : k.both ? "both" : k.changed ? "changed" : "onlyb", label(e, state.b, k.rb), state.b);
+    if (view === "diff") {
+      if (k.both) push(e, k.ra, "both", k.ra, null);
+      else if (k.changed) push(e, "changed", "changed", `${k.ra} → ${k.rb}`, null);
+      else if (k.onlyA) push(e, k.ra, "onlya", label(e, state.a, k.ra), state.a);
+      else if (k.onlyB) push(e, k.rb, "onlyb", label(e, state.b, k.rb), state.b);
+    }
+  }
+  return out;
+}
+
+// ---------- posições compartilhadas: layout calculado uma vez sobre todos os pares candidatos ----------
+function positions(c) {
+  const key = `${state.caseId}|${state.layout}`;
+  if (posCache[key]) return posCache[key];
+  const union = c.edges.map(e => ({ data: { id: `u|${e.s}|${e.t}`, source: e.s, target: e.t, label: "" } }));
+  const host = cytoscape({ container: $("layout-host"), elements: { nodes: c.nodes.map(n => ({ data: { ...n } })), edges: union }, style: baseStyle() });
+  host.layout(LAYOUTS[state.layout]).run();
+  const pos = {};
+  host.nodes().forEach(n => { pos[n.id()] = { ...n.position() }; });
+  host.destroy();
+  return (posCache[key] = pos);
+}
+
+function baseStyle() {
+  const color = (t, i) => (COLORS[t] || ["#e2e8f0", "#94a3b8"])[i];
+  return [
+    { selector: "node", style: {
+        "label": "data(label)", "font-size": 9, "text-wrap": "wrap", "text-max-width": "90px",
+        "width": 34, "height": 34, "text-valign": "bottom", "text-margin-y": 4, "color": "#334155",
+        "background-color": n => color(n.data("type"), 0), "border-width": 2, "border-color": n => color(n.data("type"), 1) } },
+    { selector: "edge", style: {
+        "label": "data(label)", "font-size": 7, "color": "#64748b", "curve-style": "bezier", "target-arrow-shape": "triangle", "arrow-scale": 0.9,
+        "width": 1.4, "line-color": "#cbd5e1", "target-arrow-color": "#cbd5e1",
+        "text-rotation": "autorotate", "text-background-color": "#f8fafc", "text-background-opacity": 0.85, "text-background-padding": 1 } },
+    { selector: "edge[prob]", style: { "width": e => 1 + 4 * e.data("prob") } },
+    ...["plain", "both", "onlya", "onlyb", "changed"].map(cls => ({
+      selector: `edge.${cls}`, style: { "line-color": DIFF[cls], "target-arrow-color": DIFF[cls] } })),
+    { selector: "edge.onlya", style: { "line-style": "dashed", "line-dash-pattern": [6, 3] } },
+    { selector: ".faded", style: { "opacity": 0.12 } },
+    { selector: "edge.hl", style: { "underlay-color": "#facc15", "underlay-opacity": 0.45, "underlay-padding": 3, "z-index": 10, "font-size": 9, "color": "#1e293b" } },
+    { selector: "node.hl", style: { "underlay-color": "#facc15", "underlay-opacity": 0.45, "underlay-padding": 5 } },
+  ];
+}
+
+// ---------- montagem dos painéis ----------
+function views() {
+  if (state.mode === "side") return [["a", `A · ${name(state.a)}`, true], ["b", `B · ${name(state.b)}`, true]];
+  if (state.mode === "diff") return [["diff", `Diferença: ${name(state.a)} × ${name(state.b)}`, true]];
+  return [["a", name(state.a), false]];
+}
+
+function render() {
+  const c = DATA[state.caseId];
+  const pos = positions(c);
+  panes.forEach(p => p.cy.destroy());
+  panes = [];
+  const vs = views();
+  $("pane-b").style.display = vs.length > 1 ? "" : "none";
+  vs.forEach(([view, caption, colorize], i) => {
+    const suffix = i === 0 ? "a" : "b";
+    $(`caption-${suffix}`).textContent = caption;
+    const cy = cytoscape({
+      container: $(`cy-${suffix}`),
+      elements: { nodes: nodeElements(c), edges: edgeElements(c, view, colorize) },
+      style: baseStyle(),
+      layout: { name: "preset", positions: n => pos[n.id()], fit: true, padding: 30 },
+    });
+    panes.push({ cy, view, colorize });
+    cy.on("tap", "edge", ev => select({ pair: ev.target.data("pair") }));
+    cy.on("tap", "node", ev => select({ node: ev.target.id() }));
+    cy.on("tap", ev => { if (ev.target === cy) select(null); });
+  });
+  syncViewports();
+  applyHighlight();
+  updateSide();
+}
+
+// pan/zoom sincronizados entre os dois painéis
+function syncViewports() {
+  if (panes.length < 2) return;
+  // só copia quando o outro painel está diferente: evita um painel reemitir para o outro sem fim
+  const close = (a, b) => Math.abs(a - b) < 1e-6;
+  panes.forEach((p, i) => p.cy.on("viewport", () => {
+    const other = panes[1 - i].cy;
+    const z = p.cy.zoom(), pan = p.cy.pan(), op = other.pan();
+    if (close(z, other.zoom()) && close(pan.x, op.x) && close(pan.y, op.y)) return;
+    other.viewport({ zoom: z, pan: { x: pan.x, y: pan.y } });
+  }));
+  panes[1].cy.viewport({ zoom: panes[0].cy.zoom(), pan: { ...panes[0].cy.pan() } });
+}
+
+// troca só as arestas (limiar), sem mexer no layout nem no zoom
+function refreshEdges() {
+  const c = DATA[state.caseId];
+  panes.forEach(p => {
+    p.cy.edges().remove();
+    p.cy.add(edgeElements(c, p.view, p.colorize));
+  });
+  applyHighlight();
+  updateSide();
+}
+
+// ---------- seleção e destaque ----------
+let current = null;
+function select(sel) {
+  current = sel;
+  applyHighlight();
+  showDetails();
+  writeHash();
+}
+function applyHighlight() {
+  panes.forEach(({ cy }) => {
+    cy.elements().removeClass("hl faded");
+    if (!current) return;
+    let focus;
+    if (current.pair) {
+      const edges = cy.edges().filter(e => e.data("pair") === current.pair);
+      const [s, t] = current.pair.split("|");
+      focus = edges.union(cy.$id(s)).union(cy.$id(t));
+      edges.addClass("hl");
+    } else {
+      const node = cy.$id(current.node);
+      focus = node.closedNeighborhood();
+      node.addClass("hl");
+    }
+    if (focus.length) cy.elements().not(focus).addClass("faded");
+  });
+}
+
+function nodeById(id) { return DATA[state.caseId].nodes.find(n => n.id === id); }
+function nodeName(n) { return `${esc(TYPE_NAMES[n.type] || n.type)} · <b>${esc(n.label)}</b>`; }
+
+function highlightSentence(text, spans) {
+  const sorted = [...spans].sort((a, b) => a[0] - b[0]);
+  let html = "", last = 0;
+  for (const [a, b] of sorted) {
+    if (a < last) continue;
+    html += esc(text.slice(last, a)) + "<mark>" + esc(text.slice(a, b)) + "</mark>";
+    last = b;
+  }
+  return html + esc(text.slice(last));
+}
+
+function primekgBadge(e, a, b) {
+  const judged = (a.type === "diagnosis" && b.type === "treatment") || (a.type === "symptom" && b.type === "diagnosis");
+  if (!judged) return "";
+  if (e.pk === 1) return '<span class="pk" title="o par doença–tratamento / sintoma–doença existe no PrimeKG">PrimeKG ✓ conhecido</span>';
+  if (e.pk === 0) return '<span class="pk no" title="as duas pontas estão no PrimeKG, mas não ligadas">não consta no PrimeKG</span>';
+  return '<span class="pk no" title="uma das pontas não foi mapeada para o PrimeKG">PrimeKG não julga</span>';
+}
+
+function showDetails() {
+  const box = $("details");
+  const c = DATA[state.caseId];
+  if (!current) { box.innerHTML = '<span class="hint">Clique numa aresta para ver as frases, o rótulo de cada sistema e o PrimeKG, ou num nó para ver as relações dele.</span>'; return; }
+
+  if (current.node) {
+    const n = nodeById(current.node);
+    if (!n) { box.innerHTML = ""; return; }
+    const deg = sys => c.edges.filter(e => (e.s === n.id || e.t === n.id) && rel(e, sys)).length;
+    box.innerHTML = `<div class="pair-title">${nodeName(n)}</div>
+      <div class="muted">Pares candidatos com este nó: ${c.edges.filter(e => e.s === n.id || e.t === n.id).length}</div>
+      <table style="margin-top:6px"><tr><th>sistema</th><th>relações</th></tr>${S.map(s => `<tr class="${s === state.a || s === state.b ? "ab" : ""}"><td>${esc(name(s))}</td><td>${deg(s)}</td></tr>`).join("")}</table>`;
+    return;
+  }
+
+  const [s, t] = current.pair.split("|");
+  const e = c.edges.find(x => x.s === s && x.t === t);
+  const a = nodeById(s), b = nodeById(t);
+  if (!e || !a || !b) { box.innerHTML = ""; return; }
+  let html = `<div class="pair-title">${nodeName(a)} → ${nodeName(b)}</div><div style="margin-bottom:6px">${primekgBadge(e, a, b)}</div>`;
+  html += `<table><tr><th>sistema</th><th>relação</th><th>prob</th><th title="aresta no grafo de treino desse sistema (4.000 casos)">treino</th></tr>`;
+  S.forEach((sys, i) => {
+    const r = e.r[i], p = e.p[i];
+    const below = r && p !== null && p < state.thr;
+    const g = GRAPHS.indexOf(sys);
+    const kg = g >= 0 ? (e.kg[g] ? `${esc(e.kg[g])} casos` : "—") : '<span class="hint" title="o LLM só rotulou 5.000 pares de treino: não tem grafo de treino">n/a</span>';
+    html += `<tr class="${sys === state.a || sys === state.b ? "ab" : ""}"><td>${sys === state.a ? "A · " : sys === state.b ? "B · " : ""}${esc(name(sys))}</td>
+      <td>${r ? (below ? `<span class="muted">${r} (abaixo do limiar)</span>` : r) : '<span class="muted">NONE</span>'}</td><td>${fmt(p)}</td><td>${kg}</td></tr>`;
+  });
+  html += "</table>";
+  const gold = e.m.filter(m => m[7]);
+  if (gold.length) html += `<div style="margin-top:6px"><span class="gold">revisado no P2: ${esc(gold[0][7])}</span> <span class="muted">(par anotado pela equipe no P2)</span></div>`;
+
+  html += `<div style="margin:8px 0 4px" class="muted">Frases com o par (${e.m.length}):</div>`;
+  for (const m of e.m) {
+    const [si, a0, a1, b0, b1, labels, scores, g] = m;
+    const text = c.sentences[String(si)] || "";
+    const tags = S.map((sys, i) => `${esc(name(sys).split(" (")[0])}: ${esc(labels[i] || "—")}${scores[i] !== null ? ` (${fmt(scores[i])})` : ""}`).join(" · ");
+    html += `<div class="mention">${highlightSentence(text, [[a0, a1], [b0, b1]])}
+      <div class="tags">frase ${si} · ${tags}${g ? ` · <b>revisado: ${esc(g)}</b>` : ""}</div></div>`;
+  }
+  box.innerHTML = html;
+}
+
+// ---------- tabelas e painel ----------
+function counts(edges) {
+  const rows = Object.fromEntries(RELATIONS.map(r => [r, { a: 0, b: 0, both: 0 }]));
+  for (const e of edges) {
+    const k = compare(e);
+    if (k.ra && rows[k.ra]) rows[k.ra].a++;
+    if (k.rb && rows[k.rb]) rows[k.rb].b++;
+    if (k.both && rows[k.ra]) rows[k.ra].both++;
+  }
+  return rows;
+}
+function tableHtml(rows) {
+  const tot = { a: 0, b: 0, both: 0 };
+  let body = "";
+  for (const r of RELATIONS) {
+    const x = rows[r];
+    if (!x.a && !x.b) continue;
+    tot.a += x.a; tot.b += x.b; tot.both += x.both;
+    body += `<tr><td>${r}</td><td>${x.a}</td><td>${x.b}</td><td>${x.both}</td><td>${x.a - x.both}</td><td>${x.b - x.both}</td></tr>`;
+  }
+  if (!body) return '<span class="hint">Nenhuma relação.</span>';
+  return `<table><tr><th>relação</th><th>A</th><th>B</th><th>ambos</th><th>só A</th><th>só B</th></tr>${body}
+    <tr class="total"><td>Total</td><td>${tot.a}</td><td>${tot.b}</td><td>${tot.both}</td><td>${tot.a - tot.both}</td><td>${tot.b - tot.both}</td></tr></table>`;
+}
+
+// % dos pares candidatos (todas as menções, NONE incluído) em que dois sistemas dão o mesmo rótulo
+const AGREEMENT = (() => {
+  const n = S.length, same = S.map(() => S.map(() => 0));
+  let total = 0;
+  for (const id of caseIds) for (const e of DATA[id].edges) for (const m of e.m) {
+    total++;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if ((m[5][i] || "NONE") === (m[5][j] || "NONE")) same[i][j]++;
+  }
+  return { same, total };
+})();
+function agreementHtml() {
+  const short = s => esc(name(s).split(" (")[0].replace("P3 · ", "P3 ").replace("P2 · ", "P2 ").replace("P1 · ", "P1 "));
+  let html = `<table><tr><th></th>${S.map(s => `<th>${short(s)}</th>`).join("")}</tr>`;
+  S.forEach((si, i) => {
+    html += `<tr><td>${short(si)}</td>` + S.map((sj, j) => {
+      const v = AGREEMENT.same[i][j] / AGREEMENT.total;
+      const cur = (si === state.a && sj === state.b) || (si === state.b && sj === state.a);
+      const shade = i === j ? "#f8fafc" : `rgba(29, 78, 216, ${(0.08 + 0.5 * Math.max(0, v - 0.4) / 0.6).toFixed(2)})`;
+      return `<td class="${cur ? "cur" : ""}" style="background:${shade}">${i === j ? "" : Math.round(100 * v) + "%"}</td>`;
+    }).join("") + "</tr>";
+  });
+  return html + `</table><div class="muted" style="margin-top:4px">${AGREEMENT.total} pares dos 56 casos, sem limiar. Contorno = par A × B escolhido.</div>`;
+}
+
+function updateSide() {
+  const c = DATA[state.caseId];
+  $("case-table").innerHTML = tableHtml(counts(c.edges));
+  $("global-table").innerHTML = tableHtml(counts(caseIds.flatMap(id => DATA[id].edges))) +
+    `<div class="muted" style="margin-top:4px">${caseIds.length} casos${state.thr > 0 ? ` · prob ≥ ${fmt(state.thr)} (P2 e P3)` : ""}</div>`;
+  $("agreement").innerHTML = agreementHtml();
+  const na = c.edges.filter(e => rel(e, state.a)).length, nb = c.edges.filter(e => rel(e, state.b)).length;
+  $("stats").textContent = `${panes[0].cy.nodes().length} nós · ${c.edges.length} pares candidatos · relações: A ${na}` + (state.mode === "single" ? "" : `, B ${nb}`);
+  $("sys-b").parentElement.style.display = state.mode === "single" ? "none" : "";
+  renderEdgeLegend();
+  if (current) showDetails();
+}
+
+function renderEdgeLegend() {
+  const line = (color, style, text) => `<div class="legend-item"><span class="line" style="border-top-color:${color};border-top-style:${style}"></span>${text}</div>`;
+  let html = "";
+  if (state.mode !== "single") {
+    html += line(DIFF.both, "solid", "nos dois sistemas (mesma relação)");
+    html += line(DIFF.onlya, "dashed", `só em A (${esc(name(state.a))})`);
+    html += line(DIFF.onlyb, "solid", `só em B (${esc(name(state.b))})`);
+    html += line(DIFF.changed, "solid", "mesmo par, relação diferente");
+  }
+  html += '<div class="muted" style="margin-top:4px">Espessura = probabilidade do rótulo (P2 e P3). P1 e o LLM não dão probabilidade.</div>';
+  $("edge-legend").innerHTML = html;
+}
+
+function setCase(id, keepSelection) {
+  state.caseId = id;
+  if (!keepSelection) current = null;
+  $("case-select").value = id;
+  const c = DATA[id];
+  $("patient-info").textContent = c.patient || "(sem info)";
+  $("case-text").textContent = c.text || "";
+  render();
+  showDetails();
+  writeHash();
+}
+
+// endereço: #caso=...&a=...&b=...&modo=...&par=origem|destino (aceita também só #<caso>, como no P2)
+function writeHash() {
+  const p = new URLSearchParams({ caso: state.caseId, a: state.a, b: state.b, modo: state.mode });
+  if (current && current.pair) p.set("par", current.pair);
+  history.replaceState(null, "", "#" + p.toString());
+}
+function readHash() {
+  const raw = location.hash.slice(1);
+  if (DATA[raw]) return { caso: raw };
+  return Object.fromEntries(new URLSearchParams(raw));
+}
+
+// ---------- controles ----------
+for (const id of caseIds) {
+  const opt = document.createElement("option");
+  opt.value = id; opt.textContent = id;
+  $("case-select").appendChild(opt);
+}
+for (const sel of ["sys-a", "sys-b"]) $(sel).innerHTML = S.map(s => `<option value="${s}">${esc(name(s))}</option>`).join("");
+for (const [type, [fill, stroke]] of Object.entries(COLORS)) {
+  const div = document.createElement("div");
+  div.className = "legend-item";
+  div.innerHTML = `<span class="swatch" style="background:${fill};border:1.5px solid ${stroke}"></span>${TYPE_NAMES[type] || type}`;
+  $("legend").appendChild(div);
+}
+const step = d => setCase(caseIds[(caseIds.indexOf(state.caseId) + d + caseIds.length) % caseIds.length]);
+$("case-select").addEventListener("change", ev => setCase(ev.target.value));
+$("prev-btn").addEventListener("click", () => step(-1));
+$("next-btn").addEventListener("click", () => step(1));
+$("random-btn").addEventListener("click", () => setCase(caseIds[Math.floor(Math.random() * caseIds.length)]));
+$("mode-select").addEventListener("change", ev => { state.mode = ev.target.value; render(); writeHash(); });
+$("sys-a").addEventListener("change", ev => { state.a = ev.target.value; render(); writeHash(); });
+$("sys-b").addEventListener("change", ev => { state.b = ev.target.value; render(); writeHash(); });
+$("layout-select").addEventListener("change", ev => { state.layout = ev.target.value; render(); });
+$("show-all").addEventListener("change", ev => { state.showAll = ev.target.checked; render(); });
+$("thr").addEventListener("input", ev => { state.thr = parseFloat(ev.target.value); $("thr-value").textContent = fmt(state.thr); refreshEdges(); });
+
+const start = readHash();
+if (SYSTEMS[start.a]) state.a = start.a;
+if (SYSTEMS[start.b]) state.b = start.b;
+if (["side", "diff", "single"].includes(start.modo)) state.mode = start.modo;
+$("sys-a").value = state.a; $("sys-b").value = state.b; $("mode-select").value = state.mode;
+if (start.par) current = { pair: start.par };
+setCase(DATA[start.caso] ? start.caso : caseIds[Math.floor(Math.random() * caseIds.length)], true);
+</script>
+</body>
+</html>

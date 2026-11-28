@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorador clínico — Projeto 3</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f8fafc; color: #1e293b; font-size: 13px; }
+  header { display: flex; align-items: center; gap: 8px 14px; padding: 10px 16px; background: white; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; color: #475569; font-weight: 600; }
+  .tab { padding: 7px 14px; border: 1px solid #cbd5e1; background: white; border-radius: 6px; cursor: pointer; font-size: 13px; color: #475569; }
+  .tab.active { background: #1e293b; color: white; border-color: #1e293b; }
+  header a { margin-left: auto; color: #1d4ed8; text-decoration: none; font-size: 12.5px; }
+  select, button, input[type=text] { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 13px; background: white; color: #1e293b; }
+  button { cursor: pointer; }
+  button:hover, select:hover { border-color: #94a3b8; }
+  button.primary { background: #15803d; border-color: #15803d; color: white; font-weight: 600; }
+  button.primary:disabled { background: #94a3b8; border-color: #94a3b8; cursor: default; }
+  main { padding: 14px 16px 30px; max-width: 1500px; margin: 0 auto; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+  .controls label { display: flex; align-items: center; gap: 6px; color: #475569; }
+  #dx-input { width: 300px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { padding: 2px 9px; border-radius: 12px; border: 1px solid #e2e8f0; background: white; cursor: pointer; font-size: 12px; color: #334155; }
+  .chip:hover { border-color: #94a3b8; }
+  .hint, .muted { color: #64748b; }
+  .hint { font-size: 12px; }
+  .panel { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; }
+  .panel h2 { font-size: 13.5px; margin: 0 0 8px; color: #334155; }
+  .panel h3 { font-size: 12.5px; margin: 0 0 6px; color: #475569; display: flex; align-items: center; gap: 6px; }
+  .grid-dx { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 14px; align-items: start; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dx-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .dx-title h2 { font-size: 20px; margin: 0; color: #15803d; }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+  .row { padding: 6px 0; border-top: 1px solid #f1f5f9; cursor: pointer; }
+  .row:first-of-type { border-top: 0; }
+  .row:hover { background: #f8fafc; }
+  .row.focus { background: #fefce8; }
+  .row-top { display: grid; grid-template-columns: minmax(0, 1fr) 90px 62px 46px; gap: 8px; align-items: center; }
+  .name { font-weight: 600; color: #1e293b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { height: 8px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #64748b; border-radius: 0 4px 4px 0; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; color: #334155; }
+  .conf { text-align: right; font-variant-numeric: tabular-nums; color: #64748b; font-size: 12px; }
+  .tag { font-size: 10.5px; padding: 0 5px; border-radius: 4px; background: #f1f5f9; color: #475569; margin-left: 4px; font-weight: 500; vertical-align: 1px; }
+  .tag.EXCLUDES { background: #fee2e2; color: #b91c1c; }
+  .pk { font-size: 10.5px; padding: 0 5px; border-radius: 4px; background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; margin-left: 4px; font-weight: 600; vertical-align: 1px; }
+  .sent { color: #64748b; font-size: 12px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .row.open .sent { -webkit-line-clamp: unset; }
+  .row-meta { display: none; font-size: 11.5px; color: #64748b; margin-top: 3px; }
+  .row.open .row-meta { display: block; }
+  .dots { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: 0; }
+  .dots b { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #64748b; display: inline-block; }
+  .dots b.on { background: #64748b; }
+  mark { background: #fef08a; color: inherit; border-radius: 2px; padding: 0 1px; }
+  .cy-box { position: relative; height: 470px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfdfe; }
+  .cy-box .cy { position: absolute; inset: 0; }
+  .tip { position: absolute; z-index: 5; pointer-events: none; background: #1e293b; color: white; font-size: 11.5px; padding: 5px 8px; border-radius: 5px; max-width: 280px; display: none; line-height: 1.4; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 6px; text-align: right; border-bottom: 1px solid #f1f5f9; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: #64748b; font-weight: 600; font-size: 11.5px; }
+  tr.current td { font-weight: 700; background: #f8fafc; }
+  tr.clickable { cursor: pointer; }
+  tr.clickable:hover td { background: #f1f5f9; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12px; color: #475569; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .empty { color: #94a3b8; font-style: italic; padding: 6px 0; }
+  /* modo diagnóstico */
+  table.metrics { width: auto; min-width: 70%; }
+  .metrics td { min-width: 92px; }
+  .metrics td:first-child { min-width: 210px; }
+  .metrics td .cell { position: relative; }
+  .metrics td .cell i { position: absolute; left: 0; bottom: -3px; height: 3px; background: #1d4ed8; border-radius: 2px; opacity: .55; }
+  .metrics td.best { font-weight: 700; }
+  .metrics th.group, .metrics td.group-start { border-left: 1px solid #e2e8f0; }
+  .kind { font-size: 10.5px; color: #64748b; margin-left: 6px; }
+  .grid-diag { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 14px; }
+  .finding-group { margin-bottom: 8px; }
+  .finding-group .chips { margin-top: 4px; }
+  .fchip { padding: 2px 8px; border-radius: 10px; font-size: 12px; border: 1.5px solid; }
+  .fchip small { color: #475569; }
+  #case-text { white-space: pre-wrap; color: #334155; background: #f8fafc; padding: 8px; border-radius: 6px; max-height: 320px; overflow-y: auto; font-size: 12px; line-height: 1.5; margin-top: 6px; }
+  .mask { background: #334155; color: #334155; border-radius: 2px; user-select: none; }
+  details summary { cursor: pointer; color: #475569; font-weight: 600; }
+  .gold { border: 1.5px dashed #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
+  .gold.revealed { border-style: solid; border-color: #15803d; background: #f0fdf4; }
+  .gold-term { display: inline-block; padding: 2px 9px; border-radius: 10px; background: #dcfce7; border: 1.5px solid #15803d; margin: 3px 4px 0 0; font-weight: 600; }
+  .methods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .mcard { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; }
+  .mcard.drawn { border-color: #1d4ed8; box-shadow: 0 0 0 1px #1d4ed8 inset; }
+  .mcard h3 { font-size: 12.5px; margin: 0 0 5px; display: flex; justify-content: space-between; gap: 6px; }
+  .mcard h3 .res { font-weight: 600; font-size: 11.5px; }
+  .mrow { display: grid; grid-template-columns: 16px minmax(0, 1fr) 16px; gap: 4px; padding: 3px 4px; border-radius: 4px; cursor: pointer; align-items: center; border-left: 3px solid transparent; }
+  .mrow:hover { background: #f1f5f9; }
+  .mrow.sel { background: #fefce8; }
+  .mrow .d { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mrow .r { color: #94a3b8; font-variant-numeric: tabular-nums; }
+  .mrow .mbar { grid-column: 2; height: 3px; background: #f1f5f9; border-radius: 2px; }
+  .mrow .mbar i { display: block; height: 100%; background: #94a3b8; border-radius: 2px; }
+  .mrow.hit-exact { border-left-color: #15803d; background: #f0fdf4; }
+  .mrow.hit-tree { border-left-color: #c26a00; background: #fff7ed; }
+  .mark-exact { color: #15803d; font-weight: 700; }
+  .mark-tree { color: #c26a00; font-weight: 700; }
+  .ok { color: #15803d; }
+  .warn { color: #c26a00; }
+  .bad { color: #94a3b8; }
+  #path-details { min-height: 40px; margin-top: 8px; font-size: 12.5px; line-height: 1.5; }
+  a.dxlink { color: #1d4ed8; cursor: pointer; text-decoration: none; }
+  a.dxlink:hover { text-decoration: underline; }
+  @media (max-width: 1100px) { .grid-dx, .grid-diag { grid-template-columns: 1fr; } .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Explorador clínico — Projeto 3</h1>
+  <button class="tab" data-tab="dx">Por diagnóstico</button>
+  <button class="tab" data-tab="diag">Modo diagnóstico</button>
+  <a href="../graph_viewer/index.html" title="Grafo de cada um dos 56 casos do P1 em cada sistema">Comparador de grafos P1 × P2 × P3 →</a>
+</header>
+
+<main id="tab-dx">
+  <div class="controls">
+    <label>Doença <input type="text" id="dx-input" list="dx-list" placeholder="digite uma doença (em inglês, nome MeSH)" autocomplete="off"></label>
+    <datalist id="dx-list"></datalist>
+    <label>Grafo <select id="system-select"></select></label>
+    <label title="Esconde as arestas vistas em poucos casos de treino">Mín. casos <input type="range" id="min-cases" min="1" max="10" step="1" value="1"> <span id="min-value">1</span></label>
+    <button id="random-dx">🎲 aleatória</button>
+    <span class="hint" id="dx-hint"></span>
+  </div>
+  <div class="controls"><span class="hint">Populares:</span><div class="chips" id="popular"></div></div>
+  <div class="grid-dx">
+    <div>
+      <div class="dx-title" id="dx-title"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Vizinhança da doença no grafo</h2>
+        <div class="cy-box"><div class="cy" id="star"></div><div class="tip" id="star-tip"></div></div>
+        <div class="legend" id="star-legend"></div>
+        <div id="neighbor-box" style="margin-top:10px"><span class="hint">Clique num vizinho para ver as outras doenças ligadas a ele e navegar pelo grafo.</span></div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h2>Esta doença nos quatro grafos</h2>
+        <div id="compare-table"></div>
+        <div class="hint" style="margin-top:6px">Arestas de cada grupo no grafo de treino inteiro (4.000 casos), sem o corte do app. PrimeKG = arestas TREATED_BY/SUPPORTS confirmadas pelo PrimeKG. Clique numa linha para trocar de grafo.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main id="tab-diag" style="display:none">
+  <div class="panel">
+    <h2 style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">Desempenho no modo diagnóstico
+      <label class="hint" style="font-weight:400"><input type="radio" name="subset" value="all" checked> todos os casos</label>
+      <label class="hint" style="font-weight:400"><input type="radio" name="subset" value="gold_in_train"> só casos com a doença do gabarito no treino</label>
+    </h2>
+    <div id="metrics"></div>
+    <div class="hint" style="margin-top:6px">hit@k: a doença do gabarito está entre as k primeiras sugestões; MRR@5: média de 1/posição do primeiro acerto. "Exato" = mesmo descritor MeSH; "árvore" = ancestral ou descendente na árvore MeSH. Passe o mouse para ver o IC de 95% (bootstrap nos casos). Clique numa linha para desenhar os caminhos daquele método.</div>
+  </div>
+  <div class="grid-diag">
+    <div>
+      <div class="panel">
+        <div class="controls" style="margin-bottom:8px">
+          <button id="prev-case" title="Caso anterior">‹</button>
+          <select id="case-select" style="flex:1;min-width:0"></select>
+          <button id="next-case" title="Próximo caso">›</button>
+          <button id="random-case">🎲</button>
+        </div>
+        <div id="patient"></div>
+        <div id="findings"></div>
+        <div class="hint">Escondidos: os diagnósticos, os tratamentos e os achados que são a própria doença do gabarito. Os métodos só veem estes achados (e o LLM, também idade e sexo).</div>
+        <details style="margin-top:10px"><summary>Texto do caso (diagnósticos mascarados)</summary><div id="case-text"></div>
+          <div class="hint" style="margin-top:4px">Mascaramento automático pelos termos do NER e do gabarito: algumas menções podem escapar.</div></details>
+        <div class="gold" id="gold"></div>
+      </div>
+    </div>
+    <div>
+      <div class="methods" id="methods"></div>
+      <div class="panel" style="margin-top:12px">
+        <h2 style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Caminhos no grafo: achados → sugestões
+          <select id="path-method"></select><span class="hint" id="path-note" style="font-weight:400"></span></h2>
+        <div class="cy-box" style="height:480px"><div class="cy" id="paths"></div><div class="tip" id="paths-tip"></div></div>
+        <div class="legend" id="paths-legend"></div>
+        <div id="path-details"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const EX = __EXPLORER__;
+const DG = __DIAGNOSIS__;
+const SYSTEMS = __SYSTEMS__;
+const COLORS = __COLORS__;
+const SYS = Object.keys(SYSTEMS);
+const TYPE_NAMES = { symptom: "Sintoma", exam: "Exame", diagnosis: "Diagnóstico", treatment: "Tratamento", anatomical_site: "Sítio anatômico" };
+// grupo -> [título, tipo do vizinho, relações]
+const GROUP_INFO = {
+  exams: ["Exames", "exam", "CONFIRMS · REVEALS · EXCLUDES"],
+  treatments: ["Tratamentos", "treatment", "TREATED_BY"],
+  symptoms: ["Sintomas", "symptom", "SUPPORTS"],
+  sites: ["Sítios anatômicos", "anatomical_site", "LOCATED_IN"],
+};
+const GROUPS = EX.groups;
+const DISEASE_FIRST = { treatments: true, sites: true };   // a doença é a origem da aresta
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const color = (t, i) => (COLORS[t] || ["#e2e8f0", "#94a3b8"])[i];
+const pct = v => v === null || v === undefined ? "—" : (100 * v).toFixed(1) + "%";
+const swatch = t => `<span class="swatch" style="background:${color(t, 0)};border:1.5px solid ${color(t, 1)}"></span>`;
+const diseaseInfo = Object.fromEntries(EX.diseases.map(d => [d[0], d]));   // [nome, casos, mesh, pk trat., pk sint.]
+const dxLink = name => diseaseInfo[name] ? `<a class="dxlink" data-dx="${esc(name)}" title="ver no explorador">${esc(name)}</a>` : esc(name);
+
+function highlight(text, terms) {
+  let html = esc(text);
+  for (const t of terms) {
+    if (!t || t.length < 3) continue;
+    const re = new RegExp("\\b(" + esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")\\b", "gi");
+    html = html.replace(re, "<mark>$1</mark>");
+  }
+  return html;
+}
+
+// tooltip simples sobre um grafo do Cytoscape
+function attachTip(cy, tipId, textOf) {
+  const tip = $(tipId);
+  cy.on("mouseover", "node, edge", ev => {
+    const html = textOf(ev.target);
+    if (!html) return;
+    tip.innerHTML = html;
+    tip.style.display = "block";
+    const p = ev.renderedPosition, w = cy.container().clientWidth;
+    tip.style.left = Math.min(p.x + 14, w - 290) + "px";
+    tip.style.top = (p.y + 14) + "px";
+  });
+  cy.on("mouseout", "node, edge", () => { tip.style.display = "none"; });
+  cy.on("viewport", () => { tip.style.display = "none"; });
+}
+
+// ======================= aba "Por diagnóstico" =======================
+const ex = { dx: null, system: "p2_logreg", minCases: 1, focus: null };
+let starCy = null;
+
+function edgesOf(system, dx) { return (EX.edges[system][dx] || []).filter(e => e[3] >= ex.minCases); }
+// e = [grupo, vizinho, relação, n_cases, n_mentions, conf, primekg, frase, caso, [casos em cada grafo]]
+const nodeId = e => `${GROUP_INFO[GROUPS[e[0]]][1]}:${e[1]}`;
+
+function setDisease(name, keepFocus) {
+  if (!diseaseInfo[name]) return;
+  ex.dx = name;
+  if (!keepFocus) ex.focus = null;
+  $("dx-input").value = name;
+  $("dx-hint").textContent = "";
+  renderDisease();
+  writeHash();
+}
+
+function renderDisease() {
+  const [name, nCases, mesh, pkT, pkS] = diseaseInfo[ex.dx];
+  const edges = edgesOf(ex.system, ex.dx);
+  $("dx-title").innerHTML = `<h2>${esc(name)}</h2>
+    <span class="muted">aparece em <b>${nCases}</b> casos de treino</span>
+    ${mesh ? `<a class="dxlink" href="https://meshb.nlm.nih.gov/record/ui?ui=${esc(mesh)}" target="_blank" rel="noopener">MeSH ${esc(mesh)}</a>` : ""}
+    <span class="muted">· grafo: <b>${esc(SYSTEMS[ex.system])}</b></span>`;
+
+  let html = "";
+  GROUPS.forEach((g, gi) => {
+    const [title, type, rels] = GROUP_INFO[g];
+    const rows = edges.filter(e => e[0] === gi);
+    const maxN = Math.max(1, ...rows.map(e => e[3]));
+    let note = "";
+    if (g === "treatments" && pkT) note = `PrimeKG conhece ${pkT} tratamento(s) desta doença; ${rows.filter(e => e[6] === 1).length} aparecem aqui.`;
+    if (g === "symptoms" && pkS) note = `PrimeKG conhece ${pkS} sintoma(s) desta doença; ${rows.filter(e => e[6] === 1).length} aparecem aqui.`;
+    html += `<div class="panel"><h3>${swatch(type)} ${title} <span class="hint" style="font-weight:400">${rels}</span></h3>`;
+    if (!rows.length) html += `<div class="empty">Nenhuma aresta${ex.minCases > 1 ? ` com ≥ ${ex.minCases} casos` : ""} neste grafo.</div>`;
+    rows.forEach(e => {
+      const idx = edges.indexOf(e);
+      const dots = e[9].map((n, si) => `<b class="${n ? "on" : ""}" title="${esc(SYSTEMS[SYS[si]])}: ${n ? n + " casos" : "sem a aresta"}"></b>`).join("");
+      html += `<div class="row${ex.focus === nodeId(e) ? " focus open" : ""}" data-idx="${idx}">
+        <div class="row-top">
+          <span class="name" title="${esc(e[1])}">${esc(e[1])}${g === "exams" ? `<span class="tag ${e[2]}">${e[2]}</span>` : ""}${e[6] === 1 ? '<span class="pk" title="a aresta também está no PrimeKG">PrimeKG</span>' : ""}</span>
+          <span class="bar" title="${e[3]} casos de treino"><i style="width:${(100 * e[3] / maxN).toFixed(0)}%"></i></span>
+          <span class="num">${e[3]} caso${e[3] > 1 ? "s" : ""}</span>
+          <span class="conf" title="confiança média do classificador">${e[5] === null ? "—" : e[5].toFixed(2)}</span>
+        </div>
+        <div class="sent">“${highlight(EX.sentences[e[7]], [e[1], ex.dx])}”</div>
+        <div class="row-meta">${e[4]} menç${e[4] > 1 ? "ões" : "ão"} · frase de ${esc(e[8])} · nos grafos (P1, P2, P3-LR, P3-BERT):<span class="dots">${dots}</span> ${e[9].join(" / ")} casos</div>
+      </div>`;
+    });
+    if (note) html += `<div class="hint" style="margin-top:6px">${note}</div>`;
+    html += "</div>";
+  });
+  $("cards").innerHTML = html;
+  $("cards").querySelectorAll(".row").forEach(div => div.addEventListener("click", () => {
+    const e = edges[+div.dataset.idx];
+    const wasOpen = div.classList.contains("open");
+    $("cards").querySelectorAll(".row").forEach(d => d.classList.remove("open", "focus"));
+    ex.focus = wasOpen ? null : nodeId(e);
+    if (!wasOpen) div.classList.add("open", "focus");
+    focusStar();
+    if (ex.focus) showNeighbor(e[0], e[1]);
+    writeHash();
+  }));
+  renderStar(edges);
+  renderCompare();
+  if (ex.focus) {
+    const e = edges.find(x => nodeId(x) === ex.focus);
+    if (e) showNeighbor(e[0], e[1]); else ex.focus = null;
+  }
+  if (!ex.focus) $("neighbor-box").innerHTML = '<span class="hint">Clique num vizinho (no grafo ou na lista) para ver as outras doenças ligadas a ele e navegar pelo grafo.</span>';
+}
+
+function renderStar(edges) {
+  if (starCy) starCy.destroy();
+  const others = [], seen = new Set();
+  [...edges].sort((a, b) => a[0] - b[0] || b[3] - a[3]).forEach(e => {
+    const id = nodeId(e);
+    if (seen.has(id)) return;
+    seen.add(id);
+    others.push({ id, label: e[1], type: GROUP_INFO[GROUPS[e[0]]][1], group: e[0] });
+  });
+  const n = others.length;
+  const nodes = [{ data: { id: "dx", label: ex.dx, type: "diagnosis", center: true }, position: { x: 0, y: 0 } }];
+  others.forEach((o, i) => {
+    const angle = -Math.PI / 2 + 2 * Math.PI * i / Math.max(n, 1);
+    const r = n > 12 ? (i % 2 ? 215 : 150) : 160;   // dois anéis alternados para os rótulos não se sobreporem
+    nodes.push({ data: o, position: { x: r * Math.cos(angle), y: r * Math.sin(angle) } });
+  });
+  const maxN = Math.max(1, ...edges.map(e => e[3]));
+  const links = edges.map((e, k) => {
+    const other = nodeId(e), first = DISEASE_FIRST[GROUPS[e[0]]];
+    return { data: { id: "e" + k, source: first ? "dx" : other, target: first ? other : "dx", k,
+                     type: GROUP_INFO[GROUPS[e[0]]][1], w: 1 + 6 * Math.sqrt(e[3] / maxN), label: `${e[2]} · ${e[3]} caso${e[3] > 1 ? "s" : ""}` },
+             classes: e[2] === "EXCLUDES" ? "excl" : "" };
+  });
+  starCy = cytoscape({
+    container: $("star"),
+    elements: { nodes, edges: links },
+    layout: { name: "preset", fit: true, padding: 30 },
+    style: [
+      { selector: "node", style: { "label": "data(label)", "font-size": 13, "text-wrap": "wrap", "text-max-width": "110px", "width": 22, "height": 22,
+          "text-valign": "bottom", "text-margin-y": 3, "color": "#334155", "background-color": n => color(n.data("type"), 0),
+          "border-width": 2, "border-color": n => color(n.data("type"), 1) } },
+      { selector: "node[?center]", style: { "width": 46, "height": 46, "font-size": 16, "font-weight": "bold", "color": "#15803d", "border-width": 3,
+          "text-valign": "center", "text-background-color": "#ffffff", "text-background-opacity": 0.85, "text-background-padding": 3, "text-background-shape": "roundrectangle" } },
+      { selector: "edge", style: { "width": "data(w)", "curve-style": "straight", "line-color": e => color(e.data("type"), 1),
+          "target-arrow-color": e => color(e.data("type"), 1), "target-arrow-shape": "triangle", "arrow-scale": 0.7, "opacity": 0.5 } },
+      { selector: "edge.excl", style: { "line-style": "dashed" } },
+      { selector: ".faded", style: { "opacity": 0.12 } },
+      { selector: "node.hl", style: { "underlay-color": "#facc15", "underlay-opacity": 0.5, "underlay-padding": 6, "font-weight": "bold" } },
+      { selector: "edge.hl", style: { "opacity": 1, "label": "data(label)", "font-size": 9, "color": "#1e293b", "text-rotation": "autorotate",
+          "text-background-color": "#ffffff", "text-background-opacity": 0.9, "text-background-padding": 2 } },
+    ],
+  });
+  attachTip(starCy, "star-tip", el => {
+    if (el.isNode()) return el.data("center") ? "" : `${TYPE_NAMES[el.data("type")]} · <b>${esc(el.data("label"))}</b>`;
+    const e = edges[el.data("k")];
+    return `<b>${esc(e[1])}</b> · ${e[2]}<br>${e[3]} casos de treino, ${e[4]} menções${e[5] === null ? "" : `, conf. ${e[5].toFixed(2)}`}${e[6] === 1 ? "<br>✓ no PrimeKG" : ""}`;
+  });
+  starCy.on("tap", "node", ev => {
+    if (ev.target.data("center")) return;
+    ex.focus = ev.target.id();
+    $("cards").querySelectorAll(".row").forEach(d => {
+      const on = nodeId(edges[+d.dataset.idx]) === ex.focus;
+      d.classList.toggle("focus", on);
+      d.classList.toggle("open", on);
+    });
+    focusStar();
+    showNeighbor(ev.target.data("group"), ev.target.data("label"));
+    writeHash();
+  });
+  starCy.on("tap", ev => { if (ev.target === starCy) { ex.focus = null; focusStar(); $("cards").querySelectorAll(".row").forEach(d => d.classList.remove("focus", "open")); writeHash(); } });
+  focusStar();
+  $("star-legend").innerHTML = GROUPS.map(g => `<span>${swatch(GROUP_INFO[g][1])}${GROUP_INFO[g][0]}</span>`).join("") +
+    `<span>${swatch("diagnosis")}doença</span><span class="hint">espessura = nº de casos · tracejado = EXCLUDES</span>`;
+}
+
+function focusStar() {
+  if (!starCy) return;
+  starCy.elements().removeClass("hl faded");
+  if (!ex.focus) return;
+  const node = starCy.$id(ex.focus);
+  if (!node.length) return;
+  const focus = node.closedNeighborhood();
+  node.addClass("hl");
+  node.connectedEdges().addClass("hl");
+  starCy.elements().not(focus).addClass("faded");
+}
+
+// outras doenças ligadas ao mesmo vizinho (mesmo grafo): é o "passeio" pelo grafo
+function showNeighbor(group, label) {
+  const g = GROUPS[group];
+  const found = [];
+  for (const [dx, edges] of Object.entries(EX.edges[ex.system])) {
+    if (dx === ex.dx) continue;
+    for (const e of edges) if (e[0] === group && e[1] === label && e[3] >= ex.minCases) { found.push([dx, e[3], e[2]]); break; }
+  }
+  found.sort((a, b) => b[1] - a[1]);
+  const type = GROUP_INFO[g][1];
+  $("neighbor-box").innerHTML = `<h3>${swatch(type)} Outras doenças ligadas a <b>${esc(label)}</b> <span class="hint" style="font-weight:400">(${found.length}, neste grafo)</span></h3>
+    <div class="chips">${found.slice(0, 18).map(([dx, n, rel]) => `<span class="chip" data-dx="${esc(dx)}" title="${rel} · ${n} casos">${esc(dx)} <span class="muted">${n}</span></span>`).join("") || '<span class="empty">nenhuma outra doença do app</span>'}</div>`;
+}
+
+function renderCompare() {
+  let html = `<table><tr><th>grafo</th>${GROUPS.map(g => `<th>${GROUP_INFO[g][0].split(" ")[0]}</th>`).join("")}<th>PrimeKG</th></tr>`;
+  for (const s of SYS) {
+    const c = EX.counts[s][ex.dx] || [0, 0, 0, 0, 0];
+    html += `<tr class="clickable${s === ex.system ? " current" : ""}" data-system="${s}"><td>${esc(SYSTEMS[s])}</td>${c.map(v => `<td>${v}</td>`).join("")}</tr>`;
+  }
+  $("compare-table").innerHTML = html + "</table>";
+  $("compare-table").querySelectorAll("tr[data-system]").forEach(tr => tr.addEventListener("click", () => setSystem(tr.dataset.system)));
+}
+
+function setSystem(s) {
+  ex.system = s;
+  $("system-select").value = s;
+  renderDisease();
+  writeHash();
+}
+
+// ======================= aba "Modo diagnóstico" =======================
+const CASES = DG.cases;
+const caseById = Object.fromEntries(CASES.map(c => [c.id, c]));
+const MC = Object.fromEntries(DG.metric_columns.map((c, i) => [c, i]));
+const GRAPH_OF = DG.graph_of;
+const KIND = { popularity: "linha de base", cooccurrence: "linha de base", llm_only: "LLM", llm_graph: "LLM", llm_graph_hint: "LLM" };
+const isLLM = m => m.startsWith("llm");
+const FTYPES = [["symptom", "Sintomas"], ["exam", "Exames"], ["anatomical_site", "Sítios anatômicos"]];
+const dg = { caseId: CASES[0].id, revealed: false, method: null, sel: null, subset: "all" };
+let pathsCy = null;
+
+function metricRow(method, match) {
+  return DG.metrics.find(r => r[MC.method] === method && r[MC.subset] === dg.subset && r[MC.match] === match);
+}
+
+function bestGraphMethod() {
+  const graphs = Object.keys(GRAPH_OF).filter(m => !isLLM(m));
+  return graphs.sort((a, b) => (metricRow(b, "tree")?.[MC.mrr] ?? 0) - (metricRow(a, "tree")?.[MC.mrr] ?? 0))[0];
+}
+
+function renderMetrics() {
+  const cols = [["exact", "hit1"], ["exact", "hit5"], ["exact", "mrr"], ["tree", "hit1"], ["tree", "hit5"], ["tree", "mrr"]];
+  const values = DG.methods.map(m => cols.map(([match, k]) => { const r = metricRow(m, match); return r ? [r[MC[k]], r[MC[k + "_lo"]], r[MC[k + "_hi"]]] : null; }));
+  const best = cols.map((_, j) => Math.max(...values.map(v => v[j] ? v[j][0] : -1)));
+  const nCases = metricRow(DG.methods[0], "exact")?.[MC.n_cases];
+  let html = `<table class="metrics"><tr><th rowspan="2">método (${nCases} casos)</th><th colspan="3" class="group" style="text-align:center">acerto exato (mesmo descritor)</th><th colspan="3" class="group" style="text-align:center">acerto pela árvore MeSH</th></tr>
+    <tr>${cols.map(([, k], j) => `<th class="${j % 3 === 0 ? "group" : ""}">${{ hit1: "hit@1", hit5: "hit@5", mrr: "MRR@5" }[k]}</th>`).join("")}</tr>`;
+  DG.methods.forEach((m, i) => {
+    const clickable = GRAPH_OF[m] ? " clickable" : "";
+    html += `<tr class="${clickable}${m === dg.method ? " current" : ""}" data-method="${m}"><td>${esc(DG.method_names[m])}<span class="kind">${KIND[m] || "grafo"}</span></td>`;
+    values[i].forEach((v, j) => {
+      if (!v) { html += `<td class="${j % 3 === 0 ? "group-start" : ""}">—</td>`; return; }
+      const [val, lo, hi] = v;
+      const w = best[j] > 0 ? 100 * val / best[j] : 0;
+      html += `<td class="${j % 3 === 0 ? "group-start" : ""}${val === best[j] && val > 0 ? " best" : ""}" title="IC 95%: ${pct(lo)} – ${pct(hi)}">
+        <div class="cell">${cols[j][1] === "mrr" ? val.toFixed(3) : pct(val)}<i style="width:${w.toFixed(0)}%"></i></div></td>`;
+    });
+    html += "</tr>";
+  });
+  $("metrics").innerHTML = html + "</table>";
+  $("metrics").querySelectorAll("tr.clickable").forEach(tr => tr.addEventListener("click", () => { dg.method = tr.dataset.method; dg.sel = null; renderCase(); }));
+}
+
+function caseLabel(c, i) {
+  const sex = { Male: "masc.", Female: "fem." }[c.gender] || "?";
+  return `${i + 1}. ${c.id} · ${c.age ?? "?"} anos · ${sex}`;
+}
+
+function setCase(id) {
+  if (!caseById[id]) return;
+  dg.caseId = id;
+  dg.revealed = false;
+  dg.sel = null;
+  $("case-select").value = id;
+  renderCase();
+}
+
+function renderCase() {
+  const c = caseById[dg.caseId];
+  const sex = { Male: "masculino", Female: "feminino" }[c.gender] || "não informado";
+  $("patient").innerHTML = `<h2 style="font-size:15px;margin:0 0 8px">Paciente: ${c.age ?? "?"} anos, sexo ${sex}</h2>`;
+  let html = "";
+  for (const [t, title] of FTYPES) {
+    const fs = c.findings.filter(f => f[0] === t);
+    html += `<div class="finding-group"><b>${title}</b> <span class="muted">(${fs.length})</span><div class="chips">` +
+      (fs.map(f => `<span class="fchip" style="background:${color(t, 0)};border-color:${color(t, 1)}">${esc(f[1])}${f[2] ? ` <small>= ${esc(f[2])}</small>` : ""}</span>`).join("") || '<span class="empty">nenhum</span>') +
+      "</div></div>";
+  }
+  $("findings").innerHTML = html;
+  renderText(c);
+  renderGold(c);
+  renderMetrics();
+  renderMethods(c);
+  renderPaths(c);
+  writeHash();
+}
+
+function renderText(c) {
+  $("case-text").innerHTML = c.text.split(/⟦([^⟧]*)⟧/).map((part, i) => {
+    if (i % 2 === 0) return esc(part);
+    return dg.revealed ? `<mark title="diagnóstico mascarado">${esc(part)}</mark>`
+                       : `<span class="mask" title="diagnóstico escondido">${"█".repeat(Math.max(4, Math.min(14, Math.round(part.length / 1.6))))}</span>`;
+  }).join("");
+}
+
+function renderGold(c) {
+  const box = $("gold");
+  box.classList.toggle("revealed", dg.revealed);
+  if (!dg.revealed) {
+    box.innerHTML = `<button class="primary" id="reveal-btn">Revelar diagnóstico</button>
+      <span class="hint" style="margin-left:8px">mostra o gabarito e marca os acertos</span>`;
+    $("reveal-btn").addEventListener("click", () => { dg.revealed = true; renderCase(); });
+    return;
+  }
+  const hitBy = name => DG.methods.filter(m => ((DG.rankings[c.id] || {})[m] || []).some(r => r[0] === name && r[2])).map(m => DG.method_names[m]);
+  box.innerHTML = `<b>Gabarito</b> <span class="muted">(descritores MeSH major de doença do artigo)</span><div>` +
+    c.gold.map(g => { const by = hitBy(g); return `<span class="gold-term" title="${by.length ? "no top-5 de: " + esc(by.join(", ")) : "nenhum método acertou exatamente"}">${dxLink(g)}</span>`; }).join("") +
+    `</div><div class="muted" style="margin-top:6px">Artigo: <i>${esc(c.title)}</i></div>
+    <div class="muted" style="margin-top:4px">${c.gold_in_train ? `${c.gold_in_train} doença(s) do gabarito aparecem nos casos de treino.` : "Nenhuma doença do gabarito aparece no treino: só dá para acertar pela árvore."}</div>
+    <div class="legend"><span><span class="mark-exact">✓</span> acerto exato</span><span><span class="mark-tree">≈</span> acerto pela árvore MeSH</span></div>`;
+}
+
+function renderMethods(c) {
+  const ranks = DG.rankings[c.id] || {};
+  let html = "";
+  for (const m of DG.methods) {
+    const list = ranks[m] || [];
+    const maxScore = Math.max(0, ...list.map(r => r[1] ?? 0));
+    let res = "";
+    if (dg.revealed) {
+      const e = list.findIndex(r => r[2]), t = list.findIndex(r => r[3]);
+      res = e >= 0 ? `<span class="res ok">✓ na ${e + 1}ª</span>` : t >= 0 ? `<span class="res warn">≈ na ${t + 1}ª</span>` : '<span class="res bad">errou</span>';
+    }
+    html += `<div class="mcard${m === dg.method ? " drawn" : ""}"><h3><span>${esc(DG.method_names[m])}</span>${res}</h3>`;
+    if (!list.length) html += '<div class="empty">sem candidatos</div>';
+    list.forEach((r, i) => {
+      const [d, score, he, ht, ev] = r;
+      const cls = dg.revealed ? (he ? " hit-exact" : ht ? " hit-tree" : "") : "";
+      const sel = m === dg.method && dg.sel === i + 1 ? " sel" : "";
+      const mark = dg.revealed ? (he ? '<span class="mark-exact">✓</span>' : ht ? '<span class="mark-tree">≈</span>' : "") : "";
+      const title = ev || (score !== null ? `score ${score}` : "");
+      html += `<div class="mrow${cls}${sel}" data-method="${m}" data-rank="${i + 1}" title="${esc(title)}"><span class="r">${i + 1}</span><span class="d">${esc(d)}</span><span>${mark}</span>` +
+        (score !== null && maxScore > 0 ? `<span class="mbar"><i style="width:${(100 * score / maxScore).toFixed(0)}%"></i></span>` : "") + "</div>";
+    });
+    html += "</div>";
+  }
+  $("methods").innerHTML = html;
+  $("methods").querySelectorAll(".mrow").forEach(div => div.addEventListener("click", () => {
+    const m = div.dataset.method, rank = +div.dataset.rank;
+    if (GRAPH_OF[m]) { dg.sel = dg.sel === rank && dg.method === m ? null : rank; dg.method = m; renderMethods(c); renderMetrics(); renderPaths(c); writeHash(); }
+    else showOtherEvidence(m, rank);
+  }));
+}
+
+function showOtherEvidence(m, rank) {
+  const r = ((DG.rankings[dg.caseId] || {})[m] || [])[rank - 1];
+  if (!r) return;
+  const why = m === "popularity" ? "Mesma lista para todo caso: as doenças mais frequentes no treino." : "O LLM respondeu só com os achados, sem o grafo: não há caminho para desenhar.";
+  $("path-details").innerHTML = `<b>${esc(DG.method_names[m])}</b>, ${rank}ª sugestão: ${dxLink(r[0])}${r[4] ? ` <span class="muted">(${esc(r[4])})</span>` : ""}<div class="muted">${why}</div>`;
+}
+
+function renderPaths(c) {
+  if (pathsCy) pathsCy.destroy();
+  const m = dg.method;
+  const list = (DG.rankings[c.id] || {})[m] || [];
+  const paths = (DG.paths[c.id] || {})[m] || [];   // [achado, relação, posição, n_cases, peso]
+  $("path-method").value = m;
+  const graph = GRAPH_OF[m];
+  $("path-note").textContent = m === "llm_graph" ? `candidatos e arestas do grafo ${DG.method_names[graph] || graph}; o LLM escolheu e reordenou` :
+    isLLM(m) ? `arestas do grafo ${DG.method_names[graph] || graph} que ligam os achados às escolhas do LLM (sugestão fora do grafo fica sem aresta)` :
+    `até 4 arestas mais fortes por sugestão; espessura = idf × nº de casos`;
+
+  const order = { symptom: 0, exam: 1, anatomical_site: 2 };
+  const used = [...new Set(paths.map(p => p[0]))].sort((a, b) => order[c.findings[a][0]] - order[c.findings[b][0]] || c.findings[a][1].localeCompare(c.findings[b][1]));
+  const gapF = 30, gapD = Math.max(60, (used.length * gapF) / Math.max(list.length, 1));
+  const midF = (used.length - 1) * gapF / 2, midD = (list.length - 1) * gapD / 2;
+  const nodes = used.map((i, k) => ({ data: { id: "f" + i, label: c.findings[i][1], type: c.findings[i][0], side: "f" }, position: { x: 0, y: k * gapF - midF } }));
+  list.forEach((r, k) => {
+    const hit = dg.revealed ? (r[2] ? "exact" : r[3] ? "tree" : "miss") : "none";
+    nodes.push({ data: { id: "d" + (k + 1), label: `${k + 1}. ${r[0]}`, type: "diagnosis", side: "d", hit }, position: { x: 420, y: k * gapD - midD } });
+  });
+  const maxW = Math.max(1e-9, ...paths.map(p => Math.abs(p[4])));
+  const edges = paths.map((p, k) => ({ data: { id: "p" + k, source: "f" + p[0], target: "d" + p[2], k, type: c.findings[p[0]][0],
+    w: 1 + 6 * Math.abs(p[4]) / maxW, label: `${p[1]} · ${p[3]} caso${p[3] > 1 ? "s" : ""}` }, classes: p[1] === "EXCLUDES" ? "excl" : "" }));
+  pathsCy = cytoscape({
+    container: $("paths"),
+    elements: { nodes, edges },
+    layout: { name: "preset", fit: true, padding: 30 },
+    userZoomingEnabled: true,
+    style: [
+      { selector: "node", style: { "label": "data(label)", "font-size": 11, "width": 16, "height": 16, "color": "#334155", "text-valign": "center",
+          "background-color": n => color(n.data("type"), 0), "border-width": 2, "border-color": n => color(n.data("type"), 1) } },
+      { selector: 'node[side="f"]', style: { "text-halign": "left", "text-margin-x": -6 } },
+      { selector: 'node[side="d"]', style: { "text-halign": "right", "text-margin-x": 8, "width": 24, "height": 24, "font-size": 12.5, "font-weight": "bold" } },
+      { selector: 'node[hit="exact"]', style: { "border-color": "#15803d", "border-width": 4, "background-color": "#86efac", "color": "#15803d" } },
+      { selector: 'node[hit="tree"]', style: { "border-color": "#c26a00", "border-width": 4, "background-color": "#fed7aa", "color": "#9a3412" } },
+      { selector: 'node[hit="miss"]', style: { "border-color": "#94a3b8", "background-color": "#f1f5f9", "color": "#64748b" } },
+      { selector: "edge", style: { "width": "data(w)", "curve-style": "bezier", "line-color": e => color(e.data("type"), 1), "opacity": 0.45,
+          "target-arrow-shape": "triangle", "target-arrow-color": e => color(e.data("type"), 1), "arrow-scale": 0.6 } },
+      { selector: "edge.excl", style: { "line-style": "dashed" } },
+      { selector: ".faded", style: { "opacity": 0.1 } },
+      { selector: "edge.hl", style: { "opacity": 0.95, "label": "data(label)", "font-size": 9, "color": "#1e293b", "text-rotation": "autorotate",
+          "text-background-color": "#ffffff", "text-background-opacity": 0.9, "text-background-padding": 2 } },
+      { selector: "node.hl", style: { "underlay-color": "#facc15", "underlay-opacity": 0.5, "underlay-padding": 5 } },
+    ],
+  });
+  attachTip(pathsCy, "paths-tip", el => {
+    if (el.isNode()) {
+      if (el.data("side") === "f") { const f = c.findings[+el.id().slice(1)]; return `${TYPE_NAMES[f[0]]} · <b>${esc(f[1])}</b>${f[2] ? ` = ${esc(f[2])}` : ""}`; }
+      const r = list[+el.id().slice(1) - 1];
+      return `<b>${esc(r[0])}</b>${r[1] !== null ? `<br>score ${r[1]}` : ""}<br>${paths.filter(p => p[2] === +el.id().slice(1)).length} aresta(s) desenhada(s)`;
+    }
+    const p = paths[el.data("k")];
+    return `<b>${esc(c.findings[p[0]][1])}</b> –${p[1]}→ <b>${esc(list[p[2] - 1][0])}</b><br>visto em ${p[3]} casos de treino · peso ${p[4]}`;
+  });
+  pathsCy.on("tap", "node", ev => {
+    const id = ev.target.id();
+    if (id[0] === "d") { const rank = +id.slice(1); dg.sel = dg.sel === rank ? null : rank; renderMethods(c); focusPaths(c, list, paths); writeHash(); }
+    else { dg.sel = null; focusPaths(c, list, paths, id); }
+  });
+  pathsCy.on("tap", ev => { if (ev.target === pathsCy) { dg.sel = null; renderMethods(c); focusPaths(c, list, paths); } });
+  const legend = FTYPES.map(([t, title]) => `<span>${swatch(t)}${title.toLowerCase()}</span>`).join("") + `<span>${swatch("diagnosis")}sugestão</span>`;
+  $("paths-legend").innerHTML = legend + (dg.revealed ? '<span><span class="mark-exact">●</span> acerto exato</span><span><span class="mark-tree">●</span> pela árvore</span>' : "") +
+    '<span class="hint">tracejado = EXCLUDES (conta contra)</span>';
+  if (!paths.length) $("path-details").innerHTML = '<span class="empty">Sem caminhos para desenhar neste caso.</span>';
+  focusPaths(c, list, paths);
+}
+
+function focusPaths(c, list, paths, findingId) {
+  pathsCy.elements().removeClass("hl faded");
+  let focus = null;
+  if (dg.sel) {
+    const node = pathsCy.$id("d" + dg.sel);
+    focus = node.closedNeighborhood();
+    node.addClass("hl");
+    node.connectedEdges().addClass("hl");
+    const r = list[dg.sel - 1], mine = paths.filter(p => p[2] === dg.sel);
+    $("path-details").innerHTML = r ? `<b>${dg.sel}ª sugestão de ${esc(DG.method_names[dg.method])}: ${dxLink(r[0])}</b>${r[1] !== null ? ` <span class="muted">(score ${r[1]})</span>` : ""}
+      ${dg.revealed ? (r[2] ? ' <span class="ok">✓ acerto exato</span>' : r[3] ? ' <span class="warn">≈ acerto pela árvore</span>' : ' <span class="bad">não é do gabarito</span>') : ""}
+      <div>${mine.map(p => `${swatch(c.findings[p[0]][0])} ${esc(c.findings[p[0]][1])} –${p[1]}→ <span class="muted">${p[3]} casos de treino, peso ${p[4]}</span>`).join("<br>") || '<span class="empty">nenhuma aresta com os achados</span>'}</div>` : "";
+  } else if (findingId) {
+    const node = pathsCy.$id(findingId);
+    focus = node.closedNeighborhood();
+    node.addClass("hl");
+    node.connectedEdges().addClass("hl");
+    const f = c.findings[+findingId.slice(1)];
+    $("path-details").innerHTML = `${swatch(f[0])} <b>${esc(f[1])}</b> liga-se a ${node.connectedEdges().length} das sugestões.`;
+  } else if (paths.length) {
+    $("path-details").innerHTML = '<span class="hint">Clique numa sugestão (no grafo ou nos cartões acima) para ver as arestas que a sustentam.</span>';
+  }
+  if (focus) pathsCy.elements().not(focus).addClass("faded");
+}
+
+// ======================= navegação, abas e endereço =======================
+let tab = "dx";
+function showTab(t) {
+  tab = t;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  $("tab-dx").style.display = t === "dx" ? "" : "none";
+  $("tab-diag").style.display = t === "diag" ? "" : "none";
+  if (t === "dx") renderDisease(); else renderCase();
+  writeHash();
+}
+
+function writeHash() {
+  const p = new URLSearchParams();
+  if (tab === "dx") {
+    p.set("dx", ex.dx); p.set("g", ex.system);
+    if (ex.minCases > 1) p.set("min", ex.minCases);
+    if (ex.focus) p.set("foco", ex.focus);
+  } else {
+    p.set("caso", dg.caseId); p.set("m", dg.method);
+    if (dg.revealed) p.set("revelar", "1");
+    if (dg.sel) p.set("sel", dg.sel);
+  }
+  history.replaceState(null, "", "#" + p.toString());
+}
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (SYSTEMS[p.get("g")]) ex.system = p.get("g");
+  if (p.get("min")) ex.minCases = Math.max(1, Math.min(10, +p.get("min") || 1));
+  if (diseaseInfo[p.get("dx")]) ex.dx = p.get("dx");
+  if (p.get("foco")) ex.focus = p.get("foco");
+  if (caseById[p.get("caso")]) { dg.caseId = p.get("caso"); tab = "diag"; }
+  if (GRAPH_OF[p.get("m")]) dg.method = p.get("m");
+  dg.revealed = p.get("revelar") === "1";
+  dg.sel = p.get("sel") ? +p.get("sel") : null;
+}
+
+// controles
+$("dx-list").innerHTML = EX.diseases.map(d => `<option value="${esc(d[0])}">${d[1]} casos</option>`).join("");
+$("popular").innerHTML = EX.diseases.slice(0, 14).map(d => `<span class="chip" data-dx="${esc(d[0])}">${esc(d[0])}</span>`).join("");
+$("system-select").innerHTML = SYS.map(s => `<option value="${s}">${esc(SYSTEMS[s])}</option>`).join("");
+$("case-select").innerHTML = CASES.map((c, i) => `<option value="${c.id}">${esc(caseLabel(c, i))}</option>`).join("");
+$("methods").style.gridTemplateColumns = `repeat(${DG.methods.length > 8 ? 5 : 4}, minmax(0, 1fr))`;
+$("path-method").innerHTML = DG.methods.filter(m => GRAPH_OF[m]).map(m => `<option value="${m}">${esc(DG.method_names[m])}</option>`).join("");
+
+function findDisease(text) {
+  const q = text.trim().toLowerCase();
+  if (!q) return null;
+  return EX.diseases.find(d => d[0].toLowerCase() === q)?.[0] || null;
+}
+function onDiseaseInput(final) {
+  const value = $("dx-input").value;
+  const name = findDisease(value);
+  if (name) { setDisease(name); return; }
+  if (!final) return;
+  const q = value.trim().toLowerCase();
+  const like = EX.diseases.filter(d => d[0].toLowerCase().includes(q)).slice(0, 8);
+  $("dx-hint").innerHTML = like.length ? "Você quis dizer: " + like.map(d => `<span class="chip" data-dx="${esc(d[0])}">${esc(d[0])}</span>`).join(" ")
+    : `Doença fora da lista (só entram as vistas em ≥ ${EX.min_cases} casos de treino).`;
+}
+$("dx-input").addEventListener("input", () => onDiseaseInput(false));
+$("dx-input").addEventListener("change", () => onDiseaseInput(true));
+$("dx-input").addEventListener("keydown", ev => { if (ev.key === "Enter") onDiseaseInput(true); });
+$("system-select").addEventListener("change", ev => setSystem(ev.target.value));
+$("min-cases").addEventListener("input", ev => { ex.minCases = +ev.target.value; $("min-value").textContent = ex.minCases; renderDisease(); writeHash(); });
+$("random-dx").addEventListener("click", () => setDisease(EX.diseases[Math.floor(Math.random() * Math.min(200, EX.diseases.length))][0]));
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("[data-dx]");
+  if (!el || !diseaseInfo[el.dataset.dx]) return;
+  ev.preventDefault();
+  setDisease(el.dataset.dx);
+  if (tab !== "dx") showTab("dx");
+  window.scrollTo(0, 0);
+});
+const stepCase = d => { const i = CASES.findIndex(c => c.id === dg.caseId); setCase(CASES[(i + d + CASES.length) % CASES.length].id); };
+$("case-select").addEventListener("change", ev => setCase(ev.target.value));
+$("prev-case").addEventListener("click", () => stepCase(-1));
+$("next-case").addEventListener("click", () => stepCase(1));
+$("random-case").addEventListener("click", () => setCase(CASES[Math.floor(Math.random() * CASES.length)].id));
+$("path-method").addEventListener("change", ev => { dg.method = ev.target.value; dg.sel = null; renderCase(); });
+document.querySelectorAll('input[name="subset"]').forEach(r => r.addEventListener("change", ev => { dg.subset = ev.target.value; renderMetrics(); }));
+
+// estado inicial: o do endereço (#dx=...&g=... ou #caso=...&revelar=1), senão uma doença comum
+ex.dx = diseaseInfo["Tuberculosis"] ? "Tuberculosis" : EX.diseases[0][0];
+readHash();
+if (!dg.method) dg.method = bestGraphMethod();
+$("system-select").value = ex.system;
+$("min-cases").value = ex.minCases;
+$("min-value").textContent = ex.minCases;
+$("dx-input").value = ex.dx;
+$("case-select").value = dg.caseId;
+document.querySelectorAll('input[name="subset"]').forEach(r => { r.checked = r.value === dg.subset; });
+showTab(tab);
+</script>
+</body>
+</html>

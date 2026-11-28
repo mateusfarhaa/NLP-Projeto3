@@ -1,0 +1,6 @@
+pair_type,docs,pairs,LOCATED_IN,NONE,PERFORMED_ON,SUPPORTS,TARGETS,pct_positive,e1_negated,e2_negated,p1_positive,gold_not_in_pairs,note
+diagnosis-anatomical_site,54,453,117,336,0,0,0,25.8,39,0,440,0,
+exam-anatomical_site,63,940,0,680,260,0,0,27.7,10,0,940,5,
+symptom-diagnosis,54,251,0,239,0,12,0,4.8,27,30,228,0,partial gold (CAUSE é raro no MACCROBAT)
+treatment-anatomical_site,44,349,0,250,0,0,99,28.4,25,0,332,0,
+total,64,1993,117,1505,260,12,99,24.5,101,30,1940,5,

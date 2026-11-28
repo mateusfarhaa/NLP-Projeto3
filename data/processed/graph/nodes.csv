@@ -1,0 +1,3688 @@
+type,label,n_cases,mesh_ui
+anatomical_site,Blood,843,D001769
+exam,Tomography,774,D014054
+exam,Biopsy,698,D001706
+anatomical_site,Serum,585,D044967
+exam,Physical Examination,518,D010808
+anatomical_site,Cells,496,D002477
+symptom,Disease,427,D004194
+exam,Magnetic Resonance Imaging,406,D008279
+anatomical_site,Liver,360,D008099
+anatomical_site,Abdomen,344,D000005
+anatomical_site,Skin,332,D012867
+anatomical_site,Brain,304,D001921
+anatomical_site,Lung,294,D008168
+anatomical_site,Urine,253,D014556
+diagnosis,Hypertension,238,D006973
+symptom,Pain,222,D010146
+anatomical_site,Neck,193,D009333
+diagnosis,Anemia,188,D000740
+anatomical_site,Eye,186,D005123
+diagnosis,Carcinoma,185,D002277
+exam,Angiography,183,D000792
+symptom,Fever,183,D005334
+anatomical_site,Kidney,180,D007668
+exam,Staining and Labeling,175,D013194
+treatment,Antibodies,168,D000906
+exam,Blood Pressure,167,D001794
+anatomical_site,Head,164,D006257
+anatomical_site,Bone Marrow,164,D001853
+exam,Dissection,163,D004210
+exam,Ultrasonography,162,D014463
+diagnosis,Neoplasms,160,D009369
+diagnosis,Lymphadenopathy,153,D000072281
+symptom,Recurrence,148,D012008
+exam,Echocardiography,148,D004452
+anatomical_site,Pelvis,147,D010388
+anatomical_site,Lymph,145,D008196
+anatomical_site,Lymph Nodes,144,D008198
+anatomical_site,Lymphocytes,142,D008214
+diagnosis,Pneumonia,140,D011014
+exam,Creatinine,139,
+anatomical_site,Plasma,138,D010949
+symptom,Edema,136,D004487
+treatment,Creatinine,136,D003404
+anatomical_site,Back,135,D001415
+anatomical_site,Heart,130,D006321
+diagnosis,Thrombosis,125,D013927
+symptom,Inflammation,123,D007249
+exam,Platelet Count,119,D010976
+exam,Blood Cell Count,118,D001772
+anatomical_site,Neutrophils,116,D009504
+exam,Palpation,115,D010173
+diagnosis,Adenocarcinoma,112,D000230
+exam,C-Reactive Protein,111,
+exam,Immunohistochemistry,109,D007150
+symptom,Syndrome,104,D013577
+treatment,Anti-Bacterial Agents,102,D000900
+treatment,DNA,102,D004247
+exam,Electrocardiography,100,D004562
+anatomical_site,Spine,98,D013131
+symptom,Tachycardia,98,D013610
+exam,Visual Acuity,98,D014792
+treatment,Hospitalization,98,D006760
+anatomical_site,Colon,95,D003106
+diagnosis,Lymphoma,94,D008223
+treatment,Drainage,93,D004322
+exam,Endoscopy,93,D004724
+exam,Blood Sedimentation,93,D001799
+exam,Heart Rate,92,D006339
+anatomical_site,Blood Cells,90,D001773
+symptom,Necrosis,89,D009336
+diagnosis,Infections,87,D007239
+symptom,Leukocytosis,84,D007964
+anatomical_site,Face,82,D005145
+anatomical_site,Cerebrospinal Fluid,82,D002555
+treatment,Radiotherapy,80,D011878
+symptom,Fibrosis,78,D005355
+exam,Mass Screening,78,D008403
+exam,Urinalysis,77,D016482
+diagnosis,Thrombocytopenia,77,D013921
+diagnosis,Tuberculosis,76,D014376
+diagnosis,Pleural Effusion,76,D010996
+treatment,Lactic Acid,75,D019344
+anatomical_site,Tissues,75,D014024
+exam,Colonoscopy,73,D003113
+diagnosis,COVID-19,72,D000086382
+anatomical_site,Breast,70,D001940
+treatment,Enzymes,69,D004798
+anatomical_site,Hand,69,D006225
+treatment,Electrolytes,69,D004573
+diagnosis,Acidosis,69,D000138
+anatomical_site,Extremities,68,D005121
+diagnosis,Diabetes Mellitus,68,D003920
+exam,Gait,68,D005684
+treatment,C-Reactive Protein,68,D002097
+treatment,Oxygen,67,D010100
+anatomical_site,Leg,66,D007866
+diagnosis,Aneurysm,66,D000783
+exam,Cell Count,65,D002452
+diagnosis,Hypotension,65,D007022
+diagnosis,Hepatitis,62,D006505
+diagnosis,Heart Failure,62,D006333
+treatment,Glucose,61,D005947
+diagnosis,Rupture,60,D012421
+symptom,Hemorrhage,60,D006470
+anatomical_site,Cytoplasm,59,D003593
+exam,Flow Cytometry,59,D005434
+exam,Vital Signs,59,D055986
+exam,Auscultation,59,D001314
+diagnosis,Respiratory Insufficiency,58,D012131
+anatomical_site,Knee,58,D007717
+exam,Glucose,56,
+treatment,Calcium,56,D002118
+symptom,Abdominal Pain,55,D015746
+symptom,Splenomegaly,55,D013163
+exam,Liver Function Tests,55,D008111
+symptom,Atrophy,55,D001284
+symptom,Shock,54,D012769
+symptom,Proteinuria,54,D011507
+anatomical_site,Heart Ventricles,54,D006352
+symptom,Abscess,53,D000038
+exam,Radiography,53,D011859
+anatomical_site,Lower Extremity,52,D035002
+exam,Hematocrit,52,D006400
+anatomical_site,Pulmonary Artery,52,D011651
+symptom,Dyspnea,51,D004417
+exam,Sodium,51,
+anatomical_site,Arm,51,D001132
+exam,Body Mass Index,50,D015992
+anatomical_site,Stomach,50,D013270
+exam,Bilirubin,50,
+treatment,Aspartic Acid,50,D001224
+symptom,Vomiting,50,D014839
+diagnosis,Arthritis,50,D001168
+treatment,Insulin,50,D007328
+diagnosis,Hypothyroidism,50,D007037
+anatomical_site,Thorax,49,D013909
+exam,Microscopy,49,D008853
+symptom,Hyperplasia,49,D006965
+anatomical_site,Arteries,49,D001158
+diagnosis,Pulmonary Embolism,48,D011655
+exam,Potassium,48,
+anatomical_site,Muscles,47,D009132
+anatomical_site,Sputum,47,D013183
+treatment,Iron,47,D007501
+treatment,Bilirubin,47,D001663
+symptom,Cough,46,D003371
+anatomical_site,Uterus,46,D014599
+anatomical_site,Foot,46,D005528
+treatment,Ceftriaxone,46,D002443
+anatomical_site,Mouth,46,D009055
+exam,Respiratory Rate,46,D056152
+symptom,Headache,45,D006261
+anatomical_site,Spleen,45,D013154
+symptom,Diarrhea,45,D003967
+anatomical_site,Eosinophils,44,D004804
+treatment,Lead,44,D007854
+treatment,Critical Care,44,D003422
+symptom,Sepsis,44,D018805
+diagnosis,Stroke,44,D020521
+symptom,Death,44,D003643
+exam,Reflex,44,D012018
+treatment,Catheterization,44,D002404
+anatomical_site,Leukocytes,43,D007962
+treatment,Gadolinium,43,D005682
+exam,Alkaline Phosphatase,43,
+exam,Blood Urea Nitrogen,42,D001806
+diagnosis,Vasculitis,42,D014657
+diagnosis,Colitis,42,D003092
+diagnosis,Acute Kidney Injury,42,D058186
+symptom,Ascites,42,D001201
+exam,Body Temperature,41,D001831
+exam,Bronchoscopy,41,D001999
+anatomical_site,Hip,41,D006615
+exam,Leukocyte Count,40,D007958
+diagnosis,Breast Neoplasms,40,D001943
+symptom,Seizures,40,D012640
+symptom,Weight Loss,40,D015431
+diagnosis,Pericardial Effusion,40,D010490
+symptom,Atrial Fibrillation,40,D001281
+treatment,Hematoxylin,40,D006416
+diagnosis,Leukemia,40,D007938
+symptom,Fatigue,40,D005221
+treatment,Sodium,40,D012964
+exam,Coronary Angiography,39,D017023
+symptom,Erythema,39,D004890
+symptom,Jaundice,39,D007565
+anatomical_site,Ear,39,D004423
+symptom,Obesity,39,D009765
+exam,Genetic Testing,38,D005820
+diagnosis,Venous Thrombosis,38,D020246
+symptom,Hematoma,38,D006406
+exam,Lactic Acid,38,
+treatment,Steroids,38,D013256
+treatment,Vancomycin,38,D014640
+anatomical_site,Thigh,37,D013848
+anatomical_site,Pancreas,37,D010179
+treatment,Prednisone,37,D011241
+diagnosis,Syphilis,37,D013587
+symptom,Hypoxia,37,D000860
+anatomical_site,Ankle,36,D000842
+diagnosis,Hepatitis B,36,D006509
+symptom,Nausea,36,D009325
+exam,Muscle Strength,36,D053580
+treatment,Water,36,D014867
+symptom,Respiratory Sounds,36,D012135
+anatomical_site,Epithelium,36,D004848
+diagnosis,Sarcoma,35,D012509
+anatomical_site,Tooth,35,D014070
+exam,Urea,35,
+treatment,Desmin,35,D003893
+diagnosis,Meningitis,35,D008581
+treatment,Alanine,35,D000409
+diagnosis,Gastritis,35,D005756
+diagnosis,Pharyngitis,35,D010612
+diagnosis,Melanoma,34,D008545
+symptom,Disease Progression,34,D018450
+symptom,Ulcer,34,D014456
+treatment,Intubation,34,D007440
+symptom,Hepatomegaly,34,D006529
+anatomical_site,Aorta,34,D001011
+anatomical_site,Esophagus,34,D004947
+treatment,Chromatin,34,D002843
+exam,Laparoscopy,33,D010535
+symptom,Body Weight,33,D001835
+anatomical_site,Heart Atria,33,D006325
+exam,Blood Culture,33,D000071997
+symptom,Hypertrophy,33,D006984
+diagnosis,Osteoarthritis,32,D010003
+symptom,Chest Pain,32,D002637
+treatment,Thyroxine,32,D013974
+anatomical_site,Veins,32,D014680
+anatomical_site,Plasma Cells,31,D010950
+anatomical_site,Rectum,31,D012007
+treatment,RNA,31,D012313
+diagnosis,Dermatitis,31,D003872
+diagnosis,Neutropenia,31,D009503
+diagnosis,Hepatitis C,31,D006526
+anatomical_site,Monocytes,31,D009000
+treatment,Vimentin,31,D014746
+anatomical_site,Prostate,31,D011467
+treatment,Alkaline Phosphatase,31,D000469
+anatomical_site,Urinary Tract,31,D014551
+anatomical_site,Joints,30,D007596
+diagnosis,Pancytopenia,30,D010198
+treatment,Therapeutic Irrigation,30,D007507
+diagnosis,Wounds and Injuries,30,D014947
+diagnosis,Cataract,30,D002386
+treatment,Prednisolone,30,D011239
+anatomical_site,Dermis,30,D020405
+treatment,Rheumatoid Factor,30,D012217
+treatment,Potassium,29,D011188
+anatomical_site,Tongue,29,D014059
+anatomical_site,Duodenum,29,D004386
+symptom,Pallor,29,D010167
+treatment,Renal Dialysis,29,D006435
+anatomical_site,Anterior Chamber,29,D000867
+anatomical_site,Gallbladder,29,D005704
+treatment,Heparin,29,D006493
+diagnosis,Epilepsy,29,D004827
+diagnosis,Encephalitis,29,D004660
+treatment,Immunoglobulin G,29,D007074
+treatment,Elements,29,D004602
+exam,Calcium,29,
+symptom,Hematuria,28,D006417
+diagnosis,Hyponatremia,28,D007010
+anatomical_site,Fingers,28,D005385
+diagnosis,Pancreatitis,28,D010195
+anatomical_site,Mediastinum,28,D008482
+diagnosis,Brain Diseases,28,D001927
+anatomical_site,Nose,28,D009666
+exam,In Situ Hybridization,28,D017403
+exam,Prognosis,27,D011379
+treatment,Dexamethasone,27,D003907
+treatment,Blood Glucose,27,D001786
+treatment,Carcinoembryonic Antigen,27,D002272
+symptom,Coma,27,D003128
+exam,"Endoscopy, Digestive System",26,D016145
+treatment,Urea,26,D014508
+symptom,Myocardial Infarction,26,D009203
+symptom,Ischemia,26,D007511
+anatomical_site,Spinal Cord,26,D013116
+diagnosis,Coronary Artery Disease,26,D003324
+anatomical_site,"Aorta, Thoracic",26,D001013
+diagnosis,Hydronephrosis,26,D006869
+anatomical_site,Bone and Bones,26,D001842
+anatomical_site,Appendix,26,D001065
+exam,Computed Tomography Angiography,25,D000072226
+treatment,Agar,25,D000362
+treatment,Fibrin,25,D005337
+anatomical_site,Hair,25,D006197
+anatomical_site,Skull,25,D012886
+anatomical_site,Mandible,25,D008334
+anatomical_site,Bile,25,D001646
+exam,Electroencephalography,25,D004569
+anatomical_site,Aortic Valve,25,D001021
+diagnosis,Hypoalbuminemia,25,D034141
+anatomical_site,Membranes,24,D008566
+anatomical_site,Shoulder,24,D012782
+diagnosis,Lung Neoplasms,24,D008175
+anatomical_site,Lip,24,D008046
+diagnosis,Peritonitis,24,D010538
+anatomical_site,Scalp,24,D012535
+treatment,Collagen,24,D003094
+treatment,Coloring Agents,24,D004396
+diagnosis,Hydrocephalus,24,D006849
+exam,Lymphocyte Count,24,D018655
+diagnosis,Osteomyelitis,24,D010019
+treatment,Synaptophysin,24,D016708
+treatment,Methylprednisolone,24,D008775
+diagnosis,Pneumothorax,24,D011030
+exam,Glomerular Filtration Rate,24,D005919
+anatomical_site,Femoral Artery,23,D005263
+anatomical_site,Macrophages,23,D008264
+exam,Percussion,23,D010474
+anatomical_site,Central Nervous System,23,D002490
+anatomical_site,White Matter,23,D066127
+symptom,Tachypnea,23,D059246
+anatomical_site,Connective Tissue,23,D003238
+symptom,Lymphatic Metastasis,23,D008207
+symptom,Dehydration,23,D003681
+anatomical_site,Ileum,23,D007082
+diagnosis,Endocarditis,23,D004696
+treatment,Methotrexate,23,D008727
+anatomical_site,Axilla,23,D001365
+anatomical_site,Ovary,22,D010053
+treatment,Rituximab,22,D000069283
+exam,Prednisolone,22,
+treatment,Transaminases,22,D000637
+treatment,Injections,22,D007267
+exam,Pigmentation,21,D010858
+exam,Gastroscopy,21,D005773
+diagnosis,Hyperglycemia,21,D006943
+exam,Methylprednisolone,21,
+diagnosis,Eosinophilia,21,D004802
+symptom,Paresis,21,D010291
+symptom,Granuloma,21,D006099
+treatment,Progesterone,21,D011374
+diagnosis,Herpes Simplex,21,D006561
+anatomical_site,Orbit,21,D009915
+symptom,Bradycardia,21,D001919
+exam,Viral Load,21,D019562
+symptom,Fistula,21,D005402
+anatomical_site,Trachea,21,D014132
+treatment,Autoantibodies,21,D001323
+exam,Aspartic Acid,21,
+exam,Stroke Volume,21,D013318
+treatment,Acyclovir,21,D000212
+treatment,Length of Stay,21,D007902
+diagnosis,Hyperpigmentation,21,D017495
+anatomical_site,Retina,21,D012160
+exam,Blood Gas Analysis,21,D001784
+symptom,Back Pain,21,D001416
+exam,Procalcitonin,21,
+diagnosis,Cholecystitis,21,D002764
+anatomical_site,Portal Vein,21,D011169
+symptom,Dizziness,20,D004244
+treatment,Cyclophosphamide,20,D003520
+symptom,Confusion,20,D003221
+diagnosis,Leukopenia,20,D007970
+treatment,Copper,20,D003300
+symptom,Cysts,20,D003560
+exam,Autopsy,20,D001344
+anatomical_site,Abdominal Cavity,20,D034841
+exam,Paracentesis,20,D019152
+anatomical_site,Ureter,20,D014513
+exam,Fluorescein Angiography,20,D005451
+diagnosis,Hypokalemia,20,D007008
+exam,Prothrombin Time,20,D011517
+exam,Immunophenotyping,20,D016130
+treatment,Carboplatin,20,D016190
+treatment,Immunoglobulins,20,D007136
+treatment,Ciprofloxacin,20,D002939
+anatomical_site,Forehead,20,D005546
+diagnosis,Retinal Detachment,19,D012163
+treatment,Meropenem,19,D000077731
+anatomical_site,Coronary Vessels,19,D003331
+anatomical_site,Mitral Valve,19,D008943
+symptom,Cyanosis,19,D003490
+exam,Mammography,19,D008327
+diagnosis,Hypocalcemia,19,D006996
+exam,Occult Blood,19,D009780
+exam,Blood Glucose,19,
+treatment,Decompression,19,D003664
+treatment,Paraffin,19,D010232
+diagnosis,Hemangioma,19,D006391
+anatomical_site,Giant Cells,19,D015726
+treatment,Doxycycline,18,D004318
+symptom,Bacteremia,18,D016470
+anatomical_site,Abdominal Wall,18,D034861
+treatment,Folic Acid,18,D005492
+diagnosis,Respiratory Distress Syndrome,18,D012128
+diagnosis,Sarcoidosis,18,D012507
+treatment,Formaldehyde,18,D005557
+symptom,Hernia,18,D006547
+exam,Erythrocyte Indices,18,D004909
+anatomical_site,Frontal Lobe,18,D005625
+anatomical_site,Iris,18,D007498
+exam,Fluorescent Antibody Technique,18,D005455
+diagnosis,Hypoglycemia,18,D007003
+treatment,Vaccination,18,D014611
+symptom,Suppuration,18,D013492
+diagnosis,Appendicitis,18,D001064
+anatomical_site,Pericardium,18,D010496
+exam,International Normalized Ratio,18,D019934
+exam,Cardiac Catheterization,18,D006328
+exam,Laryngoscopy,18,D007828
+anatomical_site,Tail,18,D013623
+diagnosis,Lymphopenia,18,D008231
+diagnosis,Osteoporosis,18,D010024
+exam,Digital Rectal Examination,18,D051517
+anatomical_site,Molar,18,D008963
+diagnosis,Thrombocytosis,18,D013922
+treatment,Rehabilitation,18,D012046
+treatment,Proteins,18,D011506
+symptom,Hearing Loss,18,D034381
+diagnosis,Embolism,17,D004617
+treatment,Troponin,17,D014336
+exam,Neuroimaging,17,D059906
+exam,Cystoscopy,17,D003558
+diagnosis,Hypersensitivity,17,D006967
+anatomical_site,Pleura,17,D010994
+diagnosis,Asthma,17,D001249
+exam,Visual Analog Scale,17,D064232
+exam,Lipase,17,
+exam,Prednisone,17,
+symptom,Purpura,17,D011693
+diagnosis,Cholestasis,17,D002779
+diagnosis,Gastroesophageal Reflux,17,D005764
+diagnosis,Hyperemia,17,D006940
+symptom,Muscle Weakness,17,D018908
+symptom,Ataxia,17,D001259
+anatomical_site,Sclera,17,D012590
+exam,Serum Albumin,17,
+treatment,Immunotherapy,17,D007167
+anatomical_site,Ilium,17,D007085
+treatment,Tazobactam,17,D000078142
+treatment,Resuscitation,17,D012151
+anatomical_site,Middle Cerebral Artery,17,D020768
+anatomical_site,Fetus,17,D005333
+anatomical_site,Palate,17,D010159
+diagnosis,Malnutrition,17,D044342
+anatomical_site,Femur,17,D005269
+exam,"Biopsy, Needle",17,D001707
+diagnosis,Pulmonary Edema,17,D011654
+diagnosis,Scoliosis,17,D012600
+diagnosis,Urinary Retention,17,D016055
+treatment,Periodic Acid,17,D010504
+treatment,Lidocaine,17,D008012
+treatment,Procalcitonin,17,D000077740
+treatment,Phenobarbital,17,D010634
+diagnosis,Airway Obstruction,16,D000402
+diagnosis,Hypercalcemia,16,D006934
+treatment,Ammonia,16,D000641
+symptom,Diverticulum,16,D004240
+anatomical_site,Optic Nerve,16,D009900
+treatment,Warfarin,16,D014859
+treatment,Furosemide,16,D005665
+diagnosis,Ischemic Stroke,16,D000083242
+exam,Magnetic Resonance Angiography,16,D018810
+diagnosis,Uveitis,16,D014605
+exam,Alanine Transaminase,16,
+treatment,Metformin,16,D008687
+anatomical_site,Cornea,16,D003315
+treatment,Blood Transfusion,16,D001803
+anatomical_site,Renal Artery,16,D012077
+diagnosis,Hyperkalemia,16,D006947
+symptom,Paresthesia,16,D010292
+treatment,Lipase,16,D008049
+diagnosis,Bronchiectasis,16,D001987
+exam,Electromyography,16,D004576
+treatment,Azithromycin,16,D017963
+anatomical_site,Groin,16,D006119
+anatomical_site,Adipose Tissue,15,D000273
+symptom,Chills,15,D023341
+diagnosis,Leiomyoma,15,D007889
+treatment,Polyglactin 910,15,D011098
+treatment,Piperacillin,15,D010878
+anatomical_site,Subcutaneous Tissue,15,D040521
+anatomical_site,Cerebellum,15,D002531
+symptom,Myalgia,15,D063806
+treatment,Cisplatin,15,D002945
+treatment,Metronidazole,15,D008795
+treatment,Cholesterol,15,D002784
+treatment,Fibrinogen,15,D005340
+anatomical_site,Basal Ganglia,15,D001479
+anatomical_site,Vagina,15,D014621
+anatomical_site,Upper Extremity,15,D034941
+exam,Fluoroscopy,15,D005471
+treatment,Biomarkers,15,D015415
+diagnosis,Strabismus,15,D013285
+symptom,Hypokinesia,15,D018476
+anatomical_site,Wrist,15,D014953
+diagnosis,Glioma,15,D005910
+treatment,Doxorubicin,15,D004317
+treatment,Diuretics,15,D004232
+diagnosis,Glaucoma,15,D005901
+treatment,Vincristine,14,D014750
+treatment,Vitamin D,14,D014807
+anatomical_site,Elbow,14,D004550
+diagnosis,Teratoma,14,D013724
+anatomical_site,Sternum,14,D013249
+anatomical_site,Fascia,14,D005205
+anatomical_site,Mesentery,14,D008643
+exam,Medical History Taking,14,D008487
+treatment,Liver Transplantation,14,D016031
+diagnosis,Sinusitis,14,D012852
+treatment,Amoxicillin,14,D000658
+anatomical_site,Larynx,14,D007830
+exam,Neurologic Examination,14,D009460
+exam,Fibrinogen,14,
+anatomical_site,Blood Vessels,14,D001808
+treatment,Creatine Kinase,14,D003402
+treatment,Paclitaxel,14,D017239
+symptom,Sclerosis,14,D012598
+anatomical_site,Histiocytes,14,D006644
+exam,Thyroid Function Tests,14,D013960
+anatomical_site,Granulocytes,14,D006098
+diagnosis,Myositis,14,D009220
+exam,Cholesterol,14,
+symptom,Anorexia,14,D000855
+symptom,Apnea,14,D001049
+treatment,Fluorescein,14,D019793
+anatomical_site,Common Bile Duct,14,D003135
+anatomical_site,Scapula,13,D012540
+treatment,Amphotericin B,13,D000666
+exam,Partial Thromboplastin Time,13,D010314
+anatomical_site,Placenta,13,D010920
+exam,Apgar Score,13,D001034
+treatment,Parathyroid Hormone,13,D010281
+anatomical_site,Cecum,13,D002432
+treatment,Nivolumab,13,D000077594
+diagnosis,Alkalosis,13,D000471
+exam,Alanine,13,
+anatomical_site,Epidermis,13,D004817
+anatomical_site,Subretinal Fluid,13,D058471
+anatomical_site,Ascitic Fluid,13,D001202
+anatomical_site,Femoral Vein,13,D005268
+anatomical_site,Pupil,13,D011680
+treatment,Indicators and Reagents,13,D007202
+treatment,Dihydrotachysterol,13,D004097
+diagnosis,Lymphadenitis,13,D008199
+symptom,Syncope,13,D013575
+symptom,Epistaxis,13,D004844
+anatomical_site,Omentum,13,D009852
+anatomical_site,Maxillary Sinus,13,D008443
+treatment,Bevacizumab,13,D000068258
+treatment,Conservative Treatment,13,D000072700
+treatment,Oligoclonal Bands,13,D043025
+anatomical_site,Ribs,13,D012272
+anatomical_site,Mucous Membrane,13,D009092
+anatomical_site,Vertebral Body,13,D000083442
+treatment,Rubber,13,D012408
+treatment,Epinephrine,13,D004837
+treatment,Levofloxacin,13,D064704
+symptom,Pruritus,13,D011537
+treatment,Tacrolimus,13,D016559
+diagnosis,Thromboembolism,13,D013923
+anatomical_site,Exudates and Transudates,13,D005122
+anatomical_site,Hepatic Artery,12,D006499
+treatment,Zinc,12,D015032
+anatomical_site,Thyroid Gland,12,D013961
+diagnosis,Malaria,12,D008288
+anatomical_site,Maxilla,12,D008437
+diagnosis,Meningioma,12,D008579
+diagnosis,Contracture,12,D003286
+exam,Troponin,12,
+diagnosis,Fatty Liver,12,D005234
+diagnosis,Prostatic Neoplasms,12,D011471
+diagnosis,Surgical Wound,12,D000072836
+diagnosis,Conjunctivitis,12,D003231
+anatomical_site,Epithelioid Cells,12,D015622
+treatment,Thyroglobulin,12,D013954
+diagnosis,Renal Insufficiency,12,D051437
+diagnosis,Hypertelorism,12,D006972
+anatomical_site,Conjunctiva,12,D003228
+treatment,Amyloid,12,D000682
+treatment,Angioplasty,12,D017130
+anatomical_site,Jejunum,12,D007583
+symptom,Liver Cirrhosis,12,D008103
+treatment,Homocysteine,12,D006710
+diagnosis,Adenoma,12,D000236
+exam,Hand Strength,12,D018737
+diagnosis,Brain Edema,12,D001929
+treatment,Aldosterone,12,D000450
+treatment,Hydrocortisone,12,D006854
+diagnosis,Leiomyosarcoma,12,D007890
+treatment,Hydroxychloroquine,12,D006886
+anatomical_site,Hyphae,12,D025301
+anatomical_site,Jaw,12,D007568
+diagnosis,Ketosis,12,D007662
+diagnosis,Acne Vulgaris,12,D000152
+symptom,Tremor,12,D014202
+treatment,Aspirin,12,D001241
+anatomical_site,Sweat,12,D013542
+anatomical_site,Basement Membrane,12,D001485
+anatomical_site,Temporal Bone,12,D013701
+symptom,Diplopia,12,D004172
+diagnosis,Esophagitis,12,D004941
+anatomical_site,Nasopharynx,12,D009305
+symptom,Dysarthria,12,D004401
+diagnosis,Dementia,12,D003704
+anatomical_site,Vertebral Artery,11,D014711
+anatomical_site,Iliac Artery,11,D007083
+anatomical_site,Glomerular Basement Membrane,11,D050533
+treatment,Ampicillin,11,D000667
+anatomical_site,Knee Joint,11,D007719
+anatomical_site,Forearm,11,D005542
+treatment,Penicillins,11,D010406
+diagnosis,Myocarditis,11,D009205
+diagnosis,Hyperthyroidism,11,D006980
+diagnosis,Amyloidosis,11,D000686
+diagnosis,Multiple Myeloma,11,D009101
+treatment,Uric Acid,11,D014527
+symptom,Polyuria,11,D011141
+diagnosis,Hypertriglyceridemia,11,D015228
+symptom,Infarction,11,D007238
+exam,Comprehensive Metabolic Panel,11,D000093182
+treatment,Ceruloplasmin,11,D002570
+anatomical_site,Myocardium,11,D009206
+symptom,Asthenia,11,D001247
+anatomical_site,Subclavian Artery,11,D013348
+diagnosis,Parakeratosis,11,D010241
+exam,Urography,11,D014567
+anatomical_site,Cartilage,11,D002356
+symptom,Cellulitis,11,D002481
+diagnosis,Disseminated Intravascular Coagulation,11,D004211
+exam,Oxygen,11,
+diagnosis,Microcephaly,11,D008831
+anatomical_site,Diaphragm,11,D003964
+exam,Creatine Kinase,11,
+exam,Bone Marrow Examination,11,D001856
+anatomical_site,Parietal Lobe,11,D010296
+diagnosis,Autoimmune Diseases of the Nervous System,11,D020274
+anatomical_site,Skull Base,11,D019291
+treatment,Tracheostomy,11,D014139
+diagnosis,Pyuria,11,D011776
+treatment,Ethambutol,11,D004977
+exam,Methotrexate,11,
+diagnosis,Intestinal Obstruction,11,D007415
+symptom,Birth Weight,11,D001724
+diagnosis,Corneal Edema,11,D015715
+diagnosis,Psoriasis,11,D011565
+anatomical_site,Toes,11,D014034
+anatomical_site,Peritoneal Cavity,11,D010529
+treatment,Hemosiderin,11,D006485
+treatment,Silver,10,D012834
+treatment,Serum Albumin,10,D012709
+symptom,"Neoplasm, Residual",10,D018365
+exam,Ceftriaxone,10,
+treatment,Mycophenolic Acid,10,D009173
+treatment,Plasma Exchange,10,D010951
+anatomical_site,Cheek,10,D002610
+exam,Hydrocortisone,10,
+symptom,Aphasia,10,D001037
+diagnosis,Aortic Aneurysm,10,D001014
+treatment,Fluid Therapy,10,D005440
+treatment,Activities of Daily Living,10,D000203
+diagnosis,Exophthalmos,10,D005094
+exam,Troponin I,10,
+treatment,Tuberculin,10,D014373
+exam,Reticulocyte Count,10,D017701
+treatment,Epidermal Growth Factor,10,D004815
+anatomical_site,Peritoneum,10,D010537
+treatment,Etoposide,10,D005047
+diagnosis,Nasal Obstruction,10,D015508
+anatomical_site,Nasal Cavity,10,D009296
+diagnosis,Atherosclerosis,10,D050197
+diagnosis,Glomerulonephritis,10,D005921
+treatment,Methicillin,10,D008712
+anatomical_site,Urethra,10,D014521
+treatment,Levetiracetam,10,D000077287
+diagnosis,Stomatitis,10,D013280
+symptom,Empyema,10,D004653
+exam,Exercise Test,10,D005080
+diagnosis,Spinal Stenosis,10,D013130
+diagnosis,Otitis Media,10,D010033
+treatment,Chlorhexidine,10,D002710
+diagnosis,Diabetic Retinopathy,10,D003930
+treatment,Clindamycin,10,D002981
+diagnosis,Kyphosis,10,D007738
+anatomical_site,Coronary Sinus,10,D054326
+treatment,Metoprolol,10,D008790
+anatomical_site,Chin,9,D002680
+anatomical_site,Endometrium,9,D004717
+diagnosis,Thyroid Neoplasms,9,D013964
+diagnosis,Carcinoma in Situ,9,D002278
+exam,Tablets,9,
+exam,Sentinel Lymph Node Biopsy,9,D021701
+symptom,Failure to Thrive,9,D005183
+exam,Neoplasm Grading,9,D060787
+exam,Triglycerides,9,
+symptom,Calculi,9,D002137
+anatomical_site,Genitalia,9,D005835
+diagnosis,Radiculopathy,9,D011843
+symptom,Metaplasia,9,D008679
+diagnosis,Colic,9,D003085
+exam,Pericardiocentesis,9,D020519
+diagnosis,Goiter,9,D006042
+anatomical_site,Granulocyte Precursor Cells,9,D042381
+diagnosis,Endometriosis,9,D004715
+anatomical_site,Cranial Nerves,9,D003391
+anatomical_site,Buttocks,9,D002081
+anatomical_site,Carotid Arteries,9,D002339
+symptom,Constipation,9,D003248
+symptom,Hemolysis,9,D006461
+diagnosis,Diabetes Insipidus,9,D003919
+diagnosis,Rhabdomyolysis,9,D012206
+treatment,Polypropylenes,9,D011126
+exam,Vancomycin,9,
+treatment,Somatostatin,9,D013004
+diagnosis,Thrombophilia,9,D019851
+treatment,Voriconazole,9,D065819
+symptom,Hemoptysis,9,D006469
+symptom,Status Epilepticus,9,D013226
+treatment,Calcium Gluconate,9,D002125
+exam,Cerebral Angiography,9,D002533
+exam,Dexamethasone,9,
+treatment,Acetaminophen,9,D000082
+treatment,Gold,9,D006046
+anatomical_site,Incisor,9,D007180
+treatment,Chromogranin A,9,D053379
+treatment,Hygiene,9,D006920
+diagnosis,Alcoholism,9,D000437
+treatment,Alanine Transaminase,9,D000410
+anatomical_site,Megakaryocytes,9,D008533
+diagnosis,Intussusception,9,D007443
+diagnosis,Hypophosphatemia,9,D017674
+exam,Facial Expression,9,D005149
+anatomical_site,Thumb,9,D013933
+exam,Gynecological Examination,9,D058869
+treatment,Amikacin,9,D000583
+treatment,Calcitonin,9,D002116
+treatment,Ipilimumab,9,D000074324
+diagnosis,Multiple Sclerosis,9,D009103
+treatment,Isoniazid,9,D007538
+treatment,Triglycerides,9,D014280
+anatomical_site,Tricuspid Valve,9,D014261
+anatomical_site,Umbilicus,9,D014472
+exam,Frozen Sections,9,D005629
+treatment,"Antibodies, Antineutrophil Cytoplasmic",9,D019268
+treatment,Azathioprine,9,D001379
+symptom,Weight Gain,9,D015430
+anatomical_site,Splenic Artery,9,D013157
+exam,Audiometry,9,D001299
+exam,Cyclophosphamide,9,
+anatomical_site,Periosteum,9,D010521
+treatment,Octreotide,9,D015282
+treatment,Gases,9,D005740
+diagnosis,Liver Diseases,9,D008107
+diagnosis,Macular Edema,9,D008269
+anatomical_site,Pituitary Gland,9,D010902
+diagnosis,Sprains and Strains,8,D013180
+anatomical_site,Tibia,8,D013977
+diagnosis,Prostatic Hyperplasia,8,D011470
+treatment,Iodine,8,D007455
+diagnosis,Esophageal and Gastric Varices,8,D004932
+treatment,Testosterone,8,D013739
+exam,Serologic Tests,8,D012698
+diagnosis,Paraganglioma,8,D010235
+anatomical_site,Endothelial Cells,8,D042783
+diagnosis,Malocclusion,8,D008310
+anatomical_site,Cardia,8,D002299
+symptom,Emphysema,8,D004646
+treatment,Laminectomy,8,D007796
+anatomical_site,Epithelial Cells,8,D004847
+exam,Coombs Test,8,D003298
+treatment,Betamethasone,8,D001623
+anatomical_site,Erythrocytes,8,D004912
+treatment,Prolactin,8,D011388
+exam,Thoracentesis,8,D000069258
+treatment,Barium,8,D001464
+treatment,Trimethoprim,8,D014295
+treatment,Cytokines,8,D016207
+treatment,Sodium Bicarbonate,8,D017693
+treatment,Creatine,8,D003401
+anatomical_site,Eyebrows,8,D005138
+anatomical_site,Chromosomes,8,D002875
+treatment,Silk,8,D047011
+diagnosis,Rubella,8,D012409
+anatomical_site,Scrotum,8,D012611
+symptom,Arthralgia,8,D018771
+anatomical_site,Myometrium,8,D009215
+symptom,Cardiomegaly,8,D006332
+diagnosis,Glycosuria,8,D006029
+diagnosis,Diverticulitis,8,D004238
+diagnosis,Meningoencephalitis,8,D008590
+anatomical_site,Rib Cage,8,D000070602
+symptom,Cerebral Infarction,8,D002544
+diagnosis,Pulmonary Arterial Hypertension,8,D000081029
+treatment,Ganciclovir,8,D015774
+diagnosis,Lacerations,8,D022125
+treatment,Cyclosporine,8,D016572
+treatment,Rifampin,8,D012293
+treatment,Cefepime,8,D000077723
+anatomical_site,Temporal Lobe,8,D013702
+diagnosis,Papilledema,8,D010211
+exam,Oximetry,8,D010092
+diagnosis,Lipoma,8,D008067
+treatment,Carbon Dioxide,8,D002245
+treatment,Renin,8,D012083
+diagnosis,Papilloma,8,D010212
+diagnosis,Autoimmune Diseases,8,D001327
+treatment,Titanium,8,D014025
+diagnosis,Thymoma,8,D013945
+symptom,Pelvic Pain,8,D017699
+diagnosis,Pheochromocytoma,8,D010673
+diagnosis,Cholangitis,8,D002761
+symptom,Hypothermia,8,D007035
+symptom,Hypovolemia,8,D020896
+symptom,Lethargy,8,D053609
+diagnosis,Cardiac Tamponade,8,D002305
+anatomical_site,Humerus,8,D006811
+diagnosis,Cholelithiasis,8,D002769
+exam,Kidney Function Tests,8,D007677
+symptom,Oliguria,8,D009846
+diagnosis,Thyroiditis,8,D013966
+diagnosis,Thyrotoxicosis,8,D013971
+diagnosis,Brucellosis,8,D002006
+diagnosis,Nevus,8,D009506
+treatment,Phosphorus,8,D010758
+symptom,Polydipsia,8,D059606
+diagnosis,Myasthenia Gravis,8,D009157
+treatment,Polytetrafluoroethylene,8,D011138
+treatment,Antigens,8,D000941
+diagnosis,Nephritis,8,D009393
+treatment,Moxifloxacin,8,D000077266
+treatment,Tenofovir,7,D000068698
+diagnosis,Pericarditis,7,D010493
+diagnosis,Anuria,7,D001002
+symptom,Uterine Hemorrhage,7,D014592
+diagnosis,Liver Failure,7,D017093
+diagnosis,Astrocytoma,7,D001254
+diagnosis,Angioedema,7,D000799
+treatment,Continuous Renal Replacement Therapy,7,D000079664
+exam,Rituximab,7,
+treatment,Peroxidase,7,D009195
+exam,Carcinoembryonic Antigen,7,
+treatment,Complement C3,7,D003176
+anatomical_site,Nails,7,D009262
+anatomical_site,Sacrum,7,D012447
+diagnosis,Hypogonadism,7,D007006
+anatomical_site,Patella,7,D010329
+treatment,Cocaine,7,D003042
+exam,Drainage,7,
+treatment,Vitamin K,7,D014812
+symptom,Hemoperitoneum,7,D006465
+treatment,Erythropoietin,7,D004921
+diagnosis,Mydriasis,7,D015878
+exam,Spirometry,7,D013147
+treatment,Fluorouracil,7,D005472
+diagnosis,Encephalomalacia,7,D004678
+treatment,Gastric Bypass,7,D015390
+treatment,Tobramycin,7,D014031
+treatment,Tablets,7,D013607
+diagnosis,Lupus Nephritis,7,D008181
+anatomical_site,Hip Joint,7,D006621
+diagnosis,Rib Fractures,7,D012253
+diagnosis,Liposarcoma,7,D008080
+anatomical_site,Hepatocytes,7,D022781
+exam,Positron-Emission Tomography,7,D049268
+treatment,Dust,7,D004391
+anatomical_site,Cerebral Arteries,7,D002536
+anatomical_site,Penis,7,D010413
+treatment,Parenteral Nutrition,7,D010288
+treatment,Physical Therapy Modalities,7,D026741
+symptom,Overweight,7,D050177
+anatomical_site,Cerebrum,7,D054022
+treatment,Sulfamethoxazole,7,D013420
+anatomical_site,Pons,7,D011149
+anatomical_site,Occipital Lobe,7,D009778
+exam,Karyotyping,7,D007621
+treatment,Factor VIII,7,D005169
+exam,Cytogenetic Analysis,7,D020732
+diagnosis,Neuroblastoma,7,D009447
+diagnosis,Enteritis,7,D004751
+anatomical_site,Radial Artery,7,D017534
+exam,Response Evaluation Criteria in Solid Tumors,7,D066066
+treatment,Lipids,7,D008055
+treatment,Clopidogrel,7,D000077144
+treatment,Mannitol,7,D008353
+treatment,Polyethylene,7,D020959
+anatomical_site,Bile Ducts,7,D001652
+exam,Magnesium,7,
+exam,Arthroscopy,7,D001182
+exam,Gonioscopy,7,D006068
+anatomical_site,Fibroblasts,7,D005347
+treatment,Clavulanic Acid,7,D019818
+treatment,Radiofrequency Ablation,7,D000078703
+treatment,Amlodipine,7,D017311
+treatment,Pyrazinamide,7,D011718
+treatment,Analgesics,7,D000700
+treatment,Ketones,7,D007659
+treatment,C-Peptide,7,D002096
+anatomical_site,Fetal Heart,7,D005318
+treatment,Catecholamines,7,D002395
+diagnosis,Choledocholithiasis,7,D042883
+treatment,Protein C,7,D011486
+anatomical_site,Vocal Cords,7,D014827
+diagnosis,Substance-Related Disorders,7,D019966
+anatomical_site,Urinary Bladder,7,D001743
+symptom,Hyperbilirubinemia,7,D006932
+diagnosis,Hepatitis A,7,D006506
+symptom,Hoarseness,7,D006685
+symptom,Hematemesis,7,D006396
+treatment,Linezolid,7,D000069349
+diagnosis,Optic Neuritis,7,D009902
+anatomical_site,Eyelids,7,D005143
+treatment,Atorvastatin,7,D000069059
+diagnosis,Adrenal Insufficiency,7,D000309
+exam,Nerve Conduction Studies,7,D000092184
+exam,Body Surface Area,7,D001830
+treatment,Imipenem,7,D015378
+symptom,Chronic Disease,7,D002908
+symptom,Clinical Deterioration,7,D000075902
+anatomical_site,Corpus Callosum,7,D003337
+treatment,Rivaroxaban,7,D000069552
+treatment,Ibuprofen,7,D007052
+diagnosis,Sialorrhea,7,D012798
+diagnosis,Candidiasis,7,D002177
+diagnosis,Gout,7,D006073
+diagnosis,Demyelinating Diseases,7,D003711
+anatomical_site,Myeloid Cells,7,D022423
+diagnosis,Hypoparathyroidism,7,D007011
+diagnosis,Pneumoperitoneum,7,D011027
+anatomical_site,Dentition,7,D003817
+treatment,Cefazolin,7,D002437
+diagnosis,Agammaglobulinemia,7,D000361
+diagnosis,Sjogren's Syndrome,6,D012859
+diagnosis,Histoplasmosis,6,D006660
+diagnosis,Keratosis,6,D007642
+exam,Immunoglobulin G,6,
+exam,Clavulanic Acid,6,
+exam,Aortography,6,D001027
+diagnosis,Synovitis,6,D013585
+diagnosis,Pyelonephritis,6,D011704
+diagnosis,Folliculitis,6,D005499
+diagnosis,Lymphocytosis,6,D008218
+exam,Dermoscopy,6,D046169
+diagnosis,Metabolic Syndrome,6,D024821
+diagnosis,Poisoning,6,D011041
+exam,Nivolumab,6,
+exam,Olanzapine,6,
+exam,Cisplatin,6,
+diagnosis,Hepatic Encephalopathy,6,D006501
+exam,Hydroxychloroquine,6,
+exam,Acetaminophen,6,
+exam,Neoplasm Staging,6,D009367
+exam,Amoxicillin,6,
+exam,Phlebotomy,6,D018962
+exam,Cholangiography,6,D002758
+diagnosis,Hyperhidrosis,6,D006945
+diagnosis,Paramyxoviridae Infections,6,D018184
+exam,Incidental Findings,6,D033162
+diagnosis,Keratitis,6,D007634
+diagnosis,Urinary Tract Infections,6,D014552
+diagnosis,Myxoma,6,D009232
+exam,Phosphorus,6,
+diagnosis,Multiple Pulmonary Nodules,6,D055613
+diagnosis,Lyme Disease,6,D008193
+diagnosis,Hypernatremia,6,D006955
+exam,Chorionic Gonadotropin,6,
+diagnosis,Varicose Veins,6,D014648
+diagnosis,Plasmacytoma,6,D010954
+treatment,Coffee,6,D003069
+treatment,Amino Acids,6,D000596
+symptom,Muscle Spasticity,6,D009128
+symptom,Muscle Rigidity,6,D009127
+treatment,Gastrins,6,D005755
+treatment,Alcian Blue,6,D000423
+symptom,Melena,6,D008551
+treatment,Fluconazole,6,D015725
+symptom,Language Development Disorders,6,D007805
+anatomical_site,Granulation Tissue,6,D006097
+symptom,Intellectual Disability,6,D008607
+anatomical_site,Oropharynx,6,D009960
+anatomical_site,Glottis,6,D005931
+symptom,Hirsutism,6,D006628
+treatment,Povidone-Iodine,6,D011206
+diagnosis,Chylothorax,6,D002916
+symptom,Hemiplegia,6,D006429
+diagnosis,Colorectal Neoplasms,6,D015179
+diagnosis,Abdominal Abscess,6,D018784
+anatomical_site,Vulva,6,D014844
+treatment,Plasmapheresis,6,D010956
+diagnosis,Community-Acquired Pneumonia,6,D000098968
+anatomical_site,Frontal Sinus,6,D005626
+symptom,Gastrointestinal Hemorrhage,6,D006471
+anatomical_site,Mucus,6,D009093
+anatomical_site,Perineum,6,D010502
+anatomical_site,Spinal Canal,6,D013115
+treatment,Oxaliplatin,6,D000077150
+symptom,Neurologic Manifestations,6,D009461
+diagnosis,Brain Neoplasms,6,D001932
+symptom,Subarachnoid Hemorrhage,6,D013345
+treatment,Imatinib Mesylate,6,D000068877
+treatment,Infliximab,6,D000069285
+symptom,Signs and Symptoms,6,D012816
+treatment,Interferon-gamma,6,D007371
+anatomical_site,Mastoid,6,D008416
+treatment,Growth Hormone,6,D013006
+treatment,Granzymes,6,D053804
+anatomical_site,Lateral Ventricles,6,D020547
+diagnosis,Bacterial Infections,6,D001424
+treatment,Granulocyte Colony-Stimulating Factor,6,D016179
+treatment,Magnesium,6,D008274
+symptom,Polyps,6,D011127
+diagnosis,Bites and Stings,6,D001733
+treatment,Glial Fibrillary Acidic Protein,6,D005904
+anatomical_site,Keratinocytes,6,D015603
+treatment,Gentamicins,6,D005839
+diagnosis,Anaphylaxis,6,D000707
+anatomical_site,Iliac Vein,6,D007084
+treatment,Adalimumab,6,D000068879
+treatment,Nitrogen,6,D009584
+symptom,Paralysis,6,D010243
+symptom,Ophthalmoplegia,6,D009886
+anatomical_site,Facial Nerve,6,D005154
+anatomical_site,Foramen Ovale,6,D054085
+treatment,Protein S,6,D017293
+exam,Voriconazole,6,
+diagnosis,Duodenitis,6,D004382
+treatment,Tea,6,D013662
+treatment,Technetium,6,D013667
+treatment,Carbamazepine,6,D002220
+anatomical_site,Cavernous Sinus,6,D002426
+anatomical_site,Quadriceps Muscle,6,D052097
+anatomical_site,Radius,6,D011884
+anatomical_site,Respiratory System,6,D012137
+anatomical_site,Superficial Back Muscles,6,D064171
+anatomical_site,Basilar Artery,6,D001488
+anatomical_site,Atrial Septum,6,D054087
+diagnosis,Dry Eye Syndromes,6,D015352
+anatomical_site,Arterioles,6,D001160
+treatment,Cryotherapy,6,D017679
+anatomical_site,Anterior Cerebral Artery,6,D020771
+treatment,Valproic Acid,6,D014635
+exam,Troponin T,6,
+treatment,Colchicine,6,D003078
+exam,Thoracoscopy,6,D013906
+diagnosis,Febrile Neutropenia,6,D064147
+anatomical_site,Achilles Tendon,6,D000125
+anatomical_site,Acetabulum,6,D000077
+treatment,Cannabinoids,6,D002186
+treatment,Capecitabine,6,D000069287
+treatment,Tacrine,6,D013619
+diagnosis,Cytopenia,6,D000095542
+treatment,Benzodiazepines,6,D001569
+treatment,Enoxaparin,6,D017984
+treatment,Radiosurgery,6,D016634
+anatomical_site,Umbilical Cord,6,D014470
+symptom,Ecchymosis,6,D004438
+anatomical_site,Dentin,6,D003804
+diagnosis,Cystitis,6,D003556
+anatomical_site,Thoracic Vertebrae,6,D013904
+treatment,Docetaxel,6,D000077143
+anatomical_site,Milk,6,D008892
+treatment,Risperidone,6,D018967
+treatment,Diamond,6,D018130
+treatment,Calcitriol,6,D002117
+treatment,Sewage,6,D012722
+diagnosis,Lung Injury,5,D055370
+anatomical_site,Ophthalmic Artery,5,D009880
+treatment,Etanercept,5,D000068800
+anatomical_site,Myelin Sheath,5,D009186
+diagnosis,Lymphangioma,5,D008202
+anatomical_site,Skeleton,5,D012863
+treatment,Ethanol,5,D000431
+exam,Clopidogrel,5,
+treatment,Contraindications,5,D000075202
+anatomical_site,Popliteal Artery,5,D011150
+treatment,Fentanyl,5,D005283
+exam,Carbamazepine,5,
+treatment,Cyclin D1,5,D019938
+treatment,Epirubicin,5,D015251
+exam,Critical Care,5,
+diagnosis,Measles,5,D008457
+treatment,Gemcitabine,5,D000093542
+anatomical_site,Posterior Cerebral Artery,5,D020769
+treatment,Cyclopentolate,5,D003519
+treatment,Cytarabine,5,D003561
+treatment,Denosumab,5,D000069448
+diagnosis,Macroglossia,5,D008260
+diagnosis,Fibroma,5,D005350
+treatment,Indomethacin,5,D007213
+diagnosis,Rhabdomyosarcoma,5,D012208
+anatomical_site,Dura Mater,5,D004388
+diagnosis,Spinal Cord Compression,5,D013117
+diagnosis,Osteosarcoma,5,D012516
+anatomical_site,Cystic Duct,5,D003549
+anatomical_site,"Cranial Fossa, Posterior",5,D003388
+diagnosis,Scleritis,5,D015423
+treatment,Sorafenib,5,D000077157
+diagnosis,Root Resorption,5,D012391
+anatomical_site,Cerebellopontine Angle,5,D002530
+treatment,Temozolomide,5,D000077204
+diagnosis,Rhinitis,5,D012220
+diagnosis,Retinitis,5,D012173
+anatomical_site,Lymphocyte Subsets,5,D016131
+anatomical_site,Capillaries,5,D002196
+anatomical_site,Brachial Plexus,5,D001917
+diagnosis,Peptic Ulcer,5,D010437
+anatomical_site,Brachial Artery,5,D001916
+treatment,Timolol,5,D013999
+anatomical_site,Bicuspid,5,D001641
+anatomical_site,Arachnoid,5,D001099
+diagnosis,Peroneal Neuropathies,5,D020427
+anatomical_site,Anal Canal,5,D001003
+anatomical_site,Adrenal Glands,5,D000311
+treatment,Vitamin A,5,D014801
+diagnosis,Starvation,5,D013217
+anatomical_site,Epididymis,5,D004822
+diagnosis,Organizing Pneumonia,5,D000092124
+anatomical_site,Feces,5,D005243
+treatment,Lithium,5,D008094
+diagnosis,Mucormycosis,5,D009091
+anatomical_site,Langerhans Cells,5,D007801
+treatment,Massage,5,D008405
+treatment,Metanephrine,5,D008676
+anatomical_site,Immune System,5,D007107
+treatment,Nitrites,5,D009573
+treatment,Norepinephrine,5,D009638
+treatment,Ofloxacin,5,D015242
+treatment,Oxytocin,5,D010121
+diagnosis,Nephrocalcinosis,5,D009397
+diagnosis,Nephrolithiasis,5,D053040
+diagnosis,Venous Thromboembolism,5,D054556
+diagnosis,Vaginal Discharge,5,D019522
+anatomical_site,Gingiva,5,D005881
+anatomical_site,Gastrointestinal Tract,5,D041981
+diagnosis,Tracheal Stenosis,5,D014135
+diagnosis,Toxoplasmosis,5,D014123
+diagnosis,"Nystagmus, Pathologic",5,D009759
+treatment,Platelet Transfusion,5,D017713
+treatment,Polyethylene Terephthalates,5,D011093
+anatomical_site,Fibula,5,D005360
+anatomical_site,Fetal Blood,5,D005312
+anatomical_site,Heel,5,D006365
+symptom,Vision Disorders,5,D014786
+symptom,Trisomy,5,D014314
+exam,Pain Measurement,5,D010147
+symptom,Facies,5,D019066
+symptom,Dystonia,5,D004421
+exam,Omeprazole,5,
+exam,Ophthalmoscopy,5,D009887
+diagnosis,Dengue,5,D003715
+symptom,Deafness,5,D003638
+symptom,Subcutaneous Emphysema,5,D013352
+diagnosis,Aortic Dissection,5,D000784
+symptom,Vitreous Hemorrhage,5,D014823
+symptom,Arteriovenous Fistula,5,D001164
+symptom,Blister,5,D001768
+treatment,Acetylcholine,5,D000109
+exam,Parathyroid Hormone,5,
+symptom,Blindness,5,D001766
+diagnosis,Dyspareunia,5,D004414
+diagnosis,Enophthalmos,5,D015841
+diagnosis,Hypopigmentation,5,D017496
+diagnosis,Acute Coronary Syndrome,5,D054058
+symptom,Pupil Disorders,5,D011681
+symptom,Prolapse,5,D011391
+diagnosis,Coronary Disease,5,D003327
+diagnosis,Corneal Ulcer,5,D003320
+symptom,Hypergammaglobulinemia,5,D006942
+diagnosis,Carpal Tunnel Syndrome,5,D002349
+symptom,Miosis,5,D015877
+diagnosis,Histiocytosis,5,D015614
+diagnosis,Burns,5,D002056
+symptom,Hallucinations,5,D006212
+treatment,Clozapine,5,D003024
+symptom,Gliosis,5,D005911
+exam,Metoprolol,5,
+symptom,Neck Pain,5,D019547
+exam,Mitotic Index,5,D008940
+exam,Morphine,5,
+symptom,Paraplegia,5,D010264
+exam,Mycophenolic Acid,5,
+exam,Negative Staining,5,D016624
+diagnosis,"Bone Diseases, Metabolic",5,D001851
+symptom,Fetal Distress,5,D005316
+treatment,Amiodarone,5,D000638
+symptom,Hyperuricemia,5,D033461
+exam,Folic Acid,5,
+treatment,Chloramphenicol,5,D002701
+anatomical_site,Testis,5,D013737
+exam,Ureteroscopy,5,D018666
+anatomical_site,Tears,5,D013666
+treatment,Cefuroxime,5,D002444
+exam,Vital Capacity,5,D014797
+treatment,Cetirizine,5,D017332
+exam,"Fluorescent Antibody Technique, Direct",5,D019085
+anatomical_site,Ulna,5,D014457
+treatment,Cetuximab,5,D000068818
+exam,Prostate-Specific Antigen,5,
+exam,Warfarin,5,
+exam,Forced Expiratory Volume,5,D005541
+anatomical_site,Thalamus,5,D013788
+exam,Telemetry,5,D013686
+treatment,Antistreptolysin,5,D000989
+diagnosis,Insulin Resistance,5,D007333
+treatment,Antithrombin III,5,D000990
+diagnosis,Infertility,5,D007246
+symptom,Alopecia,5,D000505
+treatment,Propranolol,4,D011433
+treatment,Pregabalin,4,D000069583
+symptom,Flank Pain,4,D021501
+treatment,Petrolatum,4,D010577
+exam,Tuberculin Test,4,D014374
+exam,Rivaroxaban,4,
+treatment,Prostate-Specific Antigen,4,D017430
+treatment,Vaccines,4,D014612
+symptom,Gallstones,4,D042882
+diagnosis,Uremia,4,D014511
+diagnosis,Pneumocephalus,4,D011007
+treatment,Polymyxin B,4,D011112
+exam,Microbial Sensitivity Tests,4,D008826
+treatment,Phenytoin,4,D010672
+treatment,Platinum,4,D010984
+symptom,Hemothorax,4,D006491
+treatment,Phototherapy,4,D010789
+diagnosis,Priapism,4,D011317
+diagnosis,Polymyositis,4,D017285
+diagnosis,Polymyalgia Rheumatica,4,D011111
+exam,Methimazole,4,
+exam,Renal Dialysis,4,
+exam,Thyroxine,4,
+diagnosis,Tonsillitis,4,D014069
+exam,Meropenem,4,
+symptom,Heart Block,4,D006327
+treatment,Thyroid Hormones,4,D013963
+symptom,Eye Pain,4,D058447
+treatment,Prothrombin,4,D011516
+diagnosis,Sacroiliitis,4,D058566
+treatment,Stainless Steel,4,D013193
+treatment,Steel,4,D013232
+diagnosis,Urticaria,4,D014581
+treatment,Sulbactam,4,D013407
+treatment,Tranexamic Acid,4,D014148
+symptom,Brain Death,4,D001926
+exam,gamma-Glutamyltransferase,4,
+treatment,Tamoxifen,4,D013629
+symptom,Azotemia,4,D053099
+symptom,Atrioventricular Block,4,D054537
+symptom,Atrial Flutter,4,D001282
+symptom,Amenorrhea,4,D000568
+exam,Photography,4,D010781
+symptom,Angina Pectoris,4,D000787
+diagnosis,Respiratory Tract Infections,4,D012141
+symptom,Catatonia,4,D002389
+diagnosis,Pulmonary Valve Stenosis,4,D011666
+treatment,Punctures,4,D011677
+treatment,Sirolimus,4,D020123
+treatment,Tyrosine,4,D014443
+exam,Uric Acid,4,
+exam,Valproic Acid,4,
+treatment,Thrombopoietin,4,D013926
+diagnosis,Spondylosis,4,D055009
+treatment,Ramipril,4,D017257
+symptom,Endoleak,4,D057867
+exam,Nitrogen,4,
+treatment,Trastuzumab,4,D000068878
+diagnosis,Skin Ulcer,4,D012883
+treatment,Reticulin,4,D012155
+exam,Vitamin D,4,
+symptom,Delirium,4,D003693
+treatment,Sand,4,D000080463
+exam,Paclitaxel,4,
+treatment,Coagulase,4,D003030
+treatment,Olanzapine,4,D000077152
+diagnosis,Uterine Inversion,4,D019687
+treatment,Adrenocorticotropic Hormone,4,D000324
+treatment,Amphetamine,4,D000661
+treatment,Everolimus,4,D000068338
+treatment,Factor V,4,D005165
+treatment,Fatty Acids,4,D005227
+treatment,Fenofibrate,4,D011345
+treatment,Allopurinol,4,D000493
+treatment,Albuterol,4,D000420
+treatment,Gelatin,4,D005780
+treatment,Albendazole,4,D015766
+treatment,Acids,4,D000143
+treatment,Estradiol,4,D004958
+exam,Cardiac Output,4,D002302
+treatment,Acetylcysteine,4,D000111
+treatment,Glycogen,4,D006003
+exam,Hospitalization,4,
+exam,Capsule Endoscopy,4,D053704
+exam,Calcitonin,4,
+symptom,Urinary Incontinence,4,D014549
+treatment,Heroin,4,D003932
+treatment,Hormones,4,D006728
+treatment,Asparaginase,4,D001215
+treatment,Enteral Nutrition,4,D004750
+treatment,Hydralazine,4,D006830
+treatment,Cephalexin,4,D002506
+treatment,Clonazepam,4,D002998
+exam,Doxorubicin,4,
+treatment,Chorionic Gonadotropin,4,D006063
+exam,"Diagnostic Tests, Routine",4,D003955
+treatment,Colistin,4,D003091
+treatment,Congo Red,4,D003224
+exam,Diagnostic Imaging,4,D003952
+treatment,Chemoradiotherapy,4,D059248
+exam,DNA,4,
+exam,Cystography,4,D000070621
+treatment,Enema,4,D004733
+exam,Cyclosporine,4,
+exam,Estradiol,4,
+treatment,Capsules,4,D002214
+exam,Fluconazole,4,
+treatment,Bupivacaine,4,D002045
+exam,Technetium,4,
+treatment,Bortezomib,4,D000069286
+treatment,Embryo Transfer,4,D004624
+treatment,Emtricitabine,4,D000068679
+treatment,Hyaluronic Acid,4,D006820
+exam,Hysteroscopy,4,D015907
+symptom,Hyphema,4,D006988
+symptom,Myoclonus,4,D009207
+exam,Antibodies,4,
+exam,Anti-Bacterial Agents,4,
+exam,Amphotericin B,4,
+treatment,Myogenin,4,D018008
+exam,Amlodipine,4,
+treatment,Neoadjuvant Therapy,4,D020360
+exam,Isoniazid,4,
+symptom,Paraparesis,4,D020335
+treatment,Nutritional Support,4,D018529
+treatment,Oral Hygiene,4,D009910
+treatment,Minocycline,4,D008911
+diagnosis,Vitamin D Deficiency,4,D014808
+diagnosis,Ventricular Dysfunction,4,D018754
+exam,Letrozole,4,
+exam,Levetiracetam,4,
+treatment,Palliative Care,4,D010166
+exam,Lorazepam,4,
+diagnosis,Venous Insufficiency,4,D014689
+treatment,Pantoprazole,4,D000077402
+treatment,Pemetrexed,4,D000068437
+treatment,Morphine,4,D009020
+treatment,Methenamine,4,D008709
+treatment,Immunoglobulin A,4,D007070
+symptom,"Reflex, Abnormal",4,D012021
+exam,Ibuprofen,4,
+symptom,Spasm,4,D013035
+exam,Immunoglobulin E,4,
+treatment,Intrinsic Factor,4,D007437
+symptom,Rhinorrhea,4,D000086722
+treatment,Itraconazole,4,D017964
+treatment,Labetalol,4,D007741
+treatment,Lactulose,4,D007792
+exam,Bisoprolol,4,
+treatment,Letrozole,4,D000077289
+symptom,Parasitemia,4,D018512
+treatment,Lisinopril,4,D017706
+exam,Azathioprine,4,
+symptom,Quadriplegia,4,D011782
+exam,Immunoglobulins,4,
+exam,Atorvastatin,4,
+treatment,Luteinizing Hormone,4,D007986
+symptom,Postoperative Complications,4,D011183
+exam,Interleukin-2,4,
+symptom,Photophobia,4,D020795
+treatment,Digoxin,4,D004077
+treatment,von Willebrand Factor,4,D014841
+diagnosis,Neurofibroma,4,D009455
+diagnosis,Gynecomastia,4,D006177
+diagnosis,Arteriosclerosis,4,D001161
+diagnosis,Liver Abscess,4,D008100
+diagnosis,Hypercholesterolemia,4,D006937
+diagnosis,Otitis,4,D010031
+anatomical_site,Sternoclavicular Joint,4,D013247
+diagnosis,Esotropia,4,D004948
+diagnosis,Essential Hypertension,4,D000075222
+anatomical_site,Hypopharynx,4,D007013
+anatomical_site,Clavicle,4,D002968
+diagnosis,Hyperferritinemia,4,D000085583
+anatomical_site,Circle of Willis,4,D002941
+diagnosis,Herpes Zoster,4,D006562
+diagnosis,Panniculitis,4,D015434
+diagnosis,Cushing Syndrome,4,D003480
+diagnosis,Dermoid Cyst,4,D003884
+anatomical_site,Choroid,4,D002829
+diagnosis,Dental Caries,4,D003731
+diagnosis,Hamartoma,4,D006222
+diagnosis,Mitochondrial Diseases,4,D028361
+diagnosis,Hand-Foot Syndrome,4,D060831
+anatomical_site,Intervertebral Disc,4,D007403
+diagnosis,Cystic Fibrosis,4,D003550
+diagnosis,Neuritis,4,D009443
+anatomical_site,Centromere,4,D002503
+diagnosis,Aortic Coarctation,4,D001017
+diagnosis,Cystadenocarcinoma,4,D003536
+diagnosis,Cheilitis,4,D002613
+anatomical_site,Spores,4,D013170
+diagnosis,Aspergillosis,4,D001228
+anatomical_site,Elastic Tissue,4,D004547
+anatomical_site,Popliteal Vein,4,D011152
+anatomical_site,Pleural Cavity,4,D035422
+diagnosis,Optic Atrophy,4,D009896
+anatomical_site,Gastric Mucosa,4,D005753
+anatomical_site,Pharynx,4,D010614
+diagnosis,Eczema,4,D004485
+anatomical_site,Fruit,4,D005638
+anatomical_site,Fourth Ventricle,4,D020546
+anatomical_site,Pericardial Fluid,4,D000069236
+anatomical_site,Rectus Abdominis,4,D017568
+diagnosis,Brain Ischemia,4,D002545
+diagnosis,Odontoma,4,D009810
+diagnosis,Glioblastoma,4,D005909
+anatomical_site,Retinal Pigment Epithelium,4,D055213
+diagnosis,Hypoproteinemia,4,D007019
+anatomical_site,Ethmoid Sinus,4,D005005
+diagnosis,Osteitis,4,D010000
+diagnosis,Duodenal Ulcer,4,D004381
+anatomical_site,Esophageal Mucosa,4,D000071041
+anatomical_site,Saliva,4,D012463
+anatomical_site,Epiglottis,4,D004825
+diagnosis,Osteomalacia,4,D010018
+diagnosis,Non-alcoholic Fatty Liver Disease,4,D065626
+anatomical_site,Endothelium,4,D004727
+diagnosis,Osteophyte,4,D054850
+diagnosis,Keratoconus,4,D007640
+anatomical_site,Pollen,4,D011058
+anatomical_site,Lumbar Vertebrae,4,D008159
+anatomical_site,Mouth Mucosa,4,D009061
+diagnosis,"Hemoglobinuria, Paroxysmal",4,D006457
+diagnosis,Myelitis,4,D009187
+anatomical_site,Meninges,4,D008578
+anatomical_site,Lacrimal Apparatus,4,D007765
+anatomical_site,Ankle Joint,4,D000843
+diagnosis,Moyamoya Disease,4,D009072
+diagnosis,Hematocolpos,4,D006399
+anatomical_site,Lumbosacral Region,4,D008161
+anatomical_site,Tympanic Membrane,4,D014432
+anatomical_site,Ulnar Nerve,4,D014459
+diagnosis,Myoma,4,D009214
+diagnosis,Craniosynostoses,4,D003398
+anatomical_site,Axillary Vein,4,D001367
+anatomical_site,Basophils,4,D001491
+diagnosis,Myopia,4,D009216
+anatomical_site,Biliary Tract,4,D001659
+anatomical_site,Meniscus,4,D000072600
+diagnosis,Fecal Incontinence,4,D005242
+anatomical_site,Medulla Oblongata,4,D008526
+diagnosis,Intracranial Aneurysm,4,D002532
+diagnosis,Intestinal Perforation,4,D007416
+diagnosis,Foreign Bodies,4,D005547
+diagnosis,Choriocarcinoma,4,D002822
+diagnosis,Hyperparathyroidism,4,D006961
+diagnosis,Pituitary Neoplasms,4,D010911
+anatomical_site,Manubrium,4,D008371
+diagnosis,Hyperphosphatemia,4,D054559
+anatomical_site,Bronchi,4,D001980
+anatomical_site,Brain Stem,4,D001933
+diagnosis,Hyperprolactinemia,4,D006966
+diagnosis,Periodontitis,4,D010518
+diagnosis,Mucositis,4,D052016
+diagnosis,Common Cold,3,D003139
+anatomical_site,Paranasal Sinuses,3,D010256
+treatment,Extracorporeal Membrane Oxygenation,3,D015199
+treatment,Immunoglobulin E,3,D007073
+treatment,Immunoglobulin M,3,D007075
+symptom,Margins of Excision,3,D000072662
+exam,Aspirin,3,
+diagnosis,Molluscum Contagiosum,3,D008976
+anatomical_site,Parotid Gland,3,D010306
+diagnosis,Mediastinitis,3,D008480
+anatomical_site,Median Nerve,3,D008475
+treatment,Interleukin-6,3,D015850
+symptom,Gangrene,3,D005734
+diagnosis,Calcinosis,3,D002114
+anatomical_site,Peroneal Nerve,3,D010543
+diagnosis,Mediastinal Cyst,3,D008476
+treatment,Eplerenone,3,D000077545
+anatomical_site,Periodontal Ligament,3,D010513
+treatment,Induction Chemotherapy,3,D060828
+symptom,Multiple Organ Failure,3,D009102
+treatment,Indocyanine Green,3,D007208
+symptom,Mania,3,D000087122
+treatment,Ethiodized Oil,3,D004998
+anatomical_site,Pectoralis Muscles,3,D010369
+exam,Cardiotocography,3,D015148
+exam,Atenolol,3,
+treatment,Gabapentin,3,D000077206
+treatment,Ifosfamide,3,D007069
+symptom,Hypercapnia,3,D006935
+symptom,Hemoglobinuria,3,D006456
+treatment,Glycemic Control,3,D000085002
+exam,Barium Enema,3,D000071941
+anatomical_site,Nerve Fibers,3,D009412
+treatment,Glypicans,3,D053673
+treatment,Goserelin,3,D017273
+exam,Linezolid,3,
+anatomical_site,Nasal Septum,3,D009300
+diagnosis,Cleft Lip,3,D002971
+anatomical_site,Nasal Mucosa,3,D009297
+symptom,Hyperalgesia,3,D006930
+diagnosis,"Hepatitis, Autoimmune",3,D019693
+exam,Mediastinoscopy,3,D008481
+diagnosis,Chordoma,3,D002817
+diagnosis,Chondrosarcoma,3,D002813
+diagnosis,Chondromatosis,3,D018210
+diagnosis,Cholera,3,D002771
+exam,Azithromycin,3,
+diagnosis,Chylous Ascites,3,D002915
+treatment,Glutamic Acid,3,D018698
+treatment,Filgrastim,3,D000069585
+symptom,Lower Urinary Tract Symptoms,3,D059411
+anatomical_site,Optic Disk,3,D009898
+treatment,Fluticasone,3,D000068298
+diagnosis,Hemorrhagic Stroke,3,D000083302
+diagnosis,Celiac Disease,3,D002446
+symptom,Hemianopsia,3,D006423
+diagnosis,Cerebral Palsy,3,D002547
+treatment,Gatifloxacin,3,D000077734
+treatment,Hydroxyurea,3,D006918
+diagnosis,Mesothelioma,3,D008654
+symptom,Hypocapnia,3,D016857
+anatomical_site,Nervous System,3,D009420
+treatment,Globulins,3,D005916
+diagnosis,Metabolic Diseases,3,D008659
+exam,Etanercept,3,
+anatomical_site,Rotator Cuff,3,D017006
+diagnosis,Bursitis,3,D002062
+treatment,Drug Therapy,3,D004358
+anatomical_site,Upper Gastrointestinal Tract,3,D041742
+diagnosis,Ankylosis,3,D000844
+anatomical_site,Tunica Media,3,D017540
+diagnosis,Anodontia,3,D000848
+anatomical_site,Trigeminal Nerve,3,D014276
+symptom,Unconsciousness,3,D014474
+symptom,Torticollis,3,D014103
+diagnosis,Irritable Bowel Syndrome,3,D043183
+exam,Enzymes,3,
+symptom,Thinness,3,D013851
+anatomical_site,Tibial Nerve,3,D013979
+anatomical_site,Tibial Arteries,3,D016909
+anatomical_site,Thyroid Cartilage,3,D013957
+treatment,Calcium Channel Blockers,3,D002121
+diagnosis,Antiphospholipid Syndrome,3,D016736
+symptom,"Tachycardia, Ventricular",3,D017180
+diagnosis,Aortic Rupture,3,D001019
+treatment,Carbimazole,3,D002231
+anatomical_site,Tendons,3,D013710
+anatomical_site,Temporomandibular Joint,3,D013704
+exam,Early Diagnosis,3,D042241
+treatment,Carnitine,3,D002331
+exam,Injections,3,
+treatment,Barbiturates,3,D001463
+treatment,Balloon Occlusion,3,D021721
+exam,Fentanyl,3,
+treatment,Antibiotic Prophylaxis,3,D019072
+treatment,Amitriptyline,3,D000639
+diagnosis,Acanthosis Nigricans,3,D000052
+exam,Glucocorticoids,3,
+diagnosis,Hypophysitis,3,D000072659
+treatment,Amphetamines,3,D000662
+diagnosis,"Abortion, Spontaneous",3,D000022
+treatment,Anaplastic Lymphoma Kinase,3,D000077548
+exam,Heparin,3,
+exam,Ganciclovir,3,
+anatomical_site,Wool,3,D014935
+exam,Furosemide,3,
+anatomical_site,Vacuoles,3,D014617
+anatomical_site,Wood,3,D014934
+diagnosis,Agranulocytosis,3,D000380
+treatment,Arginine,3,D001120
+diagnosis,Alveolar Bone Loss,3,D016301
+exam,Fluorouracil,3,
+diagnosis,Ameloblastoma,3,D000564
+exam,Hydrochlorothiazide,3,
+diagnosis,Intra-Abdominal Hypertension,3,D059325
+treatment,Atropine,3,D001285
+anatomical_site,Vagus Nerve,3,D014630
+exam,Duodenoscopy,3,D004384
+exam,Insufflation,3,D007327
+treatment,Caspofungin,3,D000077336
+treatment,Dacarbazine,3,D003606
+anatomical_site,Septum Pellucidum,3,D012688
+anatomical_site,Sentinel Lymph Node,3,D000071036
+symptom,Pulmonary Fibrosis,3,D011658
+anatomical_site,Sciatic Nerve,3,D012584
+treatment,Contrast Media,3,D003287
+symptom,Psychomotor Agitation,3,D011595
+diagnosis,Hydrothorax,3,D006876
+symptom,Pica,3,D010842
+diagnosis,Bone Resorption,3,D001862
+treatment,D-Aspartic Acid,3,D026603
+diagnosis,Brain Abscess,3,D001922
+symptom,Reinfection,3,D000084063
+exam,Clindamycin,3,
+treatment,Daptomycin,3,D017576
+symptom,Osteonecrosis,3,D010020
+diagnosis,Bronchiolitis Obliterans,3,D001989
+diagnosis,Bronchitis,3,D001991
+anatomical_site,Pulmonary Veins,3,D011667
+treatment,Dopamine,3,D004298
+symptom,Muscular Atrophy,3,D009133
+diagnosis,Mastoiditis,3,D008417
+exam,Levofloxacin,3,
+anatomical_site,Sinus of Valsalva,3,D012850
+exam,Corneal Topography,3,D019781
+exam,Doxycycline,3,
+anatomical_site,Superior Sagittal Sinus,3,D054063
+diagnosis,Leishmaniasis,3,D007896
+treatment,Cautery,3,D002425
+exam,Disease-Free Survival,3,D018572
+treatment,Ceftazidime,3,D002442
+anatomical_site,Synovial Fluid,3,D013582
+anatomical_site,Sural Nerve,3,D013497
+exam,Dihydrotachysterol,3,
+exam,Interleukin-6,3,
+diagnosis,Leprosy,3,D007918
+treatment,Cell-Free Nucleic Acids,3,D000073888
+diagnosis,Leptospirosis,3,D007922
+anatomical_site,Splenic Vein,3,D013162
+anatomical_site,Subcutaneous Fat,3,D050151
+anatomical_site,Subclavian Vein,3,D013350
+diagnosis,Lichen Planus,3,D008010
+exam,Deamino Arginine Vasopressin,3,
+exam,Intubation,3,
+treatment,Circulating Tumor DNA,3,D000074141
+treatment,Citric Acid,3,D019343
+treatment,Clobetasol,3,D002990
+diagnosis,Lung Abscess,3,D008169
+diagnosis,Arteriovenous Malformations,3,D001165
+anatomical_site,Maxillary Artery,3,D008438
+exam,"Microscopy, Acoustic",3,D033401
+treatment,Irinotecan,3,D000077146
+treatment,Pyridostigmine Bromide,3,D011729
+anatomical_site,Ear Canal,3,D004424
+diagnosis,Epiretinal Membrane,3,D019773
+anatomical_site,Ductus Arteriosus,3,D004373
+exam,Visual Field Tests,3,D058609
+treatment,Retinoids,3,D012176
+treatment,Retreatment,3,D019233
+diagnosis,Erectile Dysfunction,3,D007172
+diagnosis,Osteosclerosis,3,D010026
+treatment,Rifaximin,3,D000078262
+diagnosis,Gastroenteritis,3,D005759
+exam,Polysomnography,3,D017286
+diagnosis,Esophageal Perforation,3,D004939
+treatment,Saline Solution,3,D000077330
+diagnosis,Sialadenitis,3,D012793
+treatment,Salmeterol Xinafoate,3,D000068299
+treatment,Silicon,3,D012825
+treatment,Smoke,3,D012906
+diagnosis,Scabies,3,D012532
+diagnosis,Overbite,3,D057887
+anatomical_site,Ciliary Body,3,D002924
+diagnosis,Pancreatic Pseudocyst,3,D010192
+anatomical_site,Embryonic Structures,3,D004628
+diagnosis,Spondylitis,3,D013166
+diagnosis,Panuveitis,3,D015864
+diagnosis,Spondylolisthesis,3,D013168
+diagnosis,Endophthalmitis,3,D009877
+treatment,Pilocarpine,3,D010862
+diagnosis,Gingival Recession,3,D005889
+exam,Perfusion Imaging,3,D055420
+diagnosis,Takotsubo Cardiomyopathy,3,D054549
+anatomical_site,Frontal Bone,3,D005624
+diagnosis,Enterocolitis,3,D004760
+diagnosis,Oral Ulcer,3,D019226
+diagnosis,Syndactyly,3,D013576
+symptom,Anosmia,3,D000086582
+symptom,Anisocoria,3,D015875
+diagnosis,Ependymoma,3,D004806
+diagnosis,Superinfection,3,D015163
+symptom,Albuminuria,3,D000419
+anatomical_site,Fallopian Tubes,3,D005187
+treatment,Potassium Chloride,3,D011189
+exam,Work of Breathing,3,D014939
+treatment,Primaquine,3,D011319
+treatment,Propofol,3,D015742
+exam,Waist Circumference,3,D055105
+anatomical_site,Epidural Space,3,D004824
+diagnosis,Fabry Disease,3,D000795
+anatomical_site,Choroid Plexus,3,D002831
+treatment,Phencyclidine,3,D010622
+exam,Tacrolimus,3,
+treatment,Transferrin,3,D014168
+anatomical_site,Atrial Appendage,3,D020517
+treatment,Triamcinolone,3,D014221
+exam,Proteins,3,
+exam,Steroids,3,
+exam,Spironolactone,3,
+diagnosis,Phyllodes Tumor,3,D003557
+exam,Pyrazinamide,3,
+anatomical_site,Aponeurosis,3,D000070606
+treatment,Troponin T,3,D020107
+exam,Sigmoidoscopy,3,D012812
+exam,Rosette Formation,3,D012397
+diagnosis,Polyhydramnios,3,D006831
+anatomical_site,Amniotic Fluid,3,D000653
+diagnosis,Polycythemia,3,D011086
+exam,Risperidone,3,
+treatment,Vertebroplasty,3,D054854
+anatomical_site,Adipocytes,3,D017667
+exam,Respiratory Function Tests,3,D012129
+treatment,Vitamins,3,D014815
+anatomical_site,Abducens Nerve,3,D000010
+treatment,Trace Elements,3,D014131
+anatomical_site,Blastocyst,3,D001755
+treatment,Sugars,3,D000073893
+diagnosis,Psoas Abscess,3,D016659
+treatment,Suggestion,3,D013404
+exam,Treatment Outcome,3,D016896
+treatment,Sunitinib,3,D000077210
+anatomical_site,Cervical Cord,3,D066193
+anatomical_site,Cerebral Cortex,3,D002540
+diagnosis,Retinal Vasculitis,3,D031300
+anatomical_site,Celiac Artery,3,D002445
+anatomical_site,Cauda Equina,3,D002420
+diagnosis,Fasciitis,3,D005208
+treatment,Tetracycline,3,D013752
+treatment,Thiamine,3,D013831
+exam,Prenatal Diagnosis,3,D011296
+treatment,Thrombin,3,D013917
+treatment,Thrombolytic Therapy,3,D015912
+anatomical_site,Calcaneus,3,D002111
+exam,Testosterone,3,
+treatment,Tigecycline,3,D000078304
+anatomical_site,Bone Marrow Cells,3,D001854
+diagnosis,Peripheral Arterial Disease,3,D058729
+exam,Teicoplanin,3,
+exam,Tazobactam,3,
+diagnosis,Tetanus,3,D013742
+diagnosis,Steatorrhea,3,D045602
+anatomical_site,Internal Capsule,3,D020772
+anatomical_site,"Leukocytes, Mononuclear",3,D007963
+treatment,Kidney Transplantation,3,D016030
+treatment,Nitrofurantoin,3,D009582
+treatment,Oxycodone,3,D010098
+treatment,Lactose,3,D007785
+treatment,Oxidoreductases,3,D010088
+anatomical_site,Longitudinal Ligaments,3,D017846
+anatomical_site,"Hepatic Duct, Common",3,D006500
+anatomical_site,Mammary Arteries,3,D008323
+diagnosis,Dermatomyositis,3,D003882
+treatment,Mitomycin,3,D016685
+treatment,Orthopedic Procedures,3,D019637
+treatment,Omeprazole,3,D009853
+diagnosis,Granulomatosis with Polyangiitis,3,D014890
+exam,Myoglobin,3,
+treatment,Leucine,3,D007930
+anatomical_site,Lymphatic Vessels,3,D042601
+diagnosis,Disorders of Excessive Somnolence,3,D006970
+treatment,Latex,3,D007840
+exam,Acyclovir,3,
+diagnosis,Discitis,3,D015299
+treatment,Normetanephrine,3,D009647
+symptom,Chronic Pain,3,D059350
+treatment,Laser Therapy,3,D053685
+diagnosis,Warts,3,D014860
+diagnosis,Noonan Syndrome,3,D009634
+treatment,Pain Management,3,D059408
+treatment,Penicillin G,3,D010400
+diagnosis,Opportunistic Infections,3,D009894
+diagnosis,Cryptorchidism,3,D003456
+anatomical_site,Globus Pallidus,3,D005917
+treatment,Lubricants,3,D054327
+exam,Amniocentesis,3,D000649
+treatment,Perforin,3,D054353
+diagnosis,Contusions,3,D003288
+diagnosis,Oligodendroglioma,3,D009837
+exam,Amiodarone,3,
+treatment,Ketoconazole,3,D007654
+diagnosis,Glomus Tumor,3,D005918
+diagnosis,Thyroid Nodule,3,D016606
+treatment,Isotretinoin,3,D015474
+treatment,Methimazole,3,D008713
+diagnosis,Echinococcosis,3,D004443
+diagnosis,Corneal Opacity,3,D003318
+symptom,Chorea,3,D002819
+symptom,Dyskinesias,3,D020820
+diagnosis,Chorioamnionitis,2,D002821
+symptom,Facial Pain,2,D005157
+symptom,Vertigo,2,D014717
+symptom,Ventricular Fibrillation,2,D014693
+diagnosis,Choroidal Effusions,2,D000080324
+exam,Tenofovir,2,
+exam,Tidal Volume,2,D013990
+symptom,Hemopneumothorax,2,D006468
+diagnosis,Fibroadenoma,2,D018226
+symptom,Uniparental Disomy,2,D024182
+diagnosis,Cryoglobulinemia,2,D003449
+diagnosis,Crohn Disease,2,D003424
+symptom,Extranodal Extension,2,D000079822
+diagnosis,Cryptococcosis,2,D003453
+symptom,Tinnitus,2,D014012
+symptom,Emergencies,2,D004630
+treatment,Acitretin,2,D017255
+symptom,Viremia,2,D014766
+treatment,Adenosine Deaminase,2,D000243
+treatment,Amber,2,D018647
+diagnosis,Actinomycosis,2,D000196
+diagnosis,Connective Tissue Diseases,2,D003240
+treatment,Alendronate,2,D019386
+exam,Rheumatoid Factor,2,
+diagnosis,Adenomatous Polyps,2,D018256
+symptom,Fever of Unknown Origin,2,D005335
+diagnosis,Adenomyosis,2,D062788
+exam,Ritonavir,2,
+symptom,Fetal Weight,2,D020567
+diagnosis,Foot Deformities,2,D005530
+diagnosis,Corneal Perforation,2,D057112
+treatment,Aftercare,2,D000359
+exam,Skin Pigmentation,2,D012880
+exam,Sunitinib,2,
+symptom,Guillain-Barre Syndrome,2,D020275
+diagnosis,Coronary Stenosis,2,D023921
+diagnosis,Colonic Neoplasms,2,D003110
+diagnosis,Coloboma,2,D003103
+symptom,Facial Paralysis,2,D005158
+exam,Trabectedin,2,
+exam,Sulbactam,2,
+exam,Sulfamethoxazole,2,
+diagnosis,Anaplasmosis,2,D000712
+treatment,Acarbose,2,D020909
+diagnosis,Angiokeratoma,2,D000794
+diagnosis,Coinfection,2,D060085
+diagnosis,Angiomyolipoma,2,D018207
+symptom,Dysphonia,2,D055154
+diagnosis,Encephalomyelitis,2,D004679
+exam,Tramadol,2,
+diagnosis,Astigmatism,2,D001251
+diagnosis,"Carcinoma, Intraductal, Noninfiltrating",2,D002285
+diagnosis,Drug-Related Side Effects and Adverse Reactions,2,D064420
+diagnosis,Epidural Abscess,2,D020802
+symptom,Fungemia,2,D016469
+diagnosis,"Carcinoma, Renal Cell",2,D002292
+diagnosis,Barotrauma,2,D001469
+symptom,Cachexia,2,D002100
+diagnosis,Down Syndrome,2,D004314
+exam,Vitamin K,2,
+symptom,Cafe-au-Lait Spots,2,D019080
+diagnosis,Central Serous Chorioretinopathy,2,D056833
+diagnosis,Arteritis,2,D001167
+symptom,Scotoma,2,D012607
+symptom,Candidemia,2,D058387
+exam,Zinc,2,
+diagnosis,Bone Marrow Failure Disorders,2,D000080983
+diagnosis,Brachydactyly,2,D059327
+symptom,Meningism,2,D008580
+diagnosis,Epididymitis,2,D004823
+diagnosis,Duodenal Obstruction,2,D004380
+symptom,Blast Crisis,2,D001752
+diagnosis,Dystonic Disorders,2,D020821
+symptom,Amaurosis Fugax,2,D020757
+diagnosis,Bronchiolitis,2,D001988
+diagnosis,Bronchogenic Cyst,2,D001994
+diagnosis,Bruxism,2,D002012
+diagnosis,"Bulbar Palsy, Progressive",2,D010244
+diagnosis,Calciphylaxis,2,D002115
+diagnosis,Eclampsia,2,D004461
+diagnosis,Ectropion,2,D004483
+diagnosis,Embolic Stroke,2,D000083262
+diagnosis,Cholangiocarcinoma,2,D018281
+symptom,Hyperventilation,2,D006985
+symptom,Dyspepsia,2,D004415
+diagnosis,Familial Mediterranean Fever,2,D010505
+symptom,Sneezing,2,D012912
+symptom,Staghorn Calculi,2,D000069856
+exam,Trimethoprim,2,
+diagnosis,Aphakia,2,D001035
+diagnosis,Endarteritis,2,D004692
+diagnosis,Cytomegalovirus Retinitis,2,D017726
+exam,Triamcinolone,2,
+diagnosis,Erythema Multiforme,2,D004892
+symptom,Hyperammonemia,2,D022124
+exam,Trazodone,2,
+exam,Trastuzumab,2,
+symptom,Horner Syndrome,2,D006732
+symptom,Stuttering,2,D013342
+symptom,Subacute Combined Degeneration,2,D052879
+symptom,Critical Illness,2,D016638
+diagnosis,Exotropia,2,D005099
+symptom,Sleepiness,2,D000077260
+diagnosis,Exanthema,2,D005076
+symptom,Hyperkinesis,2,D006948
+diagnosis,Dextrocardia,2,D003914
+diagnosis,Diabetic Foot,2,D017719
+diagnosis,Diabetic Ketoacidosis,2,D016883
+symptom,Colonic Polyps,2,D003111
+symptom,Sleep Deprivation,2,D012892
+diagnosis,Esophageal Stenosis,2,D004940
+symptom,Skin Manifestations,2,D012877
+symptom,Hyperthermia,2,D000084462
+diagnosis,Cholecystolithiasis,2,D041761
+symptom,Sick Sinus Syndrome,2,D012804
+exam,Vincristine,2,
+symptom,Serositis,2,D012700
+treatment,Ambulatory Care,2,D000553
+anatomical_site,Retinal Artery,2,D012161
+diagnosis,Acrodermatitis,2,D000169
+treatment,Oxacillin,2,D010068
+treatment,Natalizumab,2,D000069442
+treatment,Neomycin,2,D009355
+treatment,Nicardipine,2,D009529
+treatment,Nickel,2,D009532
+treatment,Nifedipine,2,D009543
+treatment,Nimodipine,2,D009553
+anatomical_site,Hypoglossal Nerve,2,D007002
+treatment,Nucleic Acids,2,D009696
+treatment,Nystatin,2,D009761
+anatomical_site,Horns,2,D006733
+anatomical_site,Hippocampus,2,D006624
+treatment,Omalizumab,2,D000069444
+treatment,Oseltamivir,2,D053139
+anatomical_site,Heart Valves,2,D006351
+anatomical_site,Gastric Artery,2,D000077426
+anatomical_site,Hamstring Muscles,2,D000070633
+treatment,Pancreatin,2,D010194
+anatomical_site,Hallux,2,D006214
+anatomical_site,Gonads,2,D006066
+treatment,Patient Care,2,D005791
+treatment,Pentamidine,2,D010419
+treatment,Peptides,2,D010455
+treatment,Perindopril,2,D020913
+treatment,Peritoneal Dialysis,2,D010530
+anatomical_site,Germinal Center,2,D018858
+treatment,Petroleum,2,D010578
+anatomical_site,Germ Layers,2,D005855
+treatment,Phenylephrine,2,D010656
+treatment,Myoglobin,2,D009211
+treatment,Mydriatics,2,D009184
+treatment,Mirtazapine,2,D000078785
+treatment,Minoxidil,2,D008914
+anatomical_site,Mast Cells,2,D008407
+anatomical_site,Masseter Muscle,2,D008406
+treatment,Ivermectin,2,D007559
+treatment,Ketamine,2,D007649
+treatment,Ketone Bodies,2,D007657
+anatomical_site,Mandibular Canal,2,D000088263
+treatment,Lamivudine,2,D019259
+treatment,Lansoprazole,2,D064747
+treatment,Latanoprost,2,D000077338
+treatment,Leucovorin,2,D002955
+treatment,Leuprolide,2,D016729
+anatomical_site,Lymphatic System,2,D008208
+treatment,Levodopa,2,D007980
+treatment,Linagliptin,2,D000069476
+anatomical_site,Ligaments,2,D008022
+treatment,Long-Term Care,2,D008134
+treatment,Losartan,2,D019808
+anatomical_site,Kupffer Cells,2,D007728
+anatomical_site,Jugular Veins,2,D007601
+anatomical_site,Ischium,2,D007512
+treatment,Methadone,2,D008691
+treatment,Methanol,2,D000432
+anatomical_site,Intestines,2,D007422
+anatomical_site,Intestinal Mucosa,2,D007413
+treatment,Methylene Blue,2,D008751
+treatment,Methylphenidate,2,D008774
+anatomical_site,Intermediate Filaments,2,D007382
+anatomical_site,Germ Cells,2,D005854
+anatomical_site,Fundus Oculi,2,D005654
+treatment,Iopamidol,2,D007479
+treatment,Triamcinolone Acetonide,2,D014222
+anatomical_site,Cerebellar Vermis,2,D065814
+anatomical_site,Cell Membrane,2,D002462
+treatment,Teriparatide,2,D019379
+anatomical_site,Cardiovascular System,2,D002319
+treatment,Thiotepa,2,D013852
+treatment,Thymidine,2,D013936
+anatomical_site,Brachiocephalic Trunk,2,D016122
+treatment,Ticagrelor,2,D000077486
+treatment,Tiotropium Bromide,2,D000069447
+treatment,Tissue Plasminogen Activator,2,D010959
+treatment,"Tobramycin, Dexamethasone Drug Combination",2,D000078162
+treatment,Trabectedin,2,D000077606
+treatment,Tramadol,2,D014147
+anatomical_site,Astrocytes,2,D001253
+treatment,Podoplanin,2,D000098853
+treatment,Trihexyphenidyl,2,D014282
+treatment,Triiodothyronine,2,D014284
+anatomical_site,Aqueous Humor,2,D001082
+treatment,Tropicamide,2,D014331
+treatment,Troponin I,2,D019210
+treatment,Urobilinogen,2,D014558
+treatment,Ursodeoxycholic Acid,2,D014580
+treatment,Ustekinumab,2,D000069549
+anatomical_site,Alveolar Process,2,D000539
+treatment,Valganciclovir,2,D000077562
+treatment,Valsartan,2,D000068756
+treatment,Vinblastine,2,D014747
+anatomical_site,Accessory Nerve,2,D000055
+anatomical_site,Cerebral Ventricles,2,D002552
+treatment,Surface-Active Agents,2,D013501
+treatment,Sulfur,2,D013455
+treatment,Sulfonamides,2,D013449
+anatomical_site,Forelimb,2,D005552
+treatment,Polyglycolic Acid,2,D011100
+anatomical_site,Foramen Magnum,2,D005539
+treatment,Polypharmacy,2,D019338
+treatment,Polysaccharides,2,D011134
+anatomical_site,Femur Neck,2,D005272
+anatomical_site,Facial Bones,2,D005147
+anatomical_site,Eyelashes,2,D005140
+anatomical_site,Esophagogastric Junction,2,D004943
+anatomical_site,Erythroid Cells,2,D041905
+treatment,Pyridoxine,2,D011736
+treatment,Renal Replacement Therapy,2,D017582
+anatomical_site,Dendritic Cells,2,D003713
+anatomical_site,Cyst Fluid,2,D020420
+anatomical_site,Cranial Fontanelles,2,D055762
+treatment,Rocuronium,2,D000077123
+treatment,Rose Bengal,2,D012395
+treatment,Rosuvastatin Calcium,2,D000068718
+treatment,Salicylic Acid,2,D020156
+anatomical_site,Corneal Stroma,2,D003319
+treatment,Serotonin,2,D012701
+treatment,Sildenafil Citrate,2,D000068677
+treatment,Sodium Chloride,2,D012965
+treatment,Solutions,2,D012996
+anatomical_site,Chyle,2,D002913
+treatment,Stem Cell Transplantation,2,D033581
+treatment,Sulfasalazine,2,D012460
+anatomical_site,Masticatory Muscles,2,D008410
+treatment,Interleukin 1 Receptor Antagonist Protein,2,D053590
+treatment,Aminocaproic Acid,2,D015119
+anatomical_site,Submandibular Gland,2,D013363
+anatomical_site,Thoracic Duct,2,D013897
+anatomical_site,Thoracic Cavity,2,D035423
+anatomical_site,Third Ventricle,2,D020542
+treatment,Carbohydrates,2,D002241
+treatment,Carbon Monoxide,2,D002248
+treatment,Carteolol,2,D002354
+treatment,Carvedilol,2,D000077261
+anatomical_site,Temporal Muscle,2,D013703
+anatomical_site,Talus,2,D013628
+treatment,Cefotaxime,2,D002439
+treatment,Celecoxib,2,D000068579
+treatment,Cell- and Tissue-Based Therapy,2,D064987
+treatment,Cephalosporins,2,D002511
+anatomical_site,Subarachnoid Space,2,D013346
+treatment,Cryoglobulins,2,D003450
+treatment,Cimetidine,2,D002927
+anatomical_site,Stromal Cells,2,D017154
+treatment,Cladribine,2,D017338
+treatment,Clarithromycin,2,D017291
+anatomical_site,Stem Cells,2,D013234
+anatomical_site,"Spores, Fungal",2,D013172
+treatment,Clonidine,2,D003000
+anatomical_site,Sphenoid Sinus,2,D013101
+treatment,Codon,2,D003062
+anatomical_site,Spermatic Cord,2,D013085
+anatomical_site,Semicircular Canals,2,D012665
+anatomical_site,Sella Turcica,2,D012658
+treatment,Continuous Positive Airway Pressure,2,D045422
+treatment,Calmodulin-Binding Proteins,2,D002148
+treatment,Calcineurin,2,D019703
+anatomical_site,Trabecular Meshwork,2,D014129
+treatment,Buprenorphine,2,D002047
+treatment,Aminoglycosides,2,D000617
+treatment,Ammonium Compounds,2,D064751
+treatment,Amoxicillin-Potassium Clavulanate Combination,2,D019980
+diagnosis,Abducens Nerve Diseases,2,D020434
+treatment,Androstenedione,2,D000735
+treatment,Anesthetics,2,D000777
+treatment,"Antibodies, Antinuclear",2,D000974
+anatomical_site,Viscera,2,D014781
+treatment,Antiviral Agents,2,D000998
+treatment,Aromatase,2,D001141
+treatment,Asbestos,2,D001194
+anatomical_site,Ventricular Septum,2,D054088
+treatment,Atovaquone,2,D053626
+treatment,Autoantigens,2,D001324
+treatment,Axitinib,2,D000077784
+anatomical_site,Uvula,2,D014609
+treatment,Azure Stains,2,D001399
+anatomical_site,Uterine Artery,2,D055988
+treatment,Basiliximab,2,D000077552
+treatment,Bence Jones Protein,2,D001536
+treatment,Bimatoprost,2,D000069580
+treatment,Bisoprolol,2,D017298
+treatment,Blood Component Transfusion,2,D016913
+treatment,Bone Marrow Transplantation,2,D016026
+treatment,Brachytherapy,2,D001918
+treatment,Brimonidine Tartrate,2,D000068438
+treatment,Budesonide,2,D019819
+anatomical_site,Sacroiliac Joint,2,D012446
+anatomical_site,Retinal Vessels,2,D012171
+treatment,Intercellular Signaling Peptides and Proteins,2,D036341
+treatment,Histamine,2,D006632
+treatment,Glucagon,2,D005934
+treatment,Glucocorticoids,2,D005938
+treatment,Glutathione,2,D005978
+treatment,Glycated Hemoglobin,2,D006442
+anatomical_site,Neck Muscles,2,D009334
+anatomical_site,Nasolabial Fold,2,D060052
+treatment,Gutta-Percha,2,D006171
+treatment,HIV Antibodies,2,D015483
+anatomical_site,Nasal Bone,2,D009295
+treatment,Hemin,2,D006427
+treatment,Hemodiafiltration,2,D017583
+treatment,Hepatitis C Antibodies,2,D018937
+anatomical_site,Musculoskeletal System,2,D009141
+anatomical_site,"Muscle, Skeletal",2,D018482
+exam,Rehabilitation,2,
+treatment,Hormone Replacement Therapy,2,D020249
+anatomical_site,Muscle Cells,2,D032342
+anatomical_site,Motor Cortex,2,D009044
+anatomical_site,Monocyte-Macrophage Precursor Cells,2,D055017
+treatment,Hydrogen Peroxide,2,D006861
+treatment,Hypoglycemic Agents,2,D007004
+anatomical_site,Microglia,2,D017628
+treatment,Ice,2,D007053
+treatment,Illicit Drugs,2,D013287
+treatment,Immunization,2,D007114
+anatomical_site,Mesocolon,2,D008646
+anatomical_site,Mesenteric Veins,2,D008642
+treatment,Immunoglobulin Light Chains,2,D007147
+treatment,Gliadin,2,D005903
+anatomical_site,Neuroendocrine Cells,2,D055099
+anatomical_site,Neuroepithelial Cells,2,D046569
+anatomical_site,Neuropil,2,D019581
+anatomical_site,Reticulocytes,2,D012156
+anatomical_site,Renal Veins,2,D012082
+treatment,Dalteparin,2,D017985
+treatment,Deamino Arginine Vasopressin,2,D003894
+anatomical_site,Recurrent Laryngeal Nerve,2,D012009
+treatment,Dehydroepiandrosterone,2,D003687
+anatomical_site,Pylorus,2,D011708
+treatment,Diclofenac,2,D004008
+anatomical_site,Putamen,2,D011699
+treatment,Dobutamine,2,D004280
+anatomical_site,Pubic Bone,2,D011630
+anatomical_site,Pterygopalatine Fossa,2,D056739
+treatment,Drinking Water,2,D060766
+treatment,Edrophonium,2,D004491
+treatment,Emollients,2,D004643
+anatomical_site,Phrenic Nerve,2,D010791
+treatment,Esomeprazole,2,D064098
+anatomical_site,Pelvic Bones,2,D010384
+anatomical_site,Parapharyngeal Space,2,D000080886
+anatomical_site,Papillary Muscles,2,D010210
+treatment,Fetal Hemoglobin,2,D005319
+treatment,Fibrinolytic Agents,2,D005343
+treatment,Flucytosine,2,D005437
+treatment,Fluorine,2,D005461
+anatomical_site,Oocytes,2,D009865
+anatomical_site,Nucleocapsid,2,D019251
+anatomical_site,Nipples,2,D009558
+exam,Renin,2,
+diagnosis,Brain Contusion,2,D000070624
+exam,Metformin,2,
+exam,Amoxicillin-Potassium Clavulanate Combination,2,
+diagnosis,Hypohidrosis,2,D007007
+diagnosis,Paronychia,2,D010304
+diagnosis,Tuberous Sclerosis,2,D014402
+diagnosis,Retinitis Pigmentosa,2,D012174
+exam,Phenytoin,2,
+diagnosis,Hemangioblastoma,2,D018325
+diagnosis,Takayasu Arteritis,2,D013625
+diagnosis,Xerostomia,2,D014987
+exam,Lymphography,2,D008220
+diagnosis,Parathyroid Neoplasms,2,D010282
+diagnosis,Talipes,2,D000070558
+exam,"Absorptiometry, Photon",2,D015502
+exam,Diazepam,2,
+diagnosis,Heart Arrest,2,D006323
+exam,Haloperidol,2,
+diagnosis,Substance Withdrawal Syndrome,2,D013375
+exam,HIV Testing,2,D000082922
+exam,Peritoneal Dialysis,2,
+exam,Acoustic Impedance Tests,2,D000158
+exam,Adalimumab,2,
+exam,Bortezomib,2,
+diagnosis,Pectus Carinatum,2,D066166
+diagnosis,Gingival Hyperplasia,2,D005885
+diagnosis,Xanthomatosis,2,D014973
+diagnosis,Syringomyelia,2,D013595
+exam,Capnography,2,D019296
+diagnosis,Splenic Rupture,2,D013161
+diagnosis,Vitiligo,2,D014820
+diagnosis,Spinocerebellar Ataxias,2,D020754
+diagnosis,Movement Disorders,2,D009069
+diagnosis,Raynaud Disease,2,D011928
+diagnosis,Hepatorenal Syndrome,2,D006530
+exam,Plasma Exchange,2,
+exam,Delayed Diagnosis,2,D057210
+exam,Piperacillin,2,
+diagnosis,Hemangioendothelioma,2,D006390
+diagnosis,Herpes Labialis,2,D006560
+diagnosis,Mucocele,2,D009078
+exam,Ethambutol,2,
+diagnosis,Wilms Tumor,2,D009396
+diagnosis,Gaucher Disease,2,D005776
+diagnosis,Hemangiopericytoma,2,D006393
+diagnosis,Germinoma,2,D018237
+exam,Calcium Carbonate,2,
+diagnosis,Giant Cell Arteritis,2,D013700
+exam,Adenosine Deaminase,2,
+diagnosis,Mevalonate Kinase Deficiency,2,D054078
+diagnosis,Q Fever,2,D011778
+diagnosis,Tooth Mobility,2,D014086
+diagnosis,Lacrimal Apparatus Diseases,2,D007766
+exam,Electrolytes,2,
+exam,Otoscopy,2,D038781
+exam,Lithotripsy,2,
+diagnosis,Mitral Valve Prolapse,2,D008945
+exam,Aldosterone,2,
+diagnosis,Myoglobinuria,2,D009212
+exam,Enalapril,2,
+exam,Epinephrine,2,
+exam,Allopurinol,2,
+diagnosis,Shoulder Dystocia,2,D000080883
+diagnosis,Impetigo,2,D007169
+diagnosis,HELLP Syndrome,2,D017359
+diagnosis,Hallux Valgus,2,D006215
+exam,Amikacin,2,
+diagnosis,Single Umbilical Artery,2,D058529
+diagnosis,Situs Inversus,2,D012857
+diagnosis,Onychomycosis,2,D014009
+diagnosis,Myocardial Ischemia,2,D017202
+exam,Normetanephrine,2,
+diagnosis,Open Bite,2,D024343
+exam,Gabapentin,2,
+diagnosis,Tick-Borne Diseases,2,D017282
+exam,Lithium,2,
+exam,Airway Resistance,2,D000403
+diagnosis,Rosacea,2,D012393
+exam,Pemetrexed,2,
+diagnosis,Insulinoma,2,D007340
+exam,Body Height,2,D001827
+diagnosis,Gingivitis,2,D005891
+exam,Liquid Biopsy,2,D000073890
+diagnosis,Ileus,2,D045823
+diagnosis,Nuchal Cord,2,D053589
+exam,Blood Transfusion,2,
+diagnosis,"Panniculitis, Peritoneal",2,D015436
+exam,Blood Flow Velocity,2,D001783
+diagnosis,Glucose Intolerance,2,D018149
+exam,Early Detection of Cancer,2,D055088
+diagnosis,Migraine with Aura,2,D020325
+diagnosis,Tetralogy of Fallot,2,D013771
+exam,Erythropoietin,2,
+exam,Lisinopril,2,
+diagnosis,Lagophthalmos,2,D000092164
+diagnosis,Small Fiber Neuropathy,2,D000071075
+diagnosis,Mitral Valve Insufficiency,2,D008944
+diagnosis,Multiple Endocrine Neoplasia Type 2b,2,D018814
+exam,Amyloid,2,
+exam,Prolactin,2,
+diagnosis,Uveal Melanoma,2,D000098943
+diagnosis,Mycosis Fungoides,2,D009182
+exam,Ceruloplasmin,2,
+exam,"Fluorescent Antibody Technique, Indirect",2,D019084
+diagnosis,"Ventricular Dysfunction, Left",2,D018487
+exam,Iron,2,
+exam,Clozapine,2,
+diagnosis,Polycythemia Vera,2,D011087
+exam,Colchicine,2,
+exam,Cell Separation,2,D002469
+diagnosis,Hypertensive Encephalopathy,2,D020343
+exam,Ketone Bodies,2,
+exam,Ketamine,2,
+diagnosis,Hypertensive Retinopathy,2,D058437
+diagnosis,Frostbite,2,D005627
+diagnosis,Neuroleptic Malignant Syndrome,2,D009459
+exam,Propofol,2,
+diagnosis,Orbital Cellulitis,2,D054517
+diagnosis,Melanosis,2,D008548
+diagnosis,Friedreich Ataxia,2,D005621
+exam,Progression-Free Survival,2,D000077982
+exam,Anti-Mullerian Hormone,2,
+diagnosis,Intracranial Hypertension,2,D019586
+exam,Metronidazole,2,
+diagnosis,Pituitary Apoplexy,2,D010899
+diagnosis,Hemorrhoids,2,D006484
+exam,Metanephrine,2,
+exam,Infliximab,2,
+diagnosis,"Neuroectodermal Tumors, Primitive",2,D018242
+diagnosis,Hyperostosis,2,D015576
+exam,Mepivacaine,2,
+diagnosis,Vascular Malformations,2,D054079
+diagnosis,Vascular Ring,2,D000073872
+diagnosis,Intestinal Pseudo-Obstruction,2,D007418
+exam,Fluid Therapy,2,
+exam,Metoclopramide,2,
+exam,Clarithromycin,2,
+exam,Chlorpromazine,2,
+exam,Chlorpheniramine,2,
+diagnosis,Macular Degeneration,2,D008268
+diagnosis,Nephrotic Syndrome,2,D009404
+diagnosis,Intracranial Embolism,2,D020766
+exam,Intraoperative Neurophysiological Monitoring,2,D064795
+exam,Chlorine,2,
+diagnosis,Funnel Chest,2,D005660
+exam,Lopinavir,2,
+diagnosis,Hemochromatosis,2,D006432
+diagnosis,Lymphedema,2,D008209
+diagnosis,Peripartum Cardiomyopathy,2,D000099088
+exam,Aspartate Aminotransferases,2,
+diagnosis,Pulmonary Atelectasis,2,D001261
+exam,Pregabalin,2,
+diagnosis,Galactorrhea,2,D005687
+diagnosis,Phlebitis,2,D010689
+exam,Corneal Pachymetry,2,D063171
+diagnosis,Hemimegalencephaly,2,D065705
+exam,Creatine,2,
+exam,Minocycline,2,
+exam,Praziquantel,2,
+diagnosis,Prurigo,2,D011536
+diagnosis,Neuromyelitis Optica,2,D009471
+diagnosis,Pulmonary Aspergillosis,2,D055732
+exam,Mannitol,2,
+diagnosis,Vertebrobasilar Insufficiency,2,D014715
+exam,Carboplatin,2,
+diagnosis,Pterygium,2,D011625
+diagnosis,Osteoma,2,D010016
+exam,Ketorolac,2,
+exam,Arthrocentesis,2,D000069237
+diagnosis,Mumps,2,D009107
+diagnosis,Narcolepsy,2,D009290
+exam,Ceftazidime,2,
+exam,Cone-Beam Computed Tomography,2,D054893
+exam,Aripiprazole,2,
+exam,Capsules,2,
+diagnosis,Neuroma,2,D009463
+exam,Ketones,2,
+diagnosis,Ureterocele,2,D014518
+diagnosis,Intraocular Lymphoma,2,D064090
+exam,Hydrocodone,2,
+exam,"Microscopy, Fluorescence",2,D008856
+diagnosis,Vertebral Artery Dissection,2,D020217
+diagnosis,Stevens-Johnson Syndrome,2,D013262
+diagnosis,Myelolipoma,1,D018209
+treatment,Intravitreal Injections,1,D058449
+treatment,Insulin-Like Peptides,1,D000096764
+treatment,Insulin Aspart,1,D061267
+treatment,Isocitrate Dehydrogenase,1,D007521
+treatment,Isoleucine,1,D007532
+exam,Angioplasty,1,
+exam,Ampicillin,1,
+treatment,Ischemic Preconditioning,1,D019194
+treatment,Iodized Oil,1,D007459
+treatment,Interleukin-4,1,D015847
+treatment,Ions,1,D007477
+diagnosis,Myelodysplastic Syndromes,1,D009190
+exam,Anidulafungin,1,
+treatment,Iron Chelating Agents,1,D007502
+treatment,Iohexol,1,D007472
+treatment,Interleukin-10,1,D016753
+diagnosis,Myocardial Bridging,1,D054084
+treatment,Interleukin-11,1,D017370
+treatment,Ionomycin,1,D015759
+treatment,Interleukin-2,1,D007376
+treatment,Irbesartan,1,D000077405
+diagnosis,Myiasis,1,D009198
+anatomical_site,Meconium,1,D008470
+diagnosis,"Fractures, Stress",1,D015775
+treatment,"Isophane Insulin, Human",1,D000068880
+treatment,Mercury,1,D008628
+treatment,Melphalan,1,D008558
+treatment,Megestrol Acetate,1,D019290
+treatment,Mefloquine,1,D015767
+anatomical_site,Kinetochores,1,D018386
+treatment,Mass Vaccination,1,D032541
+treatment,Mammaplasty,1,D016462
+treatment,Maintenance Chemotherapy,1,D060046
+treatment,Magnesium Sulfate,1,D008278
+anatomical_site,L Cells,1,D007739
+treatment,Magic,1,D008273
+treatment,Macrolides,1,D018942
+treatment,MTOR Inhibitors,1,D000091203
+treatment,Lysergic Acid Diethylamide,1,D008238
+treatment,Lutein,1,D014975
+treatment,Lurasidone Hydrochloride,1,D000069056
+treatment,Mepivacaine,1,D008619
+diagnosis,"Ventricular Dysfunction, Right",1,D018497
+diagnosis,Vipoma,1,D003969
+treatment,Mesalamine,1,D019804
+treatment,Metoclopramide,1,D008787
+diagnosis,Vascular Calcification,1,D061205
+diagnosis,Vascular Diseases,1,D014652
+treatment,Methylmethacrylate,1,D020366
+treatment,Methylmalonic Acid,1,D008764
+treatment,Methionine,1,D008715
+diagnosis,Neurodermatitis,1,D009450
+diagnosis,"Vasospasm, Intracranial",1,D020301
+treatment,Methemoglobin,1,D008706
+diagnosis,Nephrosclerosis,1,D009400
+treatment,Methamphetamine,1,D008694
+diagnosis,Nasopharyngeal Carcinoma,1,D000077274
+anatomical_site,Intraepithelial Lymphocytes,1,D000075942
+treatment,Metaraminol,1,D008680
+treatment,Metals,1,D008670
+treatment,Lumefantrine,1,D000078102
+treatment,Lorazepam,1,D008140
+treatment,Isosorbide Dinitrate,1,D007548
+treatment,Lenalidomide,1,D000077269
+exam,Acetazolamide,1,
+treatment,Laser Coagulation,1,D017075
+treatment,Laminoplasty,1,D065406
+exam,Adiponectin,1,
+anatomical_site,Mammillary Bodies,1,D008326
+exam,Agar,1,
+treatment,Lacosamide,1,D000078334
+anatomical_site,Mandibular Condyle,1,D008335
+exam,Albendazole,1,
+treatment,Ketorolac,1,D020910
+anatomical_site,Mandibular Nerve,1,D008340
+exam,Allergens,1,
+treatment,Josamycin,1,D015570
+treatment,Ivabradine,1,D000077550
+exam,Amdinocillin,1,
+diagnosis,Myxedema,1,D009230
+anatomical_site,Lymphoid Tissue,1,D008221
+treatment,Loratadine,1,D017336
+exam,3-Hydroxybutyric Acid,1,
+treatment,Loperamide,1,D008139
+anatomical_site,Laryngeal Muscles,1,D007821
+treatment,Lithotripsy,1,D008096
+diagnosis,Vulvitis,1,D014847
+diagnosis,Whipple Disease,1,D008061
+anatomical_site,Ligamentum Flavum,1,D017843
+anatomical_site,Lipid Droplets,1,D066292
+diagnosis,White Dot Syndromes,1,D000080363
+treatment,Lincomycin,1,D008034
+diagnosis,Wound Infection,1,D014946
+diagnosis,Myxosarcoma,1,D009236
+treatment,Levobupivacaine,1,D000077554
+diagnosis,Xerophthalmia,1,D014985
+treatment,Leukapheresis,1,D007937
+diagnosis,beta-Thalassemia,1,D017086
+anatomical_site,Mallory Bodies,1,D059609
+treatment,Hydroxysteroid Dehydrogenases,1,D006913
+anatomical_site,Melanocytes,1,D008544
+treatment,Fats,1,D005223
+treatment,Fingolimod Hydrochloride,1,D000068876
+treatment,Fibroblast Growth Factor-23,1,D000089703
+anatomical_site,Osteocytes,1,D010011
+treatment,Fibrin Foam,1,D005339
+anatomical_site,Palatine Tonsil,1,D014066
+diagnosis,Megacolon,1,D008531
+exam,Carbidopa,1,
+exam,Carbon Monoxide,1,
+treatment,Factor XII,1,D005174
+anatomical_site,Organoids,1,D009940
+anatomical_site,Paraspinal Muscles,1,D064170
+anatomical_site,Parathyroid Glands,1,D010280
+diagnosis,Medulloblastoma,1,D008527
+diagnosis,Medullary Sponge Kidney,1,D007691
+exam,Carvedilol,1,
+treatment,Ethylene Glycol,1,D019855
+treatment,Ethionamide,1,D005000
+exam,Catecholamines,1,
+anatomical_site,Organs at Risk,1,D058958
+anatomical_site,Organ of Corti,1,D009925
+anatomical_site,Melanosomes,1,D020460
+treatment,Formoterol Fumarate,1,D000068759
+exam,Calcitriol,1,
+treatment,Gallium,1,D005708
+anatomical_site,Nuts,1,D009754
+diagnosis,Melioidosis,1,D008554
+treatment,Fusidic Acid,1,D005672
+anatomical_site,Oculomotor Nerve,1,D009802
+treatment,Fulvestrant,1,D000077267
+treatment,Foscarnet,1,D017245
+treatment,Fondaparinux,1,D000077425
+exam,Capillary Fragility,1,D002198
+treatment,Follicle Stimulating Hormone,1,D005640
+anatomical_site,Optic Chiasm,1,D009897
+exam,Cannabinoids,1,
+treatment,Fluspirilene,1,D005484
+treatment,Fluoxetine,1,D005473
+exam,Capecitabine,1,
+treatment,Fluoroquinolones,1,D024841
+treatment,Fluorometholone,1,D005469
+treatment,Ethanolamine,1,D019856
+exam,Cathepsin K,1,
+anatomical_site,Pelvic Floor,1,D017773
+treatment,Doxazosin,1,D017292
+anatomical_site,Posterior Cruciate Ligament,1,D016119
+treatment,Electrocoagulation,1,D004564
+treatment,Early Ambulation,1,D004434
+anatomical_site,Pterygoid Muscles,1,D011626
+treatment,Duration of Therapy,1,D000081206
+diagnosis,Mastocytosis,1,D008415
+exam,Choline,1,
+anatomical_site,Pubic Symphysis,1,D011631
+diagnosis,Mastitis,1,D008413
+exam,Catheterization,1,
+anatomical_site,Pudendal Nerve,1,D060525
+exam,Chromosome Banding,1,D002871
+anatomical_site,Pulmonary Valve,1,D011664
+treatment,Diphenhydramine,1,D004155
+exam,Chromosome Painting,1,D020223
+exam,Cidofovir,1,
+treatment,Digitoxin,1,D004074
+treatment,Dicyclomine,1,D004025
+exam,Chemoradiotherapy,1,
+exam,Cetirizine,1,
+diagnosis,May-Thurner Syndrome,1,D062108
+treatment,"Emtricitabine, Tenofovir Disoproxil Fumarate Drug Combination",1,D000069480
+exam,Cefazolin,1,
+exam,Cefotaxime,1,
+anatomical_site,Peripheral Blood Stem Cells,1,D000072916
+treatment,Erlotinib Hydrochloride,1,D000069347
+treatment,Epitopes,1,D000939
+anatomical_site,Peripheral Nerves,1,D010525
+anatomical_site,Peripheral Nervous System,1,D017933
+exam,Celecoxib,1,
+treatment,Ephedrine,1,D004809
+anatomical_site,Petrous Bone,1,D010579
+treatment,Enzyme Replacement Therapy,1,D056947
+treatment,Environmental Biomarkers,1,D000074062
+diagnosis,Meconium Aspiration Syndrome,1,D008471
+treatment,Enrofloxacin,1,D000077422
+anatomical_site,Pia Mater,1,D010841
+treatment,Endotamponade,1,D058450
+treatment,Enalapril,1,D004656
+diagnosis,Melkersson-Rosenthal Syndrome,1,D008556
+anatomical_site,Nictitating Membrane,1,D009541
+exam,Caffeine,1,
+treatment,Hydrogen,1,D006859
+treatment,Hypnotics and Sedatives,1,D006993
+treatment,Hypnosis,1,D006990
+anatomical_site,Microtubules,1,D008870
+exam,Autoradiography,1,D001345
+anatomical_site,Intercostal Muscles,1,D007366
+treatment,Hydroxyindoleacetic Acid,1,D006897
+anatomical_site,Middle Cerebellar Peduncle,1,D065837
+exam,Axitinib,1,
+anatomical_site,Mitochondria,1,D008928
+treatment,Homogentisic Acid,1,D006713
+treatment,Hydrocodone,1,D006853
+treatment,Hydrochlorothiazide,1,D006852
+exam,Bacterial Load,1,D058491
+treatment,Hybrid Renal Replacement Therapy,1,D000079782
+exam,Balloon Enteroscopy,1,D000071087
+exam,Benztropine,1,
+treatment,Hospice Care,1,D017051
+exam,Bethanechol,1,
+diagnosis,Mucopolysaccharidosis I,1,D008059
+exam,Atropine,1,
+treatment,Idarubicin,1,D015255
+exam,Atovaquone,1,
+treatment,"Infusions, Intravenous",1,D007262
+anatomical_site,Meningeal Arteries,1,D008576
+exam,Antigens,1,
+exam,Antithrombin III,1,
+diagnosis,Mycetoma,1,D008271
+anatomical_site,Mesangial Cells,1,D050527
+treatment,Immunosuppressive Agents,1,D007166
+treatment,Immunomodulation,1,D056747
+treatment,"Immunoglobulins, Intravenous",1,D016756
+anatomical_site,Mesencephalon,1,D008636
+exam,Arginine Vasopressin,1,
+treatment,"Immunization, Secondary",1,D007117
+treatment,"Immunization, Passive",1,D007116
+diagnosis,Multiple Trauma,1,D009104
+treatment,Imiquimod,1,D000077271
+anatomical_site,Metacarpal Bones,1,D050279
+anatomical_site,Metacarpophalangeal Joint,1,D008662
+exam,Bevacizumab,1,
+treatment,Home Nursing,1,D006701
+exam,Cabergoline,1,
+treatment,Glutamate Dehydrogenase,1,D005969
+treatment,Gonadotropin-Releasing Hormone,1,D007987
+diagnosis,Migraine Disorders,1,D008881
+treatment,Glycopyrrolate,1,D006024
+treatment,Glycophorins,1,D006021
+treatment,Glycine,1,D005998
+diagnosis,Microstomia,1,D008865
+exam,Body Size,1,D049628
+diagnosis,Methemoglobinemia,1,D008708
+anatomical_site,Nerve Tissue,1,D009417
+treatment,Holmium,1,D006695
+exam,Breast Density,1,D000071060
+diagnosis,"Mesothelioma, Malignant",1,D000086002
+exam,Bupivacaine,1,
+exam,Busulfan,1,
+treatment,Glatiramer Acetate,1,D000068717
+anatomical_site,Neurites,1,D016501
+exam,C-Peptide,1,
+exam,CD4 Lymphocyte Count,1,D018791
+treatment,Gonadotropins,1,D006062
+exam,Blood Protein Electrophoresis,1,D001797
+diagnosis,Miller Fisher Syndrome,1,D019846
+exam,"Blood Gas Monitoring, Transcutaneous",1,D001785
+treatment,Histidine,1,D006639
+diagnosis,Mononeuropathies,1,D020422
+diagnosis,Monoclonal Gammopathy of Undetermined Significance,1,D008998
+exam,Bleeding Time,1,D001760
+anatomical_site,Mycelium,1,D025282
+anatomical_site,Myofibroblasts,1,D058628
+treatment,"Hemoglobin, Sickle",1,D006451
+treatment,Hemofiltration,1,D006440
+treatment,Hemodilution,1,D006438
+diagnosis,Mitral Valve Stenosis,1,D008946
+exam,Blood Coagulation Tests,1,D001780
+treatment,Heme,1,D006418
+treatment,Hematopoietic Stem Cell Transplantation,1,D018380
+treatment,Heavy Ion Radiotherapy,1,D063193
+treatment,Haloperidol,1,D006220
+treatment,Halcinonide,1,D006206
+treatment,Guanidine,1,D019791
+diagnosis,Vasa Previa,1,D055949
+diagnosis,Urolithiasis,1,D052878
+treatment,Metyrapone,1,D008797
+diagnosis,Schistosomiasis,1,D012552
+treatment,Sucrose,1,D013395
+treatment,Streptomycin,1,D013307
+anatomical_site,Chorion,1,D002823
+diagnosis,Rhinosinusitis,1,D000096825
+diagnosis,Paracoccidioidomycosis,1,D010229
+treatment,Starch,1,D013213
+treatment,Stanozolol,1,D013197
+diagnosis,Rickets,1,D012279
+treatment,Spironolactone,1,D013148
+treatment,Speech Therapy,1,D013070
+treatment,Sotalol,1,D013015
+anatomical_site,Cilia,1,D002923
+treatment,Solvents,1,D012997
+diagnosis,Rotator Cuff Injuries,1,D000070636
+treatment,Soil,1,D012987
+treatment,Sofosbuvir,1,D000069474
+treatment,Sodium Pertechnetate Tc 99m,1,D013670
+treatment,Sodium Hypochlorite,1,D012973
+treatment,Sodium Hydroxide,1,D012972
+treatment,Sufentanil,1,D017409
+diagnosis,Paraneoplastic Syndromes,1,D010257
+diagnosis,Rheumatic Heart Disease,1,D012214
+anatomical_site,Cerebral Peduncle,1,D065850
+treatment,Teicoplanin,1,D017334
+treatment,Tegafur,1,D005641
+anatomical_site,Cell Line,1,D002460
+diagnosis,Peliosis Hepatis,1,D010382
+diagnosis,Retinal Degeneration,1,D012162
+treatment,Tattooing,1,D013653
+treatment,Tamsulosin,1,D000077409
+treatment,Talc,1,D013627
+diagnosis,Retinoschisis,1,D041441
+anatomical_site,Chordae Tendineae,1,D002815
+treatment,Suspensions,1,D013535
+diagnosis,Retrocaval Ureter,1,D064749
+treatment,Suppositories,1,D013488
+diagnosis,Retrognathia,1,D063173
+diagnosis,Paraphimosis,1,D010263
+diagnosis,Rheumatic Diseases,1,D012216
+anatomical_site,Cervix Uteri,1,D002584
+treatment,Sulfamethizole,1,D013419
+diagnosis,Pancreatic Neoplasms,1,D010190
+diagnosis,Ovarian Cysts,1,D010048
+treatment,Temefos,1,D000002
+treatment,Skin Transplantation,1,D016038
+diagnosis,Silicosis,1,D012829
+treatment,Rivastigmine,1,D000068836
+diagnosis,Ostertagiasis,1,D010029
+anatomical_site,Cranial Sinuses,1,D003392
+treatment,Ritonavir,1,D019438
+treatment,Ristocetin,1,D012310
+anatomical_site,Cuspid,1,D003481
+diagnosis,"Skin Diseases, Vascular",1,D017445
+diagnosis,Sleep Initiation and Maintenance Disorders,1,D007319
+treatment,Riboflavin,1,D012256
+treatment,Rhinoplasty,1,D012225
+anatomical_site,Cytoplasmic Granules,1,D003594
+diagnosis,Sleep Paralysis,1,D020188
+anatomical_site,Cytoskeleton,1,D003599
+diagnosis,Smallpox,1,D012899
+treatment,Reproductive Techniques,1,D012099
+diagnosis,Smear Layer,1,D016369
+diagnosis,Soft Tissue Injuries,1,D017695
+diagnosis,Somatostatinoma,1,D013005
+anatomical_site,Cortical Bone,1,D000071538
+diagnosis,Sickle Cell Trait,1,D012805
+diagnosis,Otitis Externa,1,D010032
+treatment,Shiga Toxin,1,D022621
+treatment,Sitagliptin Phosphate,1,D000068900
+anatomical_site,Cisterna Magna,1,D002946
+treatment,Simendan,1,D000077464
+treatment,Silver Sulfadiazine,1,D012837
+diagnosis,Otosclerosis,1,D010040
+anatomical_site,Clitoris,1,D002987
+diagnosis,Severe Acute Malnutrition,1,D000067011
+diagnosis,Severe Acute Respiratory Syndrome,1,D045169
+anatomical_site,Coccyx,1,D003050
+treatment,Salts,1,D012492
+treatment,Sevoflurane,1,D000077149
+anatomical_site,"Colon, Sigmoid",1,D012809
+diagnosis,Severe Fever with Thrombocytopenia Syndrome,1,D000085142
+treatment,Serine,1,D012694
+treatment,Selenium,1,D012643
+treatment,Secondary Prevention,1,D055502
+treatment,Saponins,1,D012503
+diagnosis,Shoulder Dislocation,1,D012783
+treatment,Temazepam,1,D013693
+diagnosis,Pelvic Inflammatory Disease,1,D000292
+treatment,"Receptors, Vascular Endothelial Growth Factor",1,D040262
+anatomical_site,Apocrine Glands,1,D001050
+diagnosis,Poland Syndrome,1,D011045
+treatment,Vemurafenib,1,D000077484
+treatment,Vasopressins,1,D014667
+treatment,Vasoactive Intestinal Peptide,1,D014660
+treatment,Vanilmandelic Acid,1,D014642
+anatomical_site,Adrenal Cortex,1,D000302
+diagnosis,Polyarteritis Nodosa,1,D010488
+anatomical_site,Adventitia,1,D063194
+diagnosis,Polycystic Ovary Syndrome,1,D011085
+treatment,Valacyclovir,1,D000077483
+diagnosis,Polydactyly,1,D017689
+diagnosis,Polymicrogyria,1,D065706
+diagnosis,Pinguecula,1,D059407
+diagnosis,Pilonidal Sinus,1,D010864
+anatomical_site,Ampulla of Vater,1,D014670
+treatment,Urease,1,D014510
+diagnosis,Polyradiculopathy,1,D011128
+anatomical_site,Anterior Cruciate Ligament,1,D016118
+treatment,Tungsten,1,D014414
+treatment,Vildagliptin,1,D000077597
+diagnosis,Placenta Accreta,1,D010921
+anatomical_site,Adenoids,1,D000234
+treatment,Xylose,1,D014994
+treatment,beta-Glucosidase,1,D001617
+treatment,beta-Endorphin,1,D001615
+treatment,alpha-Synuclein,1,D051844
+treatment,alpha-Galactosidase,1,D000519
+treatment,Zolpidem,1,D000077334
+treatment,Zinc Oxide,1,D015034
+anatomical_site,Abdominal Fat,1,D050153
+treatment,Yttrium,1,D015019
+diagnosis,Placenta Previa,1,D010923
+treatment,Vinorelbine,1,D000077235
+anatomical_site,Abomasum,1,D000018
+anatomical_site,Acanthocytes,1,D000050
+diagnosis,"Pneumonia, Mycoplasma",1,D011019
+treatment,Vitamin K 2,1,D024482
+diagnosis,Pneumopericardium,1,D011026
+anatomical_site,Acinar Cells,1,D061354
+anatomical_site,Acromion,1,D000174
+treatment,Virulence Factors,1,D037521
+treatment,Tumor Necrosis Factor-alpha,1,D014409
+treatment,Tryptases,1,D053802
+diagnosis,Pemphigoid Gestationis,1,D006559
+treatment,Trypan Blue,1,D014343
+diagnosis,Pseudohypoparathyroidism,1,D011547
+anatomical_site,Blood-Brain Barrier,1,D001812
+diagnosis,Persistent Left Superior Vena Cava,1,D000083402
+treatment,Tissue Adhesives,1,D014014
+diagnosis,Periodontal Abscess,1,D010508
+treatment,Thyrotropin,1,D013972
+diagnosis,Pulpitis,1,D011671
+diagnosis,Periarthritis,1,D010489
+diagnosis,Pyloric Stenosis,1,D011707
+diagnosis,Pyoderma Gangrenosum,1,D017511
+treatment,Thrombomodulin,1,D018180
+diagnosis,Periapical Periodontitis,1,D010485
+diagnosis,Radicular Cyst,1,D011842
+diagnosis,Peri-Implantitis,1,D057873
+treatment,Therapeutic Uses,1,D045506
+anatomical_site,Cancellous Bone,1,D000071556
+diagnosis,Radiodermatitis,1,D011855
+treatment,Tetanus Toxoid,1,D013745
+diagnosis,Pemphigus,1,D010392
+diagnosis,Pseudarthrosis,1,D011542
+treatment,Tocolysis,1,D015145
+treatment,Torsemide,1,D000077786
+diagnosis,Proctocolitis,1,D011350
+diagnosis,Postural Orthostatic Tachycardia Syndrome,1,D054972
+diagnosis,Pre-Eclampsia,1,D011225
+diagnosis,Presbyopia,1,D011305
+diagnosis,Pressure Ulcer,1,D003668
+treatment,Troleandomycin,1,D014217
+treatment,"Trimethoprim, Sulfamethoxazole Drug Combination",1,D015662
+diagnosis,Primary Myelofibrosis,1,D055728
+diagnosis,Proctitis,1,D011349
+diagnosis,Prognathism,1,D011378
+diagnosis,Protein-Energy Malnutrition,1,D011502
+diagnosis,Prolactinoma,1,D015175
+diagnosis,Prolidase Deficiency,1,D056732
+treatment,Tretinoin,1,D014212
+diagnosis,Propionic Acidemia,1,D056693
+diagnosis,Peutz-Jeghers Syndrome,1,D010580
+diagnosis,Prostatitis,1,D011472
+diagnosis,Protein Deficiency,1,D011488
+diagnosis,Protein S Deficiency,1,D018455
+diagnosis,"Spasms, Infantile",1,D013036
+treatment,Reactive Oxygen Species,1,D017382
+treatment,Mevalonic Acid,1,D008798
+treatment,Nitroglycerin,1,D005996
+anatomical_site,Hindlimb,1,D006614
+treatment,Ointments,1,D009824
+treatment,Oils,1,D009821
+anatomical_site,Hoof and Claw,1,D006724
+treatment,Off-Label Use,1,D056687
+diagnosis,Tumor Lysis Syndrome,1,D015275
+treatment,Occupational Therapy,1,D009788
+diagnosis,Typhoid Fever,1,D014435
+treatment,Nylons,1,D009757
+anatomical_site,Humeral Head,1,D058430
+treatment,Nursing Care,1,D009732
+treatment,Nucleophosmin,1,D000090243
+diagnosis,"Typhus, Epidemic Louse-Borne",1,D014438
+treatment,Nucleic Acid Probes,1,D015341
+treatment,Nuclear Proteins,1,D009687
+diagnosis,Urachal Cyst,1,D014496
+anatomical_site,Hymen,1,D006924
+treatment,Noninvasive Ventilation,1,D063087
+anatomical_site,Hyoid Bone,1,D006928
+treatment,Olmesartan Medoxomil,1,D000068557
+diagnosis,Nodding Syndrome,1,D064128
+diagnosis,Tuberculoma,1,D014375
+diagnosis,Tracheomalacia,1,D055090
+diagnosis,Tooth Avulsion,1,D014084
+diagnosis,Tooth Loss,1,D016388
+treatment,Paliperidone Palmitate,1,D000068882
+anatomical_site,Hand Joints,1,D050823
+treatment,Ozone,1,D010126
+diagnosis,Toxemia,1,D014115
+anatomical_site,Hematopoietic Stem Cells,1,D006412
+diagnosis,Tracheitis,1,D014136
+treatment,Oxazepam,1,D010076
+treatment,Ondansetron,1,D017294
+diagnosis,Trachoma,1,D014141
+diagnosis,Trichosporonosis,1,D060586
+treatment,Ovulation Induction,1,D010062
+diagnosis,Trigeminal Neuralgia,1,D014277
+diagnosis,Trisomy 18 Syndrome,1,D000073842
+anatomical_site,Hepatic Veins,1,D006503
+treatment,Ophthalmic Solutions,1,D009883
+treatment,One-Lung Ventilation,1,D061810
+treatment,Nitrous Oxide,1,D009609
+diagnosis,Neurosyphilis,1,D009494
+anatomical_site,Hair Follicle,1,D018859
+diagnosis,Ureteral Obstruction,1,D014517
+treatment,Myelin Basic Protein,1,D004676
+diagnosis,Vaccinia,1,D014615
+anatomical_site,Ileocecal Valve,1,D007080
+treatment,Mupirocin,1,D016712
+anatomical_site,Infratemporal Fossa,1,D000080884
+treatment,Moxibustion,1,D009071
+anatomical_site,Inguinal Canal,1,D007264
+treatment,Mometasone Furoate,1,D000068656
+treatment,Molybdenum,1,D008982
+treatment,Modafinil,1,D000077408
+treatment,Mitoxantrone,1,D008942
+treatment,Mitotane,1,D008939
+diagnosis,Neuroendocrine Tumors,1,D018358
+treatment,Mitogens,1,D008934
+treatment,Misoprostol,1,D016595
+diagnosis,Varicocele,1,D014646
+anatomical_site,Insular Cortex,1,D000087623
+treatment,Midazolam,1,D008874
+treatment,Micafungin,1,D000077551
+anatomical_site,Hypothalamus,1,D007031
+treatment,Myristic Acid,1,D019814
+treatment,Nafcillin,1,D009254
+treatment,Nevirapine,1,D019829
+treatment,Nitric Acid,1,D017942
+treatment,Nitrazepam,1,D009567
+treatment,Nitrates,1,D009566
+diagnosis,Urethral Stricture,1,D014525
+treatment,Nicotine,1,D009538
+diagnosis,Neuromuscular Diseases,1,D009468
+treatment,Diazoxide,1,D003981
+treatment,Niacin,1,D009525
+treatment,Neurotransmitter Agents,1,D018377
+treatment,Naproxen,1,D009288
+treatment,Neuraminidase,1,D009439
+treatment,Netilmicin,1,D009428
+treatment,Nestin,1,D064231
+treatment,Neprilysin,1,D015260
+anatomical_site,Hypothalamic-Pituitary-Gonadal Axis,1,D000094365
+treatment,Negative-Pressure Wound Therapy,1,D054843
+treatment,Nebivolol,1,D000068577
+treatment,Narcotics,1,D009294
+treatment,Papain,1,D010206
+treatment,Paraquat,1,D010269
+treatment,Ranitidine,1,D011899
+treatment,Positive-Pressure Respiration,1,D011175
+treatment,Propafenone,1,D011405
+treatment,Promethazine,1,D011398
+treatment,Prolotherapy,1,D000075527
+diagnosis,"Osteoarthropathy, Secondary Hypertrophic",1,D010005
+anatomical_site,Ethmoid Bone,1,D005004
+diagnosis,Orchitis,1,D009920
+treatment,Primidone,1,D011324
+diagnosis,Struma Ovarii,1,D013330
+treatment,Prilocaine,1,D011318
+treatment,Pregnenolone,1,D011284
+anatomical_site,Eustachian Tube,1,D005064
+anatomical_site,Extracellular Fluid,1,D045604
+diagnosis,Subacute Sclerosing Panencephalitis,1,D013344
+treatment,Precipitins,1,D011234
+treatment,Prazosin,1,D011224
+treatment,Prasugrel Hydrochloride,1,D000068799
+diagnosis,Subphrenic Abscess,1,D013369
+treatment,Povidone,1,D011205
+diagnosis,"Substance Abuse, Intravenous",1,D015819
+diagnosis,Stomach Neoplasms,1,D013274
+treatment,Propylthiouracil,1,D011441
+diagnosis,Osteolysis,1,D010014
+treatment,Quinapril,1,D000077583
+treatment,Ranibizumab,1,D000069579
+treatment,Ramucirumab,1,D000096662
+anatomical_site,Elbow Joint,1,D004551
+diagnosis,Osteopoikilosis,1,D010023
+anatomical_site,Endocardium,1,D004699
+anatomical_site,Endocrine Cells,1,D055098
+anatomical_site,Endocrine System,1,D004703
+treatment,Quinolones,1,D015363
+treatment,Pyruvic Acid,1,D019289
+treatment,Protamines,1,D011479
+treatment,Pyrimidines,1,D011743
+diagnosis,Spinal Cord Injuries,1,D013119
+anatomical_site,Enterocytes,1,D020895
+treatment,Psychotropic Drugs,1,D011619
+treatment,Pseudoephedrine,1,D054199
+anatomical_site,Epidermal Cells,1,D000078404
+diagnosis,Staphylococcal Infections,1,D013203
+anatomical_site,Erythroblasts,1,D004900
+treatment,Postoperative Care,1,D011182
+treatment,Porphobilinogen,1,D011162
+anatomical_site,Gray Matter,1,D066128
+treatment,Polyvinyl Alcohol,1,D011142
+diagnosis,Teratozoospermia,1,D000072660
+treatment,Phentolamine,1,D010646
+treatment,Phenprocoumon,1,D010644
+treatment,Phenol,1,D019800
+diagnosis,Thalassemia,1,D013789
+diagnosis,Thoracic Outlet Syndrome,1,D013901
+diagnosis,Opioid-Related Disorders,1,D009293
+anatomical_site,Gestational Sac,1,D058746
+diagnosis,Thrombophlebitis,1,D013924
+diagnosis,Olivary Degeneration,1,D000095747
+diagnosis,Oligohydramnios,1,D016104
+diagnosis,Ocular Motility Disorders,1,D015835
+diagnosis,Tibial Fractures,1,D013978
+anatomical_site,Glossopharyngeal Nerve,1,D005930
+treatment,Penicillin V,1,D010404
+treatment,Penicillin G Benzathine,1,D010401
+diagnosis,Tick Bites,1,D064927
+anatomical_site,Goblet Cells,1,D020397
+diagnosis,Tobacco Use Disorder,1,D014029
+treatment,Phosphocreatine,1,D010725
+anatomical_site,Gastroepiploic Artery,1,D024405
+diagnosis,Tenosynovitis,1,D013717
+diagnosis,Synostosis,1,D013580
+diagnosis,Orbital Pseudotumor,1,D016727
+diagnosis,Sunburn,1,D013471
+anatomical_site,Flagella,1,D005407
+diagnosis,Superior Mesenteric Artery Syndrome,1,D013478
+diagnosis,Superior Vena Cava Syndrome,1,D013479
+treatment,Polymethyl Methacrylate,1,D019904
+diagnosis,Sweet Syndrome,1,D016463
+anatomical_site,Foreskin,1,D052816
+treatment,Polydioxanone,1,D016687
+anatomical_site,Gastric Juice,1,D005750
+diagnosis,"Optic Neuropathy, Ischemic",1,D018917
+treatment,Podophyllotoxin,1,D011034
+treatment,Platelet-Derived Growth Factor,1,D010982
+treatment,Plasminogen Activator Inhibitor 1,1,D017395
+diagnosis,Tauopathies,1,D024801
+treatment,Pituitary Hormones,1,D010907
+anatomical_site,Gastric Fundus,1,D005748
+diagnosis,Tendinopathy,1,D052256
+exam,Cinacalcet,1,
+diagnosis,Lymphoproliferative Disorders,1,D008232
+treatment,Diazepam,1,D003975
+diagnosis,Hepatic Insufficiency,1,D048550
+exam,Methionine,1,
+diagnosis,Hemophilia B,1,D002836
+diagnosis,Clubfoot,1,D003025
+exam,Methylprednisolone Hemisuccinate,1,
+symptom,Heart Murmurs,1,D006337
+diagnosis,Collagen Diseases,1,D003095
+diagnosis,Hemophilia A,1,D006467
+symptom,Halitosis,1,D006209
+exam,Miconazole,1,
+diagnosis,Common Variable Immunodeficiency,1,D017074
+diagnosis,Composite Lymphoma,1,D058617
+symptom,Gestational Weight Gain,1,D000078064
+symptom,Gastroparesis,1,D018589
+diagnosis,Congenital Abnormalities,1,D000013
+exam,Microscopic Angioscopy,1,D020678
+diagnosis,Congenital Hypothyroidism,1,D003409
+symptom,Gait Ataxia,1,D020234
+diagnosis,Hemoglobin SC Disease,1,D006450
+symptom,Frailty,1,D000073496
+diagnosis,Choroiditis,1,D002833
+diagnosis,Chorioretinitis,1,D002825
+diagnosis,Hidradenitis,1,D016575
+exam,Meloxicam,1,
+symptom,Hypesthesia,1,D006987
+exam,Lymphoscintigraphy,1,D061305
+diagnosis,Choledochal Cyst,1,D015529
+exam,Lysine,1,
+symptom,Hyperlactatemia,1,D065906
+diagnosis,Cholesteatoma,1,D002781
+symptom,Hyperemesis Gravidarum,1,D006939
+diagnosis,Hepatoblastoma,1,D018197
+symptom,Hypercalciuria,1,D053565
+diagnosis,Chondroblastoma,1,D002804
+exam,Mannose-Binding Lectin,1,
+symptom,Hydrops Fetalis,1,D015160
+exam,Maximal Respiratory Pressures,1,D000072277
+diagnosis,Chondroma,1,D002812
+exam,Medical Futility,1,D018447
+symptom,"Hernia, Umbilical",1,D006554
+diagnosis,Hepatitis E,1,D016751
+exam,Melatonin,1,
+symptom,Hepatic Infarction,1,D000081011
+symptom,Flushing,1,D005483
+exam,Midazolam,1,
+diagnosis,Corneal Injuries,1,D065306
+exam,Misoprostol,1,
+diagnosis,Headache Disorders,1,D020773
+symptom,Dysmenorrhea,1,D004412
+exam,Nevirapine,1,
+symptom,Dysgeusia,1,D004408
+exam,Nifedipine,1,
+symptom,Drowning,1,D004332
+diagnosis,Cysticercosis,1,D003551
+diagnosis,Cystinuria,1,D003555
+exam,Nitrofurantoin,1,
+diagnosis,Dandruff,1,D063807
+diagnosis,Dandy-Walker Syndrome,1,D003616
+diagnosis,Darier Disease,1,D007644
+diagnosis,Decapitation,1,D049248
+symptom,Delayed Graft Function,1,D051799
+diagnosis,Decompression Sickness,1,D003665
+symptom,Decerebrate State,1,D003655
+symptom,"Death, Sudden, Cardiac",1,D016757
+exam,Nomograms,1,D049451
+diagnosis,Dentinogenesis Imperfecta,1,D003811
+diagnosis,Cystadenoma,1,D003537
+symptom,"Dyspnea, Paroxysmal",1,D004418
+exam,Netilmicin,1,
+exam,Myocardial Perfusion Imaging,1,D055414
+exam,Moxifloxacin,1,
+symptom,Fat Necrosis,1,D005218
+symptom,Fasciculation,1,D005207
+diagnosis,Cranial Nerve Diseases,1,D003389
+diagnosis,Craniopharyngioma,1,D003397
+exam,Multidetector Computed Tomography,1,D061330
+diagnosis,Hematometra,1,D006409
+symptom,Facial Asymmetry,1,D005146
+symptom,Extravasation of Diagnostic and Therapeutic Materials,1,D005119
+symptom,Dysuria,1,D053159
+exam,Natamycin,1,
+symptom,Exsanguination,1,D058734
+exam,Nebivolol,1,
+diagnosis,Croup,1,D003440
+symptom,Eosinophilic Granuloma,1,D004803
+diagnosis,Crush Injuries,1,D000071576
+exam,Nefopam,1,
+diagnosis,Heart Diseases,1,D006331
+diagnosis,"Cholangitis, Sclerosing",1,D015209
+exam,Luteinizing Hormone,1,
+diagnosis,Bacteriuria,1,D001437
+diagnosis,Bluetongue,1,D001819
+diagnosis,Bone Neoplasms,1,D001859
+diagnosis,Hydropneumothorax,1,D006872
+diagnosis,Hydrocolpos,1,D052202
+exam,Lead,1,
+diagnosis,Plagiocephaly,1,D059041
+symptom,Ototoxicity,1,D000081015
+exam,Lenalidomide,1,
+symptom,Oral Manifestations,1,D009912
+exam,Length of Stay,1,
+diagnosis,Breast Carcinoma In Situ,1,D000071960
+symptom,Oligomenorrhea,1,D009839
+symptom,Ochronosis,1,D009794
+exam,Leptin,1,
+diagnosis,Hydatidiform Mole,1,D006828
+symptom,Neuralgia,1,D009437
+exam,Leucine,1,
+symptom,Neonatal Sepsis,1,D000071074
+diagnosis,Huntington Disease,1,D006816
+diagnosis,Bronchopneumonia,1,D001996
+exam,Lamivudine,1,
+diagnosis,Blepharospasm,1,D001764
+diagnosis,Choanal Atresia,1,D002754
+diagnosis,Blepharoptosis,1,D001763
+diagnosis,Hyperaldosteronism,1,D006929
+symptom,Pulmonary Emphysema,1,D011656
+exam,Lactase,1,
+diagnosis,Bartter Syndrome,1,D001477
+diagnosis,Bicornuate Uterus,1,D000093663
+diagnosis,Bile Duct Neoplasms,1,D001650
+symptom,Prodromal Symptoms,1,D062706
+symptom,Postpartum Hemorrhage,1,D006473
+symptom,Postoperative Hemorrhage,1,D019106
+diagnosis,Bile Reflux,1,D001655
+diagnosis,Biliary Atresia,1,D001656
+diagnosis,Biliary Dyskinesia,1,D001657
+diagnosis,Binge Drinking,1,D063425
+symptom,"Plaque, Atherosclerotic",1,D058226
+exam,Lactulose,1,
+diagnosis,Blastomycosis,1,D001759
+symptom,Persistent Infection,1,D000088562
+diagnosis,Blepharophimosis,1,D016569
+symptom,Parovarian Cyst,1,D010310
+diagnosis,"Histiocytosis, Non-Langerhans-Cell",1,D015616
+symptom,Nasal Polyps,1,D009298
+symptom,Myotonia,1,D009222
+diagnosis,Budd-Chiari Syndrome,1,D006502
+diagnosis,Cardiac Papillary Fibroelastoma,1,D000084122
+symptom,Livedo Reticularis,1,D054068
+diagnosis,Cardio-Renal Syndrome,1,D059347
+diagnosis,Cardiomyopathies,1,D009202
+diagnosis,Cardiovascular Diseases,1,D002318
+symptom,Kearns-Sayre Syndrome,1,D007625
+diagnosis,Carotid Stenosis,1,D016893
+symptom,Intestinal Volvulus,1,D045822
+symptom,Intestinal Polyps,1,D007417
+symptom,Intestinal Fistula,1,D007412
+symptom,Internal Hernia,1,D000082122
+symptom,Intermittent Claudication,1,D007383
+diagnosis,Central Nervous System Infections,1,D002494
+diagnosis,Hip Fractures,1,D006620
+exam,Losartan,1,
+symptom,IgA Vasculitis,1,D011695
+symptom,"Hypoxia-Ischemia, Brain",1,D020925
+diagnosis,Chancre,1,D002601
+exam,Lung Volume Measurements,1,D008176
+symptom,"Liver Cirrhosis, Biliary",1,D008105
+symptom,Low Back Pain,1,D017116
+exam,Liver Transplantation,1,
+symptom,Multiple Chronic Conditions,1,D000071069
+exam,Levobupivacaine,1,
+diagnosis,Burkitt Lymphoma,1,D002051
+symptom,Mutism,1,D009155
+symptom,Musculoskeletal Pain,1,D059352
+exam,Levodopa,1,
+exam,Lidocaine,1,
+diagnosis,Hirschsprung Disease,1,D006627
+exam,Lipids,1,
+symptom,Monosomy,1,D009006
+diagnosis,Hippocampal Sclerosis,1,D000092223
+diagnosis,Capillary Leak Syndrome,1,D019559
+symptom,Microsatellite Instability,1,D053842
+diagnosis,Carcinoid Tumor,1,D002276
+symptom,Menorrhagia,1,D008595
+symptom,Memory Disorders,1,D008569
+symptom,Mediastinal Emphysema,1,D008478
+exam,Lithium Carbonate,1,
+symptom,Malignant Hyperthermia,1,D008305
+symptom,Cytokine Release Syndrome,1,D000080424
+exam,Norepinephrine,1,
+symptom,Cutaneous Fistula,1,D017577
+exam,Prealbumin,1,
+exam,Transillumination,1,D014172
+exam,Transferrin,1,
+exam,Transaminases,1,
+exam,Total Lung Capacity,1,D014109
+diagnosis,Fanconi Anemia,1,D005199
+exam,Pregnancy Tests,1,D011258
+diagnosis,Fanconi Syndrome,1,D005198
+exam,Prenatal Care,1,
+exam,Thrombin Time,1,D013918
+exam,Thrombelastography,1,D013916
+diagnosis,"Fatty Liver, Alcoholic",1,D005235
+diagnosis,Fecal Impaction,1,D005244
+exam,Thalidomide,1,
+exam,Tetrabenazine,1,
+exam,Primary Cell Culture,1,D061251
+exam,Terbutaline,1,
+diagnosis,Fused Kidney,1,D000069337
+exam,Temefos,1,
+diagnosis,Fetomaternal Transfusion,1,D005331
+diagnosis,Ganglioneuroma,1,D005729
+exam,Treatment Failure,1,D017211
+exam,Nortriptyline,1,
+exam,Pravastatin,1,
+exam,Uterine Balloon Tamponade,1,
+exam,Ustekinumab,1,
+exam,Ursodeoxycholic Acid,1,
+diagnosis,Esophageal Squamous Cell Carcinoma,1,D000077277
+exam,Urinary Sediment Analysis,1,D000095025
+exam,Urinary Catheterization,1,D014546
+exam,Portography,1,D011172
+exam,Positive-Pressure Respiration,1,
+exam,Positron Emission Tomography Computed Tomography,1,D000072078
+diagnosis,Essential Tremor,1,D020329
+diagnosis,Ethmoid Sinusitis,1,D015521
+exam,Tympanocentesis,1,D000069356
+diagnosis,Gastric Outlet Obstruction,1,D017219
+diagnosis,Gas Gangrene,1,D005738
+diagnosis,Eye Abnormalities,1,D005124
+exam,Potassium Chloride,1,
+exam,Potassium Citrate,1,
+exam,Triiodothyronine,1,
+exam,Pramipexole,1,
+exam,Promethazine,1,
+exam,Propafenone,1,
+exam,Sulfasalazine,1,
+exam,Propranolol,1,
+diagnosis,Focal Infection,1,D005490
+diagnosis,Focal Nodular Hyperplasia,1,D020518
+exam,Self-Examination,1,D016353
+exam,Pyruvic Acid,1,
+exam,Ropivacaine,1,
+exam,Rocuronium,1,
+exam,Quetiapine Fumarate,1,
+diagnosis,Foot Ulcer,1,D016523
+exam,RNA,1,
+diagnosis,Frontal Sinusitis,1,D015522
+exam,Ribavirin,1,
+exam,Rho(D) Immune Globulin,1,
+exam,Radioisotope Renography,1,D011866
+exam,Radiotherapy,1,
+exam,Resuscitation,1,
+diagnosis,Fournier Gangrene,1,D018934
+diagnosis,Fracture Dislocation,1,D000072039
+exam,"Range of Motion, Articular",1,D016059
+exam,Reproductive History,1,D017584
+exam,Sertraline,1,
+diagnosis,Flatfoot,1,D005413
+exam,Pyridoxine,1,
+exam,Sodium Chloride,1,
+exam,Succinylcholine,1,
+diagnosis,Fibromuscular Dysplasia,1,D005352
+diagnosis,Frontotemporal Dementia,1,D057180
+diagnosis,Fibromyalgia,1,D005356
+exam,Pulmonary Ventilation,1,D012123
+diagnosis,Fibrosarcoma,1,D005354
+exam,Sperm Count,1,D013076
+exam,Sodium Potassium Chloride Symporter Inhibitors,1,
+exam,Sodium Bicarbonate,1,
+exam,Sildenafil Citrate,1,
+diagnosis,Fibula Fractures,1,D000092504
+exam,Slit Lamp Microscopy,1,D000072776
+exam,Skinfold Thickness,1,D012885
+exam,Skin Tests,1,D012882
+exam,Pyridostigmine Bromide,1,
+exam,Sirolimus,1,
+exam,Silver Staining,1,D016622
+exam,Silver,1,
+exam,Vaccination,1,
+exam,Valganciclovir,1,
+exam,Valine,1,
+symptom,Asymptomatic Infections,1,D058345
+exam,Oxycodone,1,
+symptom,Cadaver,1,D002102
+diagnosis,Granuloma Inguinale,1,D006100
+symptom,Bundle-Branch Block,1,D002037
+symptom,Breakthrough Pain,1,D059390
+symptom,Brain Infarction,1,D020520
+diagnosis,Gonorrhea,1,D006069
+diagnosis,Duodenal Neoplasms,1,D004379
+exam,Paliperidone Palmitate,1,
+diagnosis,Dysgerminoma,1,D004407
+diagnosis,Glossoptosis,1,D065710
+diagnosis,Dyskeratosis Congenita,1,D019871
+exam,Panitumumab,1,
+exam,Papaverine,1,
+symptom,Autolysis,1,D001329
+symptom,Atypical Squamous Cells of the Cervix,1,D065309
+exam,Patch Tests,1,D010328
+diagnosis,Ehrlichiosis,1,D016873
+diagnosis,Elephantiasis,1,D004604
+diagnosis,Drug Hypersensitivity,1,D004342
+exam,Oxcarbazepine,1,
+exam,Oxaliplatin,1,
+diagnosis,Diastema,1,D003970
+symptom,Coxa Valga,1,D060906
+exam,Nuchal Translucency Measurement,1,D048208
+symptom,Convalescence,1,D003289
+diagnosis,DiGeorge Syndrome,1,D004062
+diagnosis,Granulosa Cell Tumor,1,D006106
+diagnosis,Diaper Rash,1,D003963
+symptom,Chronic Periodontitis,1,D055113
+exam,Optical Imaging,1,D061848
+symptom,Choroidal Neovascularization,1,D020256
+diagnosis,Double Outlet Right Ventricle,1,D004310
+symptom,Choristoma,1,D002828
+exam,Oseltamivir,1,
+diagnosis,Diffuse Axonal Injury,1,D020833
+exam,Osmium Tetroxide,1,
+symptom,Channelopathies,1,D053447
+symptom,Cerebral Hemorrhage,1,D002543
+symptom,Cerebellar Ataxia,1,D002524
+diagnosis,"Dissection, Blood Vessel",1,D000094665
+exam,Penicillin G,1,
+exam,Penicillins,1,
+exam,Polytetrafluoroethylene,1,
+symptom,Asphyxia,1,D001237
+exam,Zinc Sulfate,1,
+exam,Phlebography,1,D010690
+exam,Xylose,1,
+exam,Water,1,
+exam,Phosphocreatine,1,
+diagnosis,Epiglottitis,1,D004826
+exam,Vitamin E,1,
+exam,Vitamin A,1,
+diagnosis,Epispadias,1,D004842
+diagnosis,Equinus Deformity,1,D004863
+diagnosis,Gastrointestinal Stromal Tumors,1,D046152
+exam,Pioglitazone,1,
+diagnosis,Esophageal Achalasia,1,D004931
+exam,Vinorelbine,1,
+exam,Ventilation-Perfusion Scan,1,D000076665
+exam,Venlafaxine Hydrochloride,1,
+diagnosis,Esophageal Atresia,1,D004933
+exam,Valsartan,1,
+exam,Valsalva Maneuver,1,D014636
+exam,Zoledronic Acid,1,
+exam,Zonisamide,1,
+diagnosis,Epidermolysis Bullosa,1,D004820
+diagnosis,Enzootic Bovine Leukosis,1,D016583
+exam,Pentamidine,1,
+exam,Pentazocine,1,
+diagnosis,Enterobacteriaceae Infections,1,D004756
+diagnosis,Gingival Overgrowth,1,D019214
+symptom,"Aphasia, Wernicke",1,D001041
+diagnosis,Enthesopathy,1,D000070676
+diagnosis,Enuresis,1,D004775
+exam,Petrosal Sinus Sampling,1,D017591
+symptom,Anaplasia,1,D000708
+symptom,Abnormal Karyotype,1,D059786
+diagnosis,Eosinophilic Esophagitis,1,D057765
+symptom,Amblyopia,1,D000550
+exam,Phenobarbital,1,
+exam,Phenol,1,
+exam,Phenoxybenzamine,1,
+symptom,Agnosia,1,D000377
+symptom,Acantholysis,1,D000051
+diagnosis,Epidermal Cyst,1,D004814
+symptom,Pulmonary Infarction,1,D054060
+symptom,Purpura Fulminans,1,D055665
+treatment,Diathermy,1,D003972
+anatomical_site,Temporal Arteries,1,D013699
+exam,Dopamine,1,
+treatment,Catalase,1,D002374
+diagnosis,Laryngopharyngeal Reflux,1,D057045
+treatment,Caspase 1,1,D020170
+exam,Duloxetine Hydrochloride,1,
+exam,Duration of Therapy,1,
+treatment,Cardiopulmonary Resuscitation,1,D016887
+treatment,Cardiac Resynchronization Therapy,1,D058406
+treatment,Cardiac Glycosides,1,D002301
+diagnosis,Laryngomalacia,1,D055092
+treatment,Carbonic Anhydrase II,1,D024402
+treatment,Carbonated Water,1,D061545
+exam,Electrocoagulation,1,
+treatment,Carbon Fiber,1,D000077482
+anatomical_site,Th1 Cells,1,D018417
+treatment,Carbon,1,D002244
+treatment,Carbidopa,1,D002230
+diagnosis,Krukenberg Tumor,1,D007725
+treatment,Carbachol,1,D002217
+treatment,Cathepsin K,1,D056657
+exam,Domperidone,1,
+anatomical_site,Substantia Nigra,1,D013378
+exam,Dobutamine,1,
+anatomical_site,Subtalar Joint,1,D013380
+anatomical_site,Subthalamic Nucleus,1,D020531
+anatomical_site,Superior Colliculi,1,D013477
+treatment,Ceroid,1,D002566
+exam,Diazoxide,1,
+treatment,Cellulose,1,D002482
+treatment,Cellophane,1,D002476
+exam,Diclofenac,1,
+exam,Digoxin,1,
+exam,Diltiazem,1,
+exam,Dimethyl Sulfoxide,1,
+exam,Dioctyl Sulfosuccinic Acid,1,
+exam,Diphenhydramine,1,
+treatment,Ceftaroline,1,D000097583
+treatment,Cefoxitin,1,D002440
+diagnosis,Lentigo,1,D007911
+treatment,Cefoperazone,1,D002438
+treatment,Cefmetazole,1,D015311
+anatomical_site,T-Lymphocytes,1,D013601
+treatment,Captopril,1,D002216
+exam,Emtricitabine,1,
+anatomical_site,Thoracic Nerves,1,D013900
+exam,Endoscopic Ultrasound-Guided Fine Needle Aspiration,1,D061765
+anatomical_site,Trophozoites,1,D053058
+diagnosis,Iron Overload,1,D019190
+treatment,Bleomycin,1,D001761
+treatment,Bisphenol A-Glycidyl Methacrylate,1,D017438
+diagnosis,Iron Deficiencies,1,D000090463
+treatment,Bismuth,1,D001729
+treatment,Biperiden,1,D001712
+treatment,Biological Therapy,1,D001691
+exam,Ethanol,1,
+exam,Ethiodized Oil,1,
+treatment,Bile Pigments,1,D001654
+treatment,Bile Acids and Salts,1,D001647
+exam,Ethylene Glycol,1,
+treatment,Bethanechol,1,D018723
+exam,Etoposide,1,
+anatomical_site,Urothelium,1,D019459
+treatment,Benzoates,1,D001565
+treatment,Benzalkonium Compounds,1,D001548
+treatment,Bendamustine Hydrochloride,1,D000069461
+treatment,Blood Proteins,1,D001798
+exam,Esophagoscopy,1,D004945
+treatment,Body Piercing,1,D046288
+treatment,Cabergoline,1,D000077465
+treatment,Calcium Pyrophosphate,1,D002131
+treatment,Calcium Oxalate,1,D002129
+anatomical_site,Thymus Gland,1,D013950
+diagnosis,Keratoconjunctivitis,1,D007637
+exam,Endosonography,1,D019160
+exam,Enoxaparin,1,
+exam,Enrofloxacin,1,
+exam,Enzyme Replacement Therapy,1,
+anatomical_site,Torso,1,D060726
+exam,Esomeprazole,1,
+exam,Ephedrine,1,
+treatment,Butter,1,D002079
+treatment,Busulfan,1,D002066
+anatomical_site,Transplants,1,D019737
+exam,Erythrocyte Count,1,D004906
+exam,Escitalopram,1,
+treatment,"Botulinum Toxins, Type A",1,D019274
+anatomical_site,Trigeminal Ganglion,1,D012668
+treatment,ChAdOx1 nCoV-19,1,D000090985
+diagnosis,Leukostasis,1,D018921
+diagnosis,Babesiosis,1,D001404
+treatment,DNA Probes,1,D015342
+exam,Clobetasol,1,
+diagnosis,MERRF Syndrome,1,D017243
+anatomical_site,Respiratory Mucosa,1,D020545
+exam,Cloxacillin,1,
+exam,Cobicistat,1,
+treatment,Culture Media,1,D003470
+diagnosis,MELAS Syndrome,1,D017241
+exam,Colposcopy,1,D003127
+treatment,Crizotinib,1,D000077547
+anatomical_site,Sacrococcygeal Region,1,D012445
+exam,Complement C3,1,
+exam,Complement C4,1,
+anatomical_site,Salivary Ducts,1,D018987
+treatment,Corneal Transplantation,1,D016039
+anatomical_site,Salivary Glands,1,D012469
+anatomical_site,Schwann Cells,1,D012583
+diagnosis,"Lymphoma, Non-Hodgkin",1,D008228
+treatment,Consolidation Chemotherapy,1,D060830
+exam,Conization,1,D019092
+anatomical_site,Reed-Sternberg Cells,1,D016539
+treatment,"DNA, Intergenic",1,D021901
+anatomical_site,Sublingual Gland,1,D013361
+treatment,DNA-Directed RNA Polymerases,1,D012321
+exam,Cineangiography,1,D002932
+treatment,Dexmedetomidine,1,D020927
+anatomical_site,Pyramidal Tracts,1,D011712
+treatment,Desonide,1,D003898
+anatomical_site,Radial Nerve,1,D011826
+treatment,Dental Implants,1,D015921
+exam,Ciprofloxacin,1,
+diagnosis,Magnesium Deficiency,1,D008275
+treatment,Dehydrocholic Acid,1,D003685
+treatment,Deferiprone,1,D000077543
+exam,Citalopram,1,
+treatment,Decitabine,1,D000077209
+treatment,Dasatinib,1,D000069439
+treatment,Darbepoetin alfa,1,D000068256
+treatment,Dapsone,1,D003622
+treatment,Danazol,1,D003613
+exam,Clinical Relevance,1,D000092522
+treatment,Dactinomycin,1,D003609
+exam,Clobazam,1,
+exam,Continuous Positive Airway Pressure,1,
+treatment,Complement C4,1,D003181
+treatment,Complement C3d,1,D015933
+anatomical_site,Seminal Vesicles,1,D012669
+treatment,Citrulline,1,D002956
+diagnosis,Limbic Encephalitis,1,D020363
+diagnosis,Lichen Sclerosus et Atrophicus,1,D018459
+exam,Dapsone,1,
+exam,Daptomycin,1,
+exam,Darunavir,1,
+treatment,Cilastatin,1,D015377
+treatment,Cidofovir,1,D000077404
+treatment,Chromium,1,D002857
+diagnosis,Levocardia,1,D007979
+exam,Diagnostic Errors,1,D003951
+treatment,Cholinesterase Inhibitors,1,D002800
+treatment,Choline,1,D002794
+treatment,Cholesterol Side-Chain Cleavage Enzyme,1,D002786
+anatomical_site,Subdural Space,1,D013355
+treatment,Cholecalciferol,1,D002762
+treatment,Chlortetracycline,1,D002751
+treatment,Chloroquine,1,D002738
+treatment,Chlorine,1,D002713
+exam,Cytarabine,1,
+diagnosis,Lingual Thyroid,1,D046151
+exam,Cystine,1,
+treatment,Cobicistat,1,D000069547
+diagnosis,Lymphocele,1,D008210
+treatment,Colloids,1,D003102
+treatment,Collodion,1,D003101
+treatment,Collagen Type IV,1,D024141
+exam,Copper,1,
+anatomical_site,Shoulder Joint,1,D012785
+exam,Cordocentesis,1,D017218
+treatment,Coenzyme A,1,D003065
+treatment,Cobalt,1,D003035
+anatomical_site,Stellate Ganglion,1,D013233
+anatomical_site,Spinal Nerves,1,D013127
+treatment,Clusterin,1,D051152
+diagnosis,Lymphangitis,1,D008205
+treatment,Cloxacillin,1,D003023
+diagnosis,Lymphangioleiomyomatosis,1,D018192
+diagnosis,Lung Diseases,1,D008171
+exam,Crizotinib,1,
+diagnosis,Lordosis,1,D008141
+exam,Euthanasia,1,
+treatment,Baths,1,D001494
+diagnosis,Iridocyclitis,1,D015863
+symptom,Yellow Nail Syndrome,1,D056684
+exam,Hydroxyurea,1,
+exam,Hydroxyzine,1,
+diagnosis,Aniridia,1,D015783
+diagnosis,Anisometropia,1,D015858
+exam,Hypnotics and Sedatives,1,
+symptom,Uterine Retroversion,1,D060725
+symptom,Uterine Prolapse,1,D014596
+exam,Ideal Body Weight,1,D056865
+symptom,Urinoma,1,D053584
+exam,Image-Guided Biopsy,1,D061705
+exam,Imatinib Mesylate,1,
+exam,Imipenem,1,
+diagnosis,Anomalous Left Coronary Artery,1,D000080038
+diagnosis,Anthracosis,1,D055008
+diagnosis,Anti-Neutrophil Cytoplasmic Antibody-Associated Vasculitis,1,D056648
+symptom,Tracheoesophageal Fistula,1,D014138
+exam,Immunoelectrophoresis,1,D007122
+symptom,Torsades de Pointes,1,D016171
+diagnosis,Hypersplenism,1,D006971
+diagnosis,Angiodysplasia,1,D016888
+treatment,3-Hydroxybutyric Acid,1,D020155
+exam,Factor VIII,1,
+treatment,5-Methylcytosine,1,D044503
+treatment,Adenine,1,D000225
+diagnosis,Alopecia Areata,1,D000506
+exam,Homocysteine,1,
+treatment,Acute-Phase Proteins,1,D000209
+treatment,Acupuncture Points,1,D015669
+diagnosis,Hypoglossal Nerve Diseases,1,D020437
+treatment,Actins,1,D000199
+treatment,Acridine Orange,1,D000165
+diagnosis,Hypoaldosteronism,1,D006994
+treatment,Acid Phosphatase,1,D000135
+diagnosis,"Anemia, Hemolytic",1,D000743
+treatment,Acetylcholinesterase,1,D000110
+diagnosis,Anencephaly,1,D000757
+treatment,Acetic Acid,1,D019342
+treatment,Acetazolamide,1,D000086
+diagnosis,Angelman Syndrome,1,D017204
+diagnosis,Hypertrichosis,1,D006983
+treatment,Abiraterone Acetate,1,D000069501
+treatment,Abdominoplasty,1,D061645
+exam,Immunologic Tests,1,D007159
+symptom,Tetany,1,D013746
+diagnosis,Hyperopia,1,D006956
+diagnosis,Antithrombin III Deficiency,1,D020152
+symptom,Short Bowel Syndrome,1,D012778
+diagnosis,Arnold-Chiari Malformation,1,D001139
+symptom,Sexually Transmitted Diseases,1,D012749
+symptom,Seroma,1,D049291
+exam,Isosorbide,1,
+exam,Itraconazole,1,
+diagnosis,Hyperandrogenism,1,D017588
+symptom,Sciatica,1,D012585
+symptom,ST Elevation Myocardial Infarction,1,D000072657
+diagnosis,Arthrogryposis,1,D001176
+symptom,Retroperitoneal Fibrosis,1,D012185
+symptom,Retinal Neovascularization,1,D015861
+symptom,Retinal Hemorrhage,1,D012166
+symptom,Reperfusion Injury,1,D015427
+symptom,Renal Colic,1,D056844
+exam,Ketoprofen,1,
+diagnosis,Autoimmune Lymphoproliferative Syndrome,1,D056735
+symptom,Rectal Fistula,1,D012003
+symptom,Rare Diseases,1,D035583
+symptom,Shoulder Pain,1,D020069
+exam,Irinotecan,1,
+diagnosis,Argyria,1,D001129
+exam,Indomethacin,1,
+diagnosis,Hyperinsulinism,1,D006946
+exam,Indocyanine Green,1,
+symptom,Symptom Flare Up,1,D000067251
+symptom,Surgical Wound Dehiscence,1,D013529
+diagnosis,Aortic Valve Insufficiency,1,D001022
+symptom,Sudden Unexpected Death in Epilepsy,1,D000080485
+diagnosis,Aortic Valve Stenosis,1,D001024
+diagnosis,Aortitis,1,D001025
+exam,Insulin,1,
+exam,Intradermal Tests,1,D007428
+exam,Intercellular Signaling Peptides and Proteins,1,
+diagnosis,Arachnodactyly,1,D054119
+symptom,Splenic Infarction,1,D013159
+diagnosis,Arachnoid Cysts,1,D016080
+symptom,Solitary Kidney,1,D000075529
+symptom,Snoring,1,D012913
+exam,Interleukin-17,1,
+diagnosis,Hyperhomocysteinemia,1,D020138
+treatment,Adenosine,1,D000241
+exam,Histological Techniques,1,D006652
+treatment,Adenosine Monophosphate,1,D000249
+diagnosis,Infectious Mononucleosis,1,D007244
+treatment,Argon,1,D001128
+treatment,Arginine Vasopressin,1,D001127
+diagnosis,Intestinal Diseases,1,D007410
+treatment,Aprepitant,1,D000077608
+treatment,Apolipoprotein B-100,1,D053299
+exam,Follicle Stimulating Hormone,1,
+anatomical_site,Vero Cells,1,D014709
+diagnosis,Intervertebral Disc Degeneration,1,D055959
+treatment,Antiperspirants,1,D051520
+treatment,Antihypertensive Agents,1,D000959
+treatment,"Antigens, Nuclear",1,D034961
+anatomical_site,Visual Pathways,1,D014795
+treatment,Antifungal Agents,1,D000935
+treatment,Antiemetics,1,D000932
+treatment,Anticoagulants,1,D000925
+anatomical_site,Vitreous Body,1,D014822
+exam,Functional Neuroimaging,1,D059907
+treatment,Anti-Mullerian Hormone,1,D054304
+treatment,Anti-Inflammatory Agents,1,D000893
+treatment,Argon Plasma Coagulation,1,D057908
+exam,Focused Assessment with Sonography for Trauma,1,D000077564
+treatment,Art Therapy,1,D001155
+exam,Fingolimod Hydrochloride,1,
+exam,Famciclovir,1,
+treatment,Baclofen,1,D001418
+treatment,Bacitracin,1,D001414
+treatment,BNT162 Vaccine,1,D000090982
+exam,Famotidine,1,
+treatment,Azoles,1,D001393
+exam,Fetal Monitoring,1,D005323
+diagnosis,Intracranial Hypotension,1,D019585
+exam,Flecainide,1,
+treatment,Artesunate,1,D000077332
+anatomical_site,Vas Deferens,1,D014649
+treatment,Atomoxetine Hydrochloride,1,D000069445
+treatment,Atenolol,1,D001262
+treatment,Atazanavir Sulfate,1,D000069446
+anatomical_site,Vasa Vasorum,1,D014651
+anatomical_site,"Vena Cava, Superior",1,D014683
+treatment,Aspartate Aminotransferases,1,D001219
+treatment,"Asbestos, Serpentine",1,D017632
+treatment,Anti-Infective Agents,1,D000890
+treatment,Angiotensin-Converting Enzyme Inhibitors,1,D000806
+diagnosis,Alkaptonuria,1,D000474
+treatment,Angiotensin II,1,D000804
+exam,Goserelin,1,
+diagnosis,Acromegaly,1,D000172
+treatment,Ambroxol,1,D000551
+treatment,Aluminum Chloride,1,D000077410
+treatment,Aluminum,1,D000535
+diagnosis,Hypopituitarism,1,D007018
+treatment,Allergens,1,D000485
+diagnosis,Activated Protein C Resistance,1,D020016
+exam,Hearing Tests,1,D006320
+treatment,Alemtuzumab,1,D000074323
+diagnosis,Acute Generalized Exanthematous Pustulosis,1,D056150
+diagnosis,Adamantinoma,1,D050398
+exam,Hematologic Tests,1,D006403
+diagnosis,Afibrinogenemia,1,D000347
+exam,Heroin,1,
+treatment,Airway Management,1,D058109
+diagnosis,Albinism,1,D000417
+exam,Histamine,1,
+treatment,Advanced Cardiac Life Support,1,D022561
+diagnosis,Ileitis,1,D007079
+exam,Glycopyrrolate,1,
+treatment,Aminolevulinic Acid,1,D000622
+treatment,Amygdalin,1,D000678
+anatomical_site,Y Chromosome,1,D014998
+exam,Gastrin-Releasing Peptide,1,
+treatment,Androgen Receptor Antagonists,1,D059002
+exam,Gefitinib,1,
+treatment,"Analgesics, Opioid",1,D000701
+anatomical_site,Yolk Sac,1,D015017
+diagnosis,Abdominal Injuries,1,D000007
+treatment,Amylases,1,D000681
+diagnosis,Immune Reconstitution Inflammatory Syndrome,1,D054019
+diagnosis,Acrocephalosyndactylia,1,D000168
+exam,Gentamicins,1,
+exam,Gliadin,1,
+diagnosis,Abruptio Placentae,1,D000037
+diagnosis,Iliac Aneurysm,1,D017543
+exam,Glucose Tolerance Test,1,D005951
+diagnosis,Achondroplasia,1,D000130
+diagnosis,Acne Conglobata,1,D000069316
+exam,Glutathione,1,
+diagnosis,Pleuropneumonia,1,D011001

@@ -1,0 +1,89 @@
+pair_type,dataset,system,precision,recall,f1,f1_low,f1_high,n,n_gold,n_pred,detect_f1,note
+diagnosis-anatomical_site,maccrobat,p1_rules,0.261,0.983,0.413,0.324,0.506,453,117,440,0.413,
+diagnosis-anatomical_site,maccrobat,p2_logreg,0.393,0.906,0.548,0.484,0.602,453,117,270,0.548,
+diagnosis-anatomical_site,maccrobat,p2_logreg_5k,0.386,0.94,0.547,0.474,0.608,453,117,285,0.547,
+diagnosis-anatomical_site,maccrobat,llm_zero,0.37,0.94,0.531,0.435,0.611,453,117,297,0.531,
+diagnosis-anatomical_site,maccrobat,llm_few,0.381,0.863,0.529,0.444,0.61,453,117,265,0.529,
+diagnosis-anatomical_site,maccrobat,logreg_llm,0.268,1.0,0.422,0.338,0.511,453,117,437,0.422,
+diagnosis-anatomical_site,maccrobat,biomedbert,0.268,0.966,0.42,0.335,0.508,453,117,421,0.42,
+diagnosis-anatomical_site,maccrobat,p2_and_llm,0.472,0.786,0.59,0.528,0.648,453,117,195,0.59,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+exam-anatomical_site,maccrobat,p1_rules,0.277,1.0,0.433,0.365,0.502,940,260,940,0.433,
+exam-anatomical_site,maccrobat,p2_logreg,0.589,0.815,0.684,0.638,0.721,940,260,360,0.684,
+exam-anatomical_site,maccrobat,p2_logreg_5k,0.575,0.815,0.674,0.625,0.715,940,260,369,0.674,
+exam-anatomical_site,maccrobat,llm_zero,0.308,0.904,0.46,0.392,0.527,940,260,762,0.46,
+exam-anatomical_site,maccrobat,llm_few,0.342,0.881,0.492,0.42,0.564,940,260,670,0.492,
+exam-anatomical_site,maccrobat,logreg_llm,0.277,1.0,0.434,0.365,0.503,940,260,939,0.434,
+exam-anatomical_site,maccrobat,biomedbert,0.278,0.996,0.435,0.367,0.504,940,260,930,0.435,
+exam-anatomical_site,maccrobat,p2_and_llm,0.651,0.738,0.692,0.637,0.74,940,260,295,0.692,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+symptom-diagnosis,maccrobat,p1_rules,0.053,1.0,0.1,0.038,0.163,251,12,228,0.1,gabarito parcial (CAUSE é raro no MACCROBAT)
+symptom-diagnosis,maccrobat,p2_logreg,0.067,0.917,0.125,0.049,0.197,251,12,164,0.125,gabarito parcial (CAUSE é raro no MACCROBAT)
+symptom-diagnosis,maccrobat,p2_logreg_5k,0.061,0.833,0.114,0.036,0.189,251,12,164,0.114,gabarito parcial (CAUSE é raro no MACCROBAT)
+symptom-diagnosis,maccrobat,llm_zero,0.095,0.917,0.172,0.059,0.288,251,12,116,0.172,gabarito parcial (CAUSE é raro no MACCROBAT)
+symptom-diagnosis,maccrobat,llm_few,0.122,0.917,0.216,0.093,0.337,251,12,90,0.216,gabarito parcial (CAUSE é raro no MACCROBAT)
+symptom-diagnosis,maccrobat,logreg_llm,0.06,0.917,0.113,0.047,0.185,251,12,183,0.113,gabarito parcial (CAUSE é raro no MACCROBAT)
+symptom-diagnosis,maccrobat,biomedbert,0.094,1.0,0.173,0.071,0.276,251,12,127,0.173,gabarito parcial (CAUSE é raro no MACCROBAT)
+symptom-diagnosis,maccrobat,p2_and_llm,0.152,0.833,0.256,0.118,0.376,251,12,66,0.256,gabarito parcial (CAUSE é raro no MACCROBAT); combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+treatment-anatomical_site,maccrobat,p1_rules,0.286,0.96,0.441,0.331,0.545,349,99,332,0.441,
+treatment-anatomical_site,maccrobat,p2_logreg,0.462,0.727,0.565,0.444,0.658,349,99,156,0.565,
+treatment-anatomical_site,maccrobat,p2_logreg_5k,0.443,0.707,0.545,0.431,0.634,349,99,158,0.545,
+treatment-anatomical_site,maccrobat,llm_zero,0.392,0.879,0.542,0.434,0.639,349,99,222,0.542,
+treatment-anatomical_site,maccrobat,llm_few,0.441,0.899,0.591,0.474,0.69,349,99,202,0.591,
+treatment-anatomical_site,maccrobat,logreg_llm,0.305,0.929,0.459,0.345,0.568,349,99,302,0.459,
+treatment-anatomical_site,maccrobat,biomedbert,0.341,0.919,0.497,0.397,0.603,349,99,267,0.497,
+treatment-anatomical_site,maccrobat,p2_and_llm,0.595,0.667,0.629,0.493,0.724,349,99,111,0.629,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+diagnosis-anatomical_site,p2_silver,p1_rules,0.333,1.0,0.5,0.267,0.711,30,10,30,0.5,
+diagnosis-anatomical_site,p2_silver,p2_logreg,0.421,0.8,0.552,0.235,0.821,30,10,19,0.552,
+diagnosis-anatomical_site,p2_silver,p2_logreg_5k,0.318,0.7,0.438,0.148,0.69,30,10,22,0.438,
+diagnosis-anatomical_site,p2_silver,llm_zero,0.714,1.0,0.833,0.6,1.0,30,10,14,0.833,
+diagnosis-anatomical_site,p2_silver,llm_few,0.714,1.0,0.833,0.6,1.0,30,10,14,0.833,
+diagnosis-anatomical_site,p2_silver,logreg_llm,0.346,0.9,0.5,0.25,0.741,30,10,26,0.5,
+diagnosis-anatomical_site,p2_silver,biomedbert,0.381,0.8,0.516,0.276,0.75,30,10,21,0.516,
+diagnosis-anatomical_site,p2_silver,p2_and_llm,0.889,0.8,0.842,0.545,1.0,30,10,9,0.842,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+diagnosis-treatment,p2_silver,p1_rules,0.727,0.667,0.696,0.5,0.857,30,12,11,0.696,
+diagnosis-treatment,p2_silver,p2_logreg,0.5,0.917,0.647,0.435,0.821,30,12,22,0.647,
+diagnosis-treatment,p2_silver,p2_logreg_5k,0.458,0.917,0.611,0.387,0.812,30,12,24,0.611,
+diagnosis-treatment,p2_silver,llm_zero,0.8,1.0,0.889,0.737,1.0,30,12,15,0.889,
+diagnosis-treatment,p2_silver,llm_few,0.857,1.0,0.923,0.8,1.0,30,12,14,0.923,
+diagnosis-treatment,p2_silver,logreg_llm,0.444,1.0,0.615,0.378,0.826,30,12,27,0.615,
+diagnosis-treatment,p2_silver,biomedbert,0.632,1.0,0.774,0.571,0.919,30,12,19,0.774,
+diagnosis-treatment,p2_silver,p2_and_llm,0.846,0.917,0.88,0.75,1.0,30,12,13,0.88,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+exam-anatomical_site,p2_silver,p1_rules,0.467,1.0,0.636,0.383,0.882,30,14,30,0.636,
+exam-anatomical_site,p2_silver,p2_logreg,1.0,0.214,0.353,0.0,0.625,30,14,3,0.353,
+exam-anatomical_site,p2_silver,p2_logreg_5k,0.6,0.214,0.316,0.0,0.588,30,14,5,0.316,
+exam-anatomical_site,p2_silver,llm_zero,0.619,0.929,0.743,0.529,0.909,30,14,21,0.743,
+exam-anatomical_site,p2_silver,llm_few,0.667,1.0,0.8,0.634,0.933,30,14,21,0.8,
+exam-anatomical_site,p2_silver,logreg_llm,0.483,1.0,0.651,0.4,0.882,30,14,29,0.651,
+exam-anatomical_site,p2_silver,biomedbert,0.483,1.0,0.651,0.383,0.905,30,14,29,0.651,
+exam-anatomical_site,p2_silver,p2_and_llm,1.0,0.214,0.353,0.0,0.625,30,14,3,0.353,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+exam-diagnosis,p2_silver,p1_rules,0.6,0.2,0.3,0.0,0.6,30,15,5,0.5,
+exam-diagnosis,p2_silver,p2_logreg,0.409,0.6,0.486,0.278,0.667,30,15,22,0.757,
+exam-diagnosis,p2_silver,p2_logreg_5k,0.24,0.4,0.3,0.129,0.488,30,15,25,0.65,
+exam-diagnosis,p2_silver,llm_zero,0.733,0.733,0.733,0.516,0.917,30,15,15,0.933,
+exam-diagnosis,p2_silver,llm_few,0.667,0.667,0.667,0.438,0.875,30,15,15,0.867,
+exam-diagnosis,p2_silver,logreg_llm,0.444,0.8,0.571,0.41,0.756,30,15,27,0.714,
+exam-diagnosis,p2_silver,biomedbert,0.25,0.333,0.286,0.095,0.53,30,15,20,0.686,
+exam-diagnosis,p2_silver,p2_and_llm,0.692,0.6,0.643,0.421,0.846,30,15,13,0.857,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+exam-symptom,p2_silver,p1_rules,0.778,0.467,0.583,0.353,0.783,30,15,9,0.583,
+exam-symptom,p2_silver,p2_logreg,0.464,0.867,0.605,0.44,0.8,30,15,28,0.698,
+exam-symptom,p2_silver,p2_logreg_5k,0.5,0.867,0.634,0.468,0.824,30,15,26,0.732,
+exam-symptom,p2_silver,llm_zero,0.875,0.933,0.903,0.8,1.0,30,15,16,0.903,
+exam-symptom,p2_silver,llm_few,0.938,1.0,0.968,0.914,1.0,30,15,16,0.968,
+exam-symptom,p2_silver,logreg_llm,0.519,0.933,0.667,0.486,0.884,30,15,27,0.714,
+exam-symptom,p2_silver,biomedbert,0.545,0.8,0.649,0.485,0.833,30,15,22,0.703,
+exam-symptom,p2_silver,p2_and_llm,0.938,1.0,0.968,0.914,1.0,30,15,16,0.968,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+symptom-diagnosis,p2_silver,p1_rules,0.2,1.0,0.333,0.154,0.533,30,6,30,0.333,
+symptom-diagnosis,p2_silver,p2_logreg,0.267,0.667,0.381,0.111,0.616,30,6,15,0.381,
+symptom-diagnosis,p2_silver,p2_logreg_5k,0.25,0.667,0.364,0.095,0.615,30,6,16,0.364,
+symptom-diagnosis,p2_silver,llm_zero,0.714,0.833,0.769,0.462,1.0,30,6,7,0.769,
+symptom-diagnosis,p2_silver,llm_few,0.75,1.0,0.857,0.667,1.0,30,6,8,0.857,
+symptom-diagnosis,p2_silver,logreg_llm,0.263,0.833,0.4,0.133,0.643,30,6,19,0.4,
+symptom-diagnosis,p2_silver,biomedbert,0.429,0.5,0.462,0.0,0.778,30,6,7,0.462,
+symptom-diagnosis,p2_silver,p2_and_llm,0.8,0.667,0.727,0.333,1.0,30,6,5,0.727,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+treatment-anatomical_site,p2_silver,p1_rules,0.133,1.0,0.235,0.0,0.409,30,4,30,0.235,
+treatment-anatomical_site,p2_silver,p2_logreg,0.2,0.5,0.286,0.0,0.545,30,4,10,0.286,
+treatment-anatomical_site,p2_silver,p2_logreg_5k,0.25,0.75,0.375,0.0,0.625,30,4,12,0.375,
+treatment-anatomical_site,p2_silver,llm_zero,0.25,0.5,0.333,0.0,0.615,30,4,8,0.333,
+treatment-anatomical_site,p2_silver,llm_few,0.444,1.0,0.615,0.0,0.846,30,4,9,0.615,
+treatment-anatomical_site,p2_silver,logreg_llm,0.2,0.75,0.316,0.0,0.545,30,4,15,0.316,
+treatment-anatomical_site,p2_silver,biomedbert,0.4,1.0,0.571,0.0,0.833,30,4,10,0.571,
+treatment-anatomical_site,p2_silver,p2_and_llm,0.5,0.5,0.5,0.0,0.8,30,4,4,0.5,combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)

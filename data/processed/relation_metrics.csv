@@ -1,0 +1,25 @@
+dataset,system,precision,recall,f1,f1_low,f1_high,n,n_gold,n_pred,detect_f1,note
+maccrobat,p1_rules,0.248,0.988,0.397,0.355,0.443,1993,488,1940,0.397,gabarito humano
+maccrobat,p2_logreg,0.422,0.822,0.558,0.519,0.595,1993,488,950,0.558,gabarito humano
+maccrobat,p2_logreg_5k,0.412,0.824,0.549,0.508,0.589,1993,488,976,0.549,gabarito humano
+maccrobat,llm_zero,0.317,0.908,0.47,0.425,0.516,1993,488,1397,0.47,gabarito humano
+maccrobat,llm_few,0.35,0.881,0.501,0.454,0.55,1993,488,1227,0.501,gabarito humano
+maccrobat,logreg_llm,0.258,0.984,0.409,0.365,0.454,1993,488,1861,0.409,gabarito humano
+maccrobat,biomedbert,0.272,0.973,0.425,0.383,0.471,1993,488,1745,0.425,gabarito humano
+maccrobat,p2_and_llm,0.54,0.738,0.623,0.588,0.655,1993,488,667,0.623,gabarito humano; combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)
+maccrobat_3types,p1_rules,0.275,0.987,0.43,0.388,0.476,1742,476,1712,0.43,"gabarito humano, sem symptom-diagnosis"
+maccrobat_3types,p2_logreg,0.496,0.819,0.618,0.584,0.651,1742,476,786,0.618,"gabarito humano, sem symptom-diagnosis"
+maccrobat_3types,p2_logreg_5k,0.483,0.824,0.609,0.57,0.645,1742,476,812,0.609,"gabarito humano, sem symptom-diagnosis"
+maccrobat_3types,llm_zero,0.337,0.908,0.492,0.448,0.537,1742,476,1281,0.492,"gabarito humano, sem symptom-diagnosis"
+maccrobat_3types,llm_few,0.369,0.88,0.52,0.473,0.566,1742,476,1137,0.52,"gabarito humano, sem symptom-diagnosis"
+maccrobat_3types,logreg_llm,0.279,0.985,0.435,0.394,0.482,1742,476,1678,0.435,"gabarito humano, sem symptom-diagnosis"
+maccrobat_3types,biomedbert,0.286,0.973,0.442,0.402,0.488,1742,476,1618,0.442,"gabarito humano, sem symptom-diagnosis"
+maccrobat_3types,p2_and_llm,0.582,0.735,0.65,0.614,0.682,1742,476,601,0.65,"gabarito humano, sem symptom-diagnosis; combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)"
+p2_silver,p1_rules,0.359,0.684,0.471,0.362,0.581,210,76,145,0.489,silver: pré-anotação de LLM revisada pela equipe (favorece sistemas tipo LLM)
+p2_silver,p2_logreg,0.42,0.658,0.513,0.386,0.613,210,76,119,0.585,silver: pré-anotação de LLM revisada pela equipe (favorece sistemas tipo LLM)
+p2_silver,p2_logreg_5k,0.362,0.618,0.456,0.333,0.568,210,76,130,0.544,silver: pré-anotação de LLM revisada pela equipe (favorece sistemas tipo LLM)
+p2_silver,llm_zero,0.698,0.882,0.779,0.694,0.847,210,76,96,0.814,silver: pré-anotação de LLM revisada pela equipe (favorece sistemas tipo LLM)
+p2_silver,llm_few,0.732,0.934,0.821,0.736,0.884,210,76,97,0.855,silver: pré-anotação de LLM revisada pela equipe (favorece sistemas tipo LLM)
+p2_silver,logreg_llm,0.406,0.908,0.561,0.466,0.65,210,76,170,0.593,silver: pré-anotação de LLM revisada pela equipe (favorece sistemas tipo LLM)
+p2_silver,biomedbert,0.453,0.763,0.569,0.444,0.681,210,76,128,0.647,silver: pré-anotação de LLM revisada pela equipe (favorece sistemas tipo LLM)
+p2_silver,p2_and_llm,0.825,0.684,0.748,0.642,0.834,210,76,63,0.791,silver: pré-anotação de LLM revisada pela equipe (favorece sistemas tipo LLM); combinação post-hoc de dois sistemas existentes (llm_few quando p2_logreg e llm_few marcam relação)

@@ -1,0 +1,14 @@
+# segredos
+.env
+
+# ambiente
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# dados grandes baixados (recriados pelos scripts)
+data/external/*
+!data/external/.gitkeep
+models/

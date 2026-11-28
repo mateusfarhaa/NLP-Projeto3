@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>LLM como Professor - NLP-Projeto 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; color: #1e293b;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; position: relative; padding: 52px 98px 0; overflow: hidden;
+           page-break-after: always; break-after: page; background: #fff; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #1d4ed8; text-transform: uppercase; }
+  h1 { font-size: 36px; font-weight: 700; margin: 6px 0 20px; letter-spacing: -.018em; line-height: 1.15; }
+  p { font-size: 19px; line-height: 1.45; margin: 0 0 10px; }
+  b, strong { font-weight: 700; }
+  .muted { color: #64748b; }
+  .small { font-size: 17px; line-height: 1.42; }
+  .tiny { font-size: 15px; line-height: 1.38; color: #64748b; }
+  footer { position: absolute; left: 98px; right: 98px; bottom: 18px; border-top: 1px solid #e2e8f0; padding-top: 9px;
+           font-size: 13.5px; color: #94a3b8; display: flex; justify-content: space-between; }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
+
+  /* entidades e rótulos (mesmas cores do P2) */
+  .chip { display: inline-block; border: 1.5px solid; border-radius: 7px; padding: 0 8px; font-weight: 600;
+          line-height: 1.4; }
+  .diag { background: #dcfce7; border-color: #15803d; } .trea { background: #fef9c3; border-color: #a16207; }
+  .anat { background: #f3e8ff; border-color: #7e22ce; } .exam { background: #dbeafe; border-color: #1d4ed8; }
+  .symp { background: #fee2e2; border-color: #b91c1c; }
+  .lbl { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; font-weight: 700;
+         background: #dbeafe; color: #1e3a8a; border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+  .lbl.none { background: #e2e8f0; color: #334155; }
+  .ok { color: #15803d; font-weight: 700; } .bad { color: #b91c1c; font-weight: 700; }
+  .neg { color: #b91c1c; font-weight: 700; } .pos { color: #15803d; font-weight: 700; } .zero { color: #64748b; font-weight: 700; }
+
+  /* blocos */
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; }
+  .card.blue { background: #f5f9ff; border-color: #bfdbfe; }
+  .card h3 { font-size: 19px; margin: 0 0 8px; display: flex; align-items: center; }
+  .callout { border-left: 5px solid #2563eb; background: #f8fafc; padding: 14px 22px; border-radius: 0 12px 12px 0; }
+  .callout.warn { border-left-color: #b45309; background: #fffbeb; }
+  .sec { font-size: 15px; font-weight: 700; letter-spacing: .07em; color: #94a3b8; text-transform: uppercase; margin: 0 0 8px; }
+  .big { font-size: 46px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  .num { display: inline-flex; flex: none; width: 26px; height: 26px; border-radius: 50%; background: #1d4ed8; color: #fff;
+         font-size: 14px; font-weight: 700; align-items: center; justify-content: center; margin-right: 9px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14.5px; line-height: 1.5;
+         background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; margin: 0; }
+  .pre .k { color: #7dd3fc; } .pre .g { color: #86efac; } .pre .m { color: #94a3b8; } .pre .y { color: #fde68a; }
+  .tag { display: inline-block; font-size: 15px; font-weight: 600; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe;
+         border-radius: 999px; padding: 3px 12px; margin: 0 6px 6px 0; }
+
+  /* fluxo */
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .box { flex: 1; position: relative; border: 2px solid #1d4ed8; border-radius: 12px; padding: 10px 8px; text-align: center;
+         background: #fff; font-size: 15px; line-height: 1.3; color: #334155; display: flex; flex-direction: column;
+         justify-content: center; min-height: 64px; }
+  .box b { font-size: 16.5px; color: #1e293b; display: block; margin-bottom: 2px; }
+  .box.dash { border-style: dashed; border-color: #94a3b8; }
+  .box.llm { border-color: #15803d; background: #f0fdf4; }
+  .box .num { position: absolute; top: -13px; left: -11px; margin: 0; }
+  .arrow { flex: none; width: 20px; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 18px; }
+
+  /* barras horizontais */
+  .bar { height: 18px; border-radius: 0 4px 4px 0; }
+  .b-blue { background: #2a78d6; } .b-gray { background: #cbd5e1; } .b-mid { background: #94a3b8; }
+  .b-orange { background: #eb6834; } .b-green { background: #1baf7a; } .b-dark { background: #1e3a8a; }
+  .legend { font-size: 15px; color: #475569; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  /* tabelas */
+  table.t { border-collapse: collapse; width: 100%; font-size: 16.5px; }
+  table.t th { text-align: left; font-size: 13.5px; letter-spacing: .05em; text-transform: uppercase; color: #334155;
+               border-bottom: 2px solid #1e293b; padding: 6px 8px; font-weight: 700; }
+  table.t td { border-bottom: 1px solid #e2e8f0; padding: 7px 8px; }
+  table.t .n { text-align: right; font-variant-numeric: tabular-nums; }
+  table.t tr.hl td { background: #eff6ff; font-weight: 700; }
+  table.t.tight td { padding: 5px 8px; }
+  .tab { font-variant-numeric: tabular-nums; }
+  img.shot { display: block; }
+  .crop { overflow: hidden; border: 1px solid #cbd5e1; border-radius: 10px; position: relative; background: #fff; }
+  .crop img { position: absolute; }
+</style>
+</head>
+<body>
+
+<!-- ============================== 1. Título ============================== -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding-top:0">
+  <div class="kicker">MC896 · Processamento de Linguagem Natural 2026 · Projeto 3</div>
+  <h1 style="font-size:52px;margin:12px 0 10px;line-height:1.12;letter-spacing:-.022em">LLM como Professor: Extração de Relações<br>Clínicas e Modo Diagnóstico</h1>
+  <div style="font-size:22px;color:#94a3b8;font-style:italic;margin-bottom:26px">LLM as Teacher: Clinical Relation Extraction and Diagnosis Mode</div>
+  <p style="font-size:22px;color:#334155;max-width:1060px;margin-bottom:0">Um LLM rotula os pares de entidades do Projeto 2, dois modelos menores aprendem com ele, e o grafo resultante é testado num modo diagnóstico, contra gabaritos externos.</p>
+  <p style="font-size:17px;color:#475569;margin:34px 0 12px">Equipe: Mateus Farha, Lucas Lembo, Gustavo Rodrigues, Gabriela Coppo, João Azeredo</p>
+  <div><span style="display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-weight:700;font-size:22px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 18px">github.com/mateusfarhaa/NLP-Projeto3-V2</span></div>
+</section>
+
+<!-- ============================== 2. Ponto de partida ============================== -->
+<section class="slide">
+  <div class="kicker">Ponto de partida</div>
+  <h1>O P2 herdava os pontos cegos das regras que o rotulavam</h1>
+  <p class="small" style="margin-bottom:16px">No P2, sete funções de regra votavam o rótulo de treino de cada par, e uma Regressão Logística de N-gramas aprendia com esses votos. O que medimos no fim do P2:</p>
+  <div class="grid4" style="grid-template-columns:0.85fr 1.25fr 1.25fr 0.95fr">
+    <div class="card">
+      <div class="big">0,42</div>
+      <p class="small" style="margin:10px 0 0"><b>precisão</b> das relações do P2 (F1 0,51; P1 0,47): <b>62 dos 134</b> pares sem relação viraram aresta.</p>
+    </div>
+    <div class="card">
+      <div class="big">0,21</div>
+      <p class="small" style="margin:10px 0 8px"><b>recall de <code>PERFORMED_ON</code></b>: as regras só marcavam exame e local colados (<i>abdominal CT</i>).</p>
+      <p class="small" style="margin:0;font-size:16px"><span class="chip exam">capsule endoscopy</span> <i>showed numerous metastatic lesions seen throughout the</i> <span class="chip anat">stomach</span> → <span class="lbl none">NONE</span> <span class="bad">✗</span></p>
+    </div>
+    <div class="card">
+      <div class="big" style="font-size:34px;line-height:46px">polaridade</div>
+      <p class="small" style="margin:10px 0 8px"><code>CONFIRMS</code> e <code>EXCLUDES</code> lidos como <code>REVEALS</code>: dois gatilhos de <i>showed</i> vencem a regra de negação (2 × 1).</p>
+      <p class="small" style="margin:0;font-size:16px"><span class="chip exam">biopsy</span> <i>showed no features of</i> <span class="chip diag">myocarditis</span> → <span class="lbl">REVEALS</span> <span class="bad">✗</span> <span class="muted">certo: EXCLUDES</span></p>
+    </div>
+    <div class="card">
+      <div class="big">210/210</div>
+      <p class="small" style="margin:10px 0 0">pares do gabarito do P2 com rótulo final <b>igual à sugestão de um LLM</b>: é um gabarito <i>silver</i>, não humano.</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:22px">
+    <p style="margin:0 0 10px"><b>Objetivo do P3:</b> trocar o rotulador (regras → <b>LLM professor</b>), medir contra <b>gabarito humano</b> e usar o grafo numa <b>aplicação</b>.</p>
+    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+      <span style="font-size:15px;color:#64748b;margin:0 10px 6px 0">Restrições da equipe:</span>
+      <span class="tag">sem anotação humana nova (ninguém tem formação clínica)</span>
+      <span class="tag">só modelos gratuitos</span>
+      <span class="tag">pipeline em até 8 h (levou ≈ 1,7 h)</span>
+    </div>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Ponto de partida · 2/11</span></footer>
+</section>
+
+<!-- ============================== 3. Método ============================== -->
+<section class="slide">
+  <div class="kicker">Método</div>
+  <h1>Um LLM rotula 5.000 pares; dois estudantes levam aos 39.596</h1>
+  <div class="flow">
+    <div class="box"><b>MultiCaRe</b>4.000 casos de treino</div><div class="arrow">→</div>
+    <div class="box dash"><span class="num">1</span><b>Pares do P2</b>39.596 (reuso, NER do P1)</div><div class="arrow">→</div>
+    <div class="box"><b>5.000 pares</b>sorteados por tipo</div><div class="arrow">→</div>
+    <div class="box llm"><span class="num">2</span><b>LLM professor</b>Gemini few-shot</div><div class="arrow">→</div>
+    <div class="box llm"><span class="num">4</span><b>2 estudantes</b>LogReg · BiomedBERT</div><div class="arrow">→</div>
+    <div class="box"><b>Grafo</b>agregado em 3.482 casos</div><div class="arrow">→</div>
+    <div class="box"><b>Aplicação</b>explorador + diagnóstico</div>
+  </div>
+  <p class="tiny" style="margin:6px 0 8px">Avaliação (slide 5): <b>MACCROBAT</b> e silver do P2 → relações · <b>PrimeKG</b> → grafo · <b>MeSH</b> + <i>major_mesh_terms</i> da NLM → modo diagnóstico.</p>
+  <div class="grid4" style="grid-template-columns:1.3fr 1.35fr 0.78fr 1.27fr;gap:14px;align-items:stretch">
+    <div class="card">
+      <h3><span class="num">1</span>Par de treino real</h3>
+      <p class="small" style="font-size:15.5px;line-height:1.5;margin-bottom:8px">"Imaging studies, including computed tomography (CT) and <span class="chip exam">magnetic resonance imaging</span> <i>(MRI), revealed a 2.8 cm calcified lesion located posterior to the inferior turbinate in the right</i> <span class="chip anat">nasal cavity</span>."</p>
+      <p class="small" style="font-size:15.5px;margin-bottom:6px"><b>16 palavras</b> no meio: o ponto cego do P2.</p>
+      <p class="small" style="font-size:15.5px;margin:0">Só <code>lf_far</code> vota (&gt; 15 palavras): <span class="lbl none">NONE</span>. Modelo do P2: <span class="lbl none">NONE</span>, P = 0,96.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span>Item do prompt</h3>
+      <div class="pre" style="font-size:14px">{"id": "p25066",
+ "pair_type":
+   <span class="k">"exam-anatomical_site"</span>,
+ "sentence": "... and [E1 magnetic resonance imaging] (MRI), revealed ... right [E2 nasal cavity].",
+ "allowed":
+   <span class="g">["PERFORMED_ON", "NONE"]</span>}</div>
+      <p class="tiny" style="margin:6px 0 0">Vem depois das definições e dos 18 exemplos. "..." = cortado só no slide.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">3</span>Professor</h3>
+      <div class="pre" style="font-size:14px;margin-bottom:10px">{"id": "p25066",
+ "label": <span class="g">"PERFORMED_ON"</span>}</div>
+      <p class="small" style="font-size:15.5px;margin:0">Um dos <b>459 pares</b> em que o P2 dizia <span class="lbl none">NONE</span> e o LLM, <code>PERFORMED_ON</code>.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">4</span>BiomedBERT</h3>
+      <div class="pre" style="font-size:14px"><span class="m">segmento 1:</span> <span class="k">exam - anatomical site</span>
+<span class="m">segmento 2:</span> ... and <span class="y">[E1]</span> magnetic resonance imaging <span class="y">[/E1]</span> (MRI), revealed ... right <span class="y">[E2]</span> nasal cavity <span class="y">[/E2]</span>.</div>
+      <p class="small" style="font-size:15.5px;margin:8px 0 0"><b>P(<code>PERFORMED_ON</code>) = 0,98.</b> O par está entre os 500 separados: fora do treino dele. A LogReg do P3 também: 0,96.</p>
+    </div>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Método · 3/11</span></footer>
+</section>
+
+<!-- ============================== 4. Professor ============================== -->
+<section class="slide">
+  <div class="kicker">O professor · Gemini 3.5 Flash-Lite</div>
+  <h1>Professor e regras do P2 concordam em só 57% dos pares</h1>
+  <div class="grid2" style="grid-template-columns:1fr 1.02fr;gap:34px">
+    <div>
+      <div class="sec">Como o professor é chamado</div>
+      <p class="small"><b>Cota gratuita</b> do Google AI Studio, temperatura 0, resposta em JSON, <b>40 pares por chamada</b>.</p>
+      <p class="small"><b>Prompt = guia de anotação do P2:</b> as mesmas definições dos rótulos e as regras para casos duvidosos (erro do NER, exame só planejado, itens de uma lista → <span class="lbl none">NONE</span>). O critério central:</p>
+      <div class="callout" style="padding:10px 18px;margin:0 0 12px"><p class="small" style="margin:0;font-style:italic">"Does the sentence state this relation between E1 and E2 for this patient? Judge only what the text says, not what is medically true or plausible."</p></div>
+      <p class="small"><b>Zero-shot × few-shot:</b> o few-shot acrescenta <b>18 exemplos</b> escolhidos à mão entre pares de <b>treino</b> do P2, nunca do teste. O professor é o few-shot.</p>
+      <div class="card" style="display:grid;grid-template-columns:0.8fr 1fr 0.7fr 1.5fr;gap:12px;padding:12px 16px;margin-top:12px">
+        <div><div style="font-size:24px;font-weight:800">128</div><div class="tiny">chamadas</div></div>
+        <div><div style="font-size:24px;font-weight:800">20,5 min</div><div class="tiny">5.000 pares</div></div>
+        <div><div style="font-size:24px;font-weight:800">R$ 0</div><div class="tiny">cota grátis</div></div>
+        <div><div style="font-size:24px;font-weight:800">cache</div><div class="tiny">rodar de novo: 0 chamadas, sem chave</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec">Rótulos do professor nos 5.000 pares</div>
+      <div style="display:grid;grid-template-columns:150px 1fr;row-gap:3px;column-gap:10px;align-items:center;font-size:15px">
+        <div style="text-align:right"><span class="lbl none">NONE</span></div><div style="display:flex;align-items:center;gap:8px"><div class="bar b-mid" style="width:280px;height:14px"></div><span class="tab"><b>2.273</b></span></div>
+        <div style="text-align:right"><span class="lbl">PERFORMED_ON</span></div><div style="display:flex;align-items:center;gap:8px"><div class="bar b-blue" style="width:137px;height:14px"></div><span class="tab"><b>1.116</b></span></div>
+        <div style="text-align:right"><span class="lbl">LOCATED_IN</span></div><div style="display:flex;align-items:center;gap:8px"><div class="bar b-blue" style="width:62px;height:14px"></div><span class="tab">507</span></div>
+        <div style="text-align:right"><span class="lbl">REVEALS</span></div><div style="display:flex;align-items:center;gap:8px"><div class="bar b-blue" style="width:42px;height:14px"></div><span class="tab">344</span></div>
+        <div style="text-align:right"><span class="lbl">TARGETS</span></div><div style="display:flex;align-items:center;gap:8px"><div class="bar b-blue" style="width:32px;height:14px"></div><span class="tab">258</span></div>
+        <div style="text-align:right"><span class="lbl">TREATED_BY</span></div><div style="display:flex;align-items:center;gap:8px"><div class="bar b-blue" style="width:29px;height:14px"></div><span class="tab">233</span></div>
+        <div style="text-align:right"><span class="lbl">SUPPORTS</span></div><div style="display:flex;align-items:center;gap:8px"><div class="bar b-blue" style="width:15px;height:14px"></div><span class="tab">123</span></div>
+        <div style="text-align:right"><span class="lbl">EXCLUDES</span></div><div style="display:flex;align-items:center;gap:8px"><div class="bar b-blue" style="width:11px;height:14px"></div><span class="tab">90</span></div>
+        <div style="text-align:right"><span class="lbl">CONFIRMS</span></div><div style="display:flex;align-items:center;gap:8px"><div class="bar b-blue" style="width:7px;height:14px"></div><span class="tab">56</span></div>
+      </div>
+      <p class="tiny" style="margin:4px 0 12px">7 respostas inválidas ou faltando viraram NONE.</p>
+      <div class="sec">Contra os rótulos fracos do P2 (2.855 pares)</div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:4px"><span style="font-size:32px;font-weight:800">56,6%</span><span class="small">de concordância · kappa <b>0,37</b></span></div>
+      <table class="t" style="font-size:16px">
+        <tr><th>P2 dizia</th><th>LLM diz</th><th class="n">pares</th></tr>
+        <tr class="hl"><td><span class="lbl none">NONE</span></td><td><span class="lbl">PERFORMED_ON</span></td><td class="n">459</td></tr>
+        <tr><td><span class="lbl">TARGETS</span></td><td><span class="lbl none">NONE</span></td><td class="n">153</td></tr>
+        <tr><td><span class="lbl">REVEALS</span></td><td><span class="lbl">EXCLUDES</span> / <span class="lbl">CONFIRMS</span></td><td class="n">23 + 6</td></tr>
+      </table>
+    </div>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Professor · 4/11</span></footer>
+</section>
+
+<!-- ============================== 5. Avaliação ============================== -->
+<section class="slide">
+  <div class="kicker">Avaliação sem anotação nova · fontes adicionais</div>
+  <h1>Quatro gabaritos externos, cada um com o seu viés</h1>
+  <div class="grid4" style="gap:14px">
+    <div class="card" style="border-top:5px solid #2a78d6;padding:14px 16px">
+      <div class="sec" style="color:#1d4ed8;margin-bottom:2px">Relações · humano</div>
+      <h3 style="font-size:20px;margin-bottom:6px">MACCROBAT2020</h3>
+      <p class="small" style="font-size:15.5px;margin-bottom:7px"><b>Quem:</b> anotadores humanos. 64 dos 200 relatos: 1.993 pares, 488 relações, 118 pares negados.</p>
+      <p class="small" style="font-size:15.5px;margin-bottom:7px"><b>Mede</b> só a etapa de relação: usa as <b>entidades do próprio gabarito</b>. <code>LOCATED_IN</code>, <code>PERFORMED_ON</code>, <code>TARGETS</code>; <code>SUPPORTS</code> em parte.</p>
+      <p class="small" style="font-size:15.5px;margin:0;color:#92400e"><b>Viés:</b> outro estilo de texto; cada relação anotada numa menção só.</p>
+    </div>
+    <div class="card" style="border-top:5px solid #94a3b8;padding:14px 16px">
+      <div class="sec" style="margin-bottom:2px">Relações · silver</div>
+      <h3 style="font-size:20px;margin-bottom:6px">Silver do P2</h3>
+      <p class="small" style="font-size:15.5px;margin-bottom:7px"><b>Quem:</b> um LLM (Claude) sugeriu e a equipe revisou, no P2. 210 pares dos 56 casos do P1, 76 relações.</p>
+      <p class="small" style="font-size:15.5px;margin-bottom:7px"><b>Mede</b> as 8 relações, inclusive <code>TREATED_BY</code> e as de exame.</p>
+      <p class="small" style="font-size:15.5px;margin:0;color:#92400e"><b>Viés:</b> rótulo final = sugestão do LLM em 210/210. Favorece quem "pensa" como LLM.</p>
+    </div>
+    <div class="card" style="border-top:5px solid #2a78d6;padding:14px 16px">
+      <div class="sec" style="color:#1d4ed8;margin-bottom:2px">Grafo · curado</div>
+      <h3 style="font-size:20px;margin-bottom:6px">PrimeKG</h3>
+      <p class="small" style="font-size:15.5px;margin-bottom:7px"><b>Quem:</b> ~20 bases médicas curadas. 3.833 pares doença–droga e 5.869 doença–fenótipo casados com o MeSH.</p>
+      <p class="small" style="font-size:15.5px;margin-bottom:7px"><b>Mede</b> quantas arestas <code>TREATED_BY</code> e <code>SUPPORTS</code> do grafo são relações conhecidas.</p>
+      <p class="small" style="font-size:15.5px;margin:0;color:#92400e"><b>Viés:</b> só julga arestas cujas duas pontas casam por nome.</p>
+    </div>
+    <div class="card" style="border-top:5px solid #2a78d6;padding:14px 16px">
+      <div class="sec" style="color:#1d4ed8;margin-bottom:2px">Aplicação · NLM</div>
+      <h3 style="font-size:20px;margin-bottom:6px">MeSH + metadados</h3>
+      <p class="small" style="font-size:15.5px;margin-bottom:7px"><b>Quem:</b> indexadores da NLM (<i>major_mesh_terms</i>). 200 casos novos, fora do treino e do P1.</p>
+      <p class="small" style="font-size:15.5px;margin-bottom:7px"><b>Mede</b> o modo diagnóstico: a doença está entre as 5 sugeridas? Exata ou pela árvore MeSH.</p>
+      <p class="small" style="font-size:15.5px;margin:0;color:#92400e"><b>Viés:</b> termos às vezes genéricos (<i>Cysts</i>, <i>Neoplasms</i>).</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:18px">
+    <p class="small" style="margin:0 0 6px"><b>É a "segunda fonte de dados" do enunciado:</b> MACCROBAT, PrimeKG, MeSH 2025 e metadados da NLM, <b>4 fontes com 3 papéis</b>: gabarito humano das relações, conferência do grafo, gabarito e vocabulário da aplicação.</p>
+    <p class="small" style="margin:0">Nenhum gabarito principal foi gerado por LLM. Ficam sem gabarito humano <code>TREATED_BY</code>, <code>CONFIRMS</code>, <code>REVEALS</code> e <code>EXCLUDES</code>.</p>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Avaliação · 5/11</span></footer>
+</section>
+
+<!-- ============================== 6. Seis sistemas ============================== -->
+<section class="slide">
+  <div class="kicker">Resultados · seis sistemas, uma mudança por vez</div>
+  <h1>No gabarito humano o P2 vence; o LLM só ganha no silver</h1>
+  <div style="display:grid;grid-template-columns:640px 1fr;gap:30px">
+    <div>
+      <div class="legend" style="margin-bottom:10px"><span><span class="sw b-blue"></span>F1 no MACCROBAT (humano) [IC 95%]</span><span><span class="sw b-gray"></span>F1 no silver do P2 (viesado para LLM)</span></div>
+      <div id="f1chart" style="display:grid;grid-template-columns:222px 1fr;row-gap:9px;column-gap:12px;align-items:center">
+        <!-- escala: 1,0 = 340 px -->
+        <div style="text-align:right;line-height:1.15"><div style="font-size:16.5px">P1 regras</div><div class="tiny" style="font-size:13.5px">coocorrência + gatilhos</div></div>
+        <div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:135px"></div><span class="tab" style="font-size:15px"><b>0,397</b> <span class="muted">[0,36–0,44]</span></span></div>
+             <div style="display:flex;align-items:center;gap:7px;margin-top:3px"><div class="bar b-gray" style="width:160px"></div><span class="tab muted" style="font-size:15px">0,471</span></div></div>
+
+        <div style="text-align:right;line-height:1.15"><div style="font-size:16.5px;font-weight:700">P2 LogReg</div><div class="tiny" style="font-size:13.5px">rótulos de regra, 22,7 mil pares</div></div>
+        <div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:190px"></div><span class="tab" style="font-size:15px"><b>0,558</b> <span class="muted">[0,52–0,60]</span></span></div>
+             <div style="display:flex;align-items:center;gap:7px;margin-top:3px"><div class="bar b-gray" style="width:174px"></div><span class="tab muted" style="font-size:15px">0,513</span></div></div>
+
+        <div style="text-align:right;line-height:1.15"><div style="font-size:16.5px">P2 LogReg 5k <span class="muted">(controle)</span></div><div class="tiny" style="font-size:13.5px">rótulos de regra, os 5.000 pares</div></div>
+        <div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:187px"></div><span class="tab" style="font-size:15px"><b>0,549</b> <span class="muted">[0,51–0,59]</span></span></div>
+             <div style="display:flex;align-items:center;gap:7px;margin-top:3px"><div class="bar b-gray" style="width:155px"></div><span class="tab muted" style="font-size:15px">0,456</span></div></div>
+
+        <div style="text-align:right;line-height:1.15"><div style="font-size:16.5px">LLM zero-shot</div><div class="tiny" style="font-size:13.5px">Gemini só com as definições</div></div>
+        <div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:160px"></div><span class="tab" style="font-size:15px"><b>0,470</b> <span class="muted">[0,43–0,52]</span></span></div>
+             <div style="display:flex;align-items:center;gap:7px;margin-top:3px"><div class="bar b-gray" style="width:265px"></div><span class="tab muted" style="font-size:15px">0,779</span></div></div>
+
+        <div style="text-align:right;line-height:1.15"><div style="font-size:16.5px;font-weight:700">LLM few-shot</div><div class="tiny" style="font-size:13.5px">o professor (18 exemplos)</div></div>
+        <div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:170px"></div><span class="tab" style="font-size:15px"><b>0,501</b> <span class="muted">[0,45–0,55]</span></span></div>
+             <div style="display:flex;align-items:center;gap:7px;margin-top:3px"><div class="bar b-gray" style="width:279px"></div><span class="tab" style="font-size:15px;color:#334155"><b>0,821</b></span></div></div>
+
+        <div style="text-align:right;line-height:1.15"><div style="font-size:16.5px">Estudante LogReg</div><div class="tiny" style="font-size:13.5px">modelo do P2, rótulos do LLM</div></div>
+        <div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:139px"></div><span class="tab" style="font-size:15px"><b>0,409</b> <span class="muted">[0,37–0,45]</span></span></div>
+             <div style="display:flex;align-items:center;gap:7px;margin-top:3px"><div class="bar b-gray" style="width:191px"></div><span class="tab muted" style="font-size:15px">0,561</span></div></div>
+
+        <div style="text-align:right;line-height:1.15"><div style="font-size:16.5px">Estudante BiomedBERT</div><div class="tiny" style="font-size:13.5px">rótulos do LLM</div></div>
+        <div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:145px"></div><span class="tab" style="font-size:15px"><b>0,425</b> <span class="muted">[0,38–0,47]</span></span></div>
+             <div style="display:flex;align-items:center;gap:7px;margin-top:3px"><div class="bar b-gray" style="width:193px"></div><span class="tab muted" style="font-size:15px">0,569</span></div></div>
+      </div>
+      <p class="tiny" style="margin:10px 0 0">Acerto = rótulo exato; NONE nunca conta como acerto. MACCROBAT: 1.993 pares, 488 relações; IC por bootstrap de documentos. Silver: 210 pares, 76 relações.</p>
+    </div>
+    <div>
+      <div class="sec">A cadeia: Δ F1 de cada mudança</div>
+      <table class="t" style="font-size:16px">
+        <tr><th>Muda só</th><th class="n">MACCROBAT</th><th class="n">silver</th></tr>
+        <tr><td><b>tamanho do treino</b><div class="tiny" style="font-size:14px">22,7 mil → 2,9 mil pares</div></td><td class="n"><span class="zero">−0,01</span></td><td class="n"><span class="neg">−0,06</span></td></tr>
+        <tr class="hl"><td><b>rótulo</b><div class="tiny" style="font-size:14px;font-weight:400">regras → LLM; mesmos pares e modelo</div></td><td class="n"><span class="neg" style="font-size:19px">−0,14</span></td><td class="n"><span class="pos">+0,10</span></td></tr>
+        <tr><td><b>modelo</b><div class="tiny" style="font-size:14px">LogReg → BiomedBERT; mesmos rótulos</div></td><td class="n"><span class="pos">+0,02</span></td><td class="n"><span class="pos">+0,01</span></td></tr>
+        <tr><td><b>exemplos no prompt</b><div class="tiny" style="font-size:14px">zero-shot → few-shot</div></td><td class="n"><span class="pos">+0,03</span></td><td class="n"><span class="pos">+0,04</span></td></tr>
+      </table>
+      <div class="callout" style="margin-top:14px;padding:12px 18px">
+        <p class="small" style="margin:0 0 8px"><b>O que decide é o rótulo.</b> Com 8× menos pares, o P2 quase não muda; trocar regras por LLM derruba 0,14. O BiomedBERT não compensa (+0,02, dentro dos ICs).</p>
+        <p class="small" style="margin:0">O silver inverte a ordem: mede, em boa parte, a concordância entre dois LLMs.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Resultados · 6/11</span></footer>
+</section>
+
+<!-- ============================== 7. Por que / complementar ============================== -->
+<section class="slide">
+  <div class="kicker">Análise · superar ou complementar?</div>
+  <h1>P2 e LLM erram em lugares diferentes: juntos, F1 0,62</h1>
+  <div style="display:grid;grid-template-columns:610px 1fr;gap:34px">
+    <div>
+      <div class="sec">Distância: % dos pares marcados como relação (MACCROBAT)</div>
+      <table class="t heat" style="font-size:16.5px;text-align:center">
+        <tr><th style="text-align:left">palavras<br>no meio</th><th class="n">pares</th><th style="text-align:center">gabarito</th><th style="text-align:center">P2</th><th style="text-align:center">LLM<br>few</th><th style="text-align:center">LogReg<br>+ LLM</th><th style="text-align:center">BiomedBERT<br>+ LLM</th><th style="text-align:center">P2 ∩<br>LLM</th></tr>
+        <tr><td style="text-align:left"><b>0–2</b></td><td class="n">514</td>
+          <td style="background:rgba(30,41,59,.50);color:#fff;font-weight:700">62%</td><td style="background:rgba(42,120,214,.76);color:#fff">95%</td><td style="background:rgba(42,120,214,.59);color:#fff">74%</td><td style="background:rgba(42,120,214,.75);color:#fff">94%</td><td style="background:rgba(42,120,214,.70);color:#fff">87%</td><td style="background:rgba(42,120,214,.58);color:#fff">73%</td></tr>
+        <tr><td style="text-align:left"><b>3–5</b></td><td class="n">396</td>
+          <td style="background:rgba(30,41,59,.21);font-weight:700">26%</td><td style="background:rgba(42,120,214,.52);color:#fff">65%</td><td style="background:rgba(42,120,214,.50);color:#fff">62%</td><td style="background:rgba(42,120,214,.71);color:#fff">89%</td><td style="background:rgba(42,120,214,.70);color:#fff">87%</td><td style="background:rgba(42,120,214,.35)">44%</td></tr>
+        <tr><td style="text-align:left"><b>6–10</b></td><td class="n">452</td>
+          <td style="background:rgba(30,41,59,.08);font-weight:700">10%</td><td style="background:rgba(42,120,214,.30)">37%</td><td style="background:rgba(42,120,214,.47);color:#fff">59%</td><td style="background:rgba(42,120,214,.76);color:#fff">95%</td><td style="background:rgba(42,120,214,.70);color:#fff">88%</td><td style="background:rgba(42,120,214,.18)">22%</td></tr>
+        <tr><td style="text-align:left"><b>11+</b></td><td class="n">631</td>
+          <td style="background:rgba(30,41,59,.03);font-weight:700">4%</td><td style="background:rgba(42,120,214,.04)">5%</td><td style="background:rgba(42,120,214,.42)">52%</td><td style="background:rgba(42,120,214,.75);color:#fff">94%</td><td style="background:rgba(42,120,214,.70);color:#fff">88%</td><td style="background:rgba(42,120,214,.03)">3%</td></tr>
+      </table>
+      <p class="small" style="font-size:16px;margin:10px 0 0">Longe, quase nunca há relação. O P2 aprendeu isso com a regra <code>lf_far</code>; o LLM quase não liga para a distância, e os estudantes ligam menos ainda.</p>
+    </div>
+    <div>
+      <div class="sec">Negação: pares negados que viram relação</div>
+      <div class="legend" style="margin-bottom:8px"><span><span class="sw b-dark"></span>com entidade negada (118)</span><span><span class="sw b-gray"></span>demais pares</span></div>
+      <div style="display:grid;grid-template-columns:118px 1fr;row-gap:7px;column-gap:10px;align-items:center;font-size:16px">
+        <!-- escala: 100% = 230 px -->
+        <div style="text-align:right"><b>gabarito</b></div>
+        <div><div style="display:flex;align-items:center;gap:6px"><div class="bar b-dark" style="width:17px;height:13px"></div><span class="tab" style="font-size:15px"><b>7,6%</b></span></div><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><div class="bar b-gray" style="width:59px;height:13px"></div><span class="tab muted" style="font-size:15px">25,5%</span></div></div>
+        <div style="text-align:right">P2</div>
+        <div><div style="display:flex;align-items:center;gap:6px"><div class="bar b-dark" style="width:113px;height:13px"></div><span class="tab" style="font-size:15px"><b>49%</b></span></div><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><div class="bar b-gray" style="width:109px;height:13px"></div><span class="tab muted" style="font-size:15px">48%</span></div></div>
+        <div style="text-align:right">LLM few</div>
+        <div><div style="display:flex;align-items:center;gap:6px"><div class="bar b-dark" style="width:88px;height:13px"></div><span class="tab" style="font-size:15px"><b>38%</b></span></div><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><div class="bar b-gray" style="width:145px;height:13px"></div><span class="tab muted" style="font-size:15px">63%</span></div></div>
+        <div style="text-align:right">BiomedBERT</div>
+        <div><div style="display:flex;align-items:center;gap:6px"><div class="bar b-dark" style="width:90px;height:13px"></div><span class="tab" style="font-size:15px"><b>39%</b></span></div><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><div class="bar b-gray" style="width:208px;height:13px"></div><span class="tab muted" style="font-size:15px">91%</span></div></div>
+        <div style="text-align:right"><b>P2 ∩ LLM</b></div>
+        <div><div style="display:flex;align-items:center;gap:6px"><div class="bar b-dark" style="width:47px;height:13px"></div><span class="tab" style="font-size:15px"><b>20%</b></span></div><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><div class="bar b-gray" style="width:79px;height:13px"></div><span class="tab muted" style="font-size:15px">34%</span></div></div>
+      </div>
+      <p class="small" style="font-size:16px;margin:10px 0 0">O P2 é insensível à negação. O LLM lê a frase, e o BiomedBERT aprendeu isso com ele.</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center">
+    <div>
+      <p class="small" style="margin:0 0 6px"><b>P2 ∩ LLM:</b> só cria relação quando o P2 <b>e</b> o LLM dizem que há relação, com o rótulo do LLM. A distância vem do P2, a leitura da frase vem do LLM. Kappa entre os dois nos 636 pares de teste: 0,33.</p>
+      <p class="small" style="margin:0;color:#92400e"><b>Post-hoc:</b> a regra foi escolhida olhando o gabarito, então o ganho é otimista e precisa ser confirmado em outro conjunto.</p>
+    </div>
+    <div style="text-align:right;white-space:nowrap">
+      <div style="font-size:38px;font-weight:800;line-height:1">0,623</div>
+      <div class="tiny" style="color:#334155">F1 [0,59–0,66] · P 0,54 · R 0,74</div>
+      <div class="tiny">P2 sozinho: 0,558 · P 0,42</div>
+    </div>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Análise · 7/11</span></footer>
+</section>
+
+<!-- ============================== 8. Grafo + PrimeKG ============================== -->
+<section class="slide">
+  <div class="kicker">Grafo agregado · PrimeKG</div>
+  <h1>No PrimeKG, os grafos mal superam a coocorrência</h1>
+  <p class="small" style="margin-bottom:16px">Cada extrator gera um grafo sobre os 39.596 pares: as relações viram arestas entre conceitos MeSH (<i>Appendicitis –LOCATED_IN→ Appendix</i>), agregadas nos 3.482 casos de treino, com nº de casos, confiança, frase de exemplo e selo PrimeKG. Os 3.687 nós são os mesmos em todos. O LLM fica de fora: rotulou só 5.000 pares.</p>
+  <div style="display:grid;grid-template-columns:150px 250px 1fr 1fr;column-gap:22px;row-gap:0;align-items:center;font-size:16px">
+    <div></div>
+    <div class="sec" style="margin:0 0 8px">Arestas <span style="text-transform:none;letter-spacing:0;font-weight:500">(escuro: em ≥ 2 casos)</span></div>
+    <div class="sec" style="margin:0 0 8px"><code style="text-transform:none">TREATED_BY</code> no PrimeKG [IC 95%]</div>
+    <div class="sec" style="margin:0 0 8px">só arestas em ≥ 2 casos</div>
+  </div>
+  <div id="kgchart" style="display:grid;grid-template-columns:150px 250px 1fr 1fr;column-gap:22px;row-gap:12px;align-items:center;font-size:16px;position:relative">
+    <!-- arestas: 20.000 = 190 px ; PrimeKG: 70% = 230 px -->
+    <div style="text-align:right;color:#475569">Coocorrência <span class="tiny">(base)</span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div style="position:relative;width:183px;height:20px"><div class="bar" style="position:absolute;width:183px;height:20px;background:#dbe2ea"></div><div class="bar b-mid" style="position:absolute;width:42px;height:20px;border-radius:0"></div></div><span class="tab" style="font-size:15px">19.221</span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-mid" style="width:75px;height:20px"></div><span class="tab" style="font-size:15px"><b>22,7%</b> <span class="muted">[19,1–26,9] · 444</span></span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-mid" style="width:140px;height:20px"></div><span class="tab" style="font-size:15px"><b>42,5%</b> <span class="muted">· 80</span></span></div>
+
+    <div style="text-align:right">P1 regras</div>
+    <div style="display:flex;align-items:center;gap:7px"><div style="position:relative;width:143px;height:20px"><div class="bar" style="position:absolute;width:143px;height:20px;background:#b9d3f2"></div><div class="bar b-blue" style="position:absolute;width:33px;height:20px;border-radius:0"></div></div><span class="tab" style="font-size:15px">15.072</span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:100px;height:20px"></div><span class="tab" style="font-size:15px"><b>30,3%</b> <span class="muted">[24,8–36,4] · 238</span></span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:199px;height:20px"></div><span class="tab" style="font-size:15px"><b>60,6%</b> <span class="muted">· 33</span></span></div>
+
+    <div style="text-align:right">P2 LogReg</div>
+    <div style="display:flex;align-items:center;gap:7px"><div style="position:relative;width:101px;height:20px"><div class="bar" style="position:absolute;width:101px;height:20px;background:#b9d3f2"></div><div class="bar b-blue" style="position:absolute;width:21px;height:20px;border-radius:0"></div></div><span class="tab" style="font-size:15px">10.655</span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:86px;height:20px"></div><span class="tab" style="font-size:15px"><b>26,2%</b> <span class="muted">[21,7–31,3] · 320</span></span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:177px;height:20px"></div><span class="tab" style="font-size:15px"><b>53,8%</b> <span class="muted">· 52</span></span></div>
+
+    <div style="text-align:right">P3 LogReg</div>
+    <div style="display:flex;align-items:center;gap:7px"><div style="position:relative;width:152px;height:20px"><div class="bar" style="position:absolute;width:152px;height:20px;background:#b9d3f2"></div><div class="bar b-blue" style="position:absolute;width:33px;height:20px;border-radius:0"></div></div><span class="tab" style="font-size:15px">16.046</span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:79px;height:20px"></div><span class="tab" style="font-size:15px"><b>23,9%</b> <span class="muted">[20,1–28,2] · 418</span></span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:147px;height:20px"></div><span class="tab" style="font-size:15px"><b>44,7%</b> <span class="muted">· 76</span></span></div>
+
+    <div style="text-align:right">P3 BiomedBERT</div>
+    <div style="display:flex;align-items:center;gap:7px"><div style="position:relative;width:107px;height:20px"><div class="bar" style="position:absolute;width:107px;height:20px;background:#b9d3f2"></div><div class="bar b-blue" style="position:absolute;width:25px;height:20px;border-radius:0"></div></div><span class="tab" style="font-size:15px">11.217</span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:84px;height:20px"></div><span class="tab" style="font-size:15px"><b>25,6%</b> <span class="muted">[21,5–30,2] · 383</span></span></div>
+    <div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:157px;height:20px"></div><span class="tab" style="font-size:15px"><b>47,9%</b> <span class="muted">· 71</span></span></div>
+  </div>
+  <p class="tiny" style="margin:8px 0 18px;padding-left:172px">% das arestas que o PrimeKG consegue julgar (as duas pontas existem nele); depois do ponto, quantas são julgáveis.</p>
+  <div class="grid2" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
+    <div class="card" style="padding:14px 18px"><p class="small" style="margin:0"><b>Sinal fraco.</b> Todos ficam um pouco acima da coocorrência (22,7%), mas os ICs se sobrepõem.</p></div>
+    <div class="card" style="padding:14px 18px"><p class="small" style="margin:0"><b>A frequência pesa mais:</b> arestas vistas em ≥ 2 casos são confirmadas cerca de <b>2×</b> mais, em qualquer grafo.</p></div>
+    <div class="card" style="padding:14px 18px"><p class="small" style="margin:0"><b><code>SUPPORTS</code>:</b> ninguém se afasta da taxa base (25,6–29,6% no PrimeKG).</p></div>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Grafo · 8/11</span></footer>
+</section>
+
+<!-- ============================== 9. Aplicação ============================== -->
+<section class="slide">
+  <div class="kicker">Aplicação · explorador clínico</div>
+  <h1>O grafo agregado, consultado por doença e por caso novo</h1>
+  <div style="display:grid;grid-template-columns:650px 1fr;column-gap:26px;row-gap:12px;align-items:start">
+    <!-- recorte: x 8–1000, y 140–444 da imagem de 1500 px; escala 0,655 -->
+    <div class="crop" style="width:650px;height:192px"><img src="../images/app_por_diagnostico.png" style="width:983px;left:-5px;top:-92px"></div>
+    <div>
+      <h3 style="font-size:19px;margin:0 0 6px;display:flex;align-items:center"><span class="num">1</span>Por diagnóstico</h3>
+      <p class="small" style="font-size:16px;margin:0">Uma das 435 doenças (≥ 3 casos) num dos 4 grafos: exames (<code>CONFIRMS</code>/<code>REVEALS</code>/<code>EXCLUDES</code>), tratamentos, sintomas e sítios, com nº de casos, confiança, frase de evidência e selo PrimeKG.</p>
+    </div>
+    <!-- recorte: x 15–1050, y 435–753; escala 0,628 -->
+    <div class="crop" style="width:650px;height:192px"><img src="../images/app_modo_diagnostico.png" style="width:942px;left:-9px;top:-273px"></div>
+    <div>
+      <h3 style="font-size:19px;margin:0 0 6px;display:flex;align-items:center"><span class="num">2</span>Modo diagnóstico</h3>
+      <p class="small" style="font-size:16px;margin:0">Um dos 200 casos novos, diagnósticos escondidos. Cada método propõe 5 doenças a partir dos achados; <b>"Revelar diagnóstico"</b> mostra o gabarito e marca os acertos. Embaixo, os caminhos achado → sugestão no grafo.</p>
+    </div>
+    <p class="tiny" style="margin:0">Acima, o caso PMC3240924_01 (gabarito <i>Appendicitis</i>): o BiomedBERT põe a apendicite em 3º, puxada por <i>Appendicitis –LOCATED_IN→ Appendix</i> (6 casos de treino).</p>
+    <div>
+      <h3 style="font-size:19px;margin:0 0 4px;display:flex;align-items:center"><span class="num">3</span>Comparador P1 × P2 × P3</h3>
+      <p class="small" style="font-size:16px;margin:0">Os 56 casos do P1 em 5 sistemas, lado a lado ou em modo diferença.</p>
+    </div>
+  </div>
+  <p class="small" style="font-size:15px;margin:10px 0 0;color:#475569">Online: <span class="mono" style="color:#1d4ed8;font-size:14.5px">htmlpreview.github.io/?https://github.com/mateusfarhaa/NLP-Projeto3-V2/blob/main/assets/app/index.html</span></p>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Aplicação · 9/11</span></footer>
+</section>
+
+<!-- ============================== 10. Modo diagnóstico ============================== -->
+<section class="slide">
+  <div class="kicker">Modo diagnóstico · 200 casos novos</div>
+  <h1>O LLM sozinho acerta o dobro; com o grafo, ele piorou</h1>
+  <div style="display:grid;grid-template-columns:594px 1fr;gap:26px">
+    <div>
+      <div class="legend" style="margin-bottom:10px"><span><span class="sw b-mid"></span>linha de base</span><span><span class="sw b-blue"></span>grafo extraído</span><span><span class="sw b-green"></span>LLM</span></div>
+      <div style="display:grid;grid-template-columns:175px 345px 50px;row-gap:8px;column-gap:12px;align-items:center;font-size:16px">
+        <!-- escala: 1% = 4 px -->
+        <div></div><div class="sec" style="margin:0">hit@5 pela árvore MeSH</div><div class="sec" style="margin:0;text-align:right">hit@1</div>
+        <div style="text-align:right">Popularidade</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-mid" style="width:36px;height:20px"></div><span class="tab" style="font-size:15px"><b>9,0%</b></span></div><div class="tab" style="text-align:right;font-size:15px">0,0%</div>
+        <div style="text-align:right">Coocorrência</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-mid" style="width:112px;height:20px"></div><span class="tab" style="font-size:15px"><b>28,0%</b></span></div><div class="tab" style="text-align:right;font-size:15px">8,5%</div>
+        <div style="text-align:right">P1 regras</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:106px;height:20px"></div><span class="tab" style="font-size:15px"><b>26,5%</b></span></div><div class="tab" style="text-align:right;font-size:15px">8,0%</div>
+        <div style="text-align:right">P2 LogReg</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:98px;height:20px"></div><span class="tab" style="font-size:15px"><b>24,5%</b></span></div><div class="tab" style="text-align:right;font-size:15px">6,0%</div>
+        <div style="text-align:right">P3 LogReg</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:104px;height:20px"></div><span class="tab" style="font-size:15px"><b>26,0%</b></span></div><div class="tab" style="text-align:right;font-size:15px">6,5%</div>
+        <div style="text-align:right">P3 BiomedBERT</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-blue" style="width:118px;height:20px"></div><span class="tab" style="font-size:15px"><b>29,5%</b> <span class="muted">[23,5–36,0]</span></span></div><div class="tab" style="text-align:right;font-size:15px">7,5%</div>
+        <div style="text-align:right;font-weight:700">LLM sozinho</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-green" style="width:234px;height:20px"></div><span class="tab" style="font-size:15px;white-space:nowrap"><b>58,5%</b> <span class="muted">[52–65]</span></span></div><div class="tab" style="text-align:right;font-size:15px"><b>26,5%</b></div>
+        <div style="text-align:right">LLM reordena o grafo</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-green" style="width:128px;height:20px"></div><span class="tab" style="font-size:15px"><b>32,0%</b></span></div><div class="tab" style="text-align:right;font-size:15px">13,5%</div>
+        <div style="text-align:right">LLM + dicas do grafo</div><div style="display:flex;align-items:center;gap:7px"><div class="bar b-green" style="width:140px;height:20px"></div><span class="tab" style="font-size:15px"><b>35,0%</b></span></div><div class="tab" style="text-align:right;font-size:15px">21,5%</div>
+      </div>
+      <p class="tiny" style="margin:10px 0 0">hit@k: uma doença do gabarito (<i>major_mesh_terms</i>), ou um ancestral/descendente dela na árvore MeSH, entre as k primeiras. O LLM recebe os mesmos achados, mais idade e sexo, sem o texto do caso. O grafo dado ao LLM é o de coocorrência.</p>
+    </div>
+    <div>
+      <p class="small" style="font-size:16px;margin:0 0 7px"><b>Os grafos empatam</b> (24,5–29,5%), coocorrência pura incluída: cortar arestas não ajudou.</p>
+      <p class="small" style="font-size:16px;margin:0 0 7px"><b>O LLM sozinho vence</b> com os mesmos achados: a vantagem é o conhecimento médico do modelo.</p>
+      <p class="small" style="font-size:16px;margin:0 0 10px"><b>Aposta que falhou: o grafo como contexto</b> (estilo GraphRAG). Com dicas, <b>95,6%</b> das respostas saíram da lista do grafo (ancoragem): perdeu <b>62</b> acertos e ganhou <b>15</b>.</p>
+      <div class="card" style="padding:12px 14px">
+        <p class="small" style="font-size:15px;margin:0 0 6px;line-height:1.55"><b>PMC10362649_01</b> · mulher, 56 anos · achados: <span class="chip anat" style="font-size:14px">Median Nerve</span> <span class="chip anat" style="font-size:14px">Thumb</span> <span class="chip anat" style="font-size:14px">Pituitary Gland</span> <span class="chip exam" style="font-size:14px">Glucose Tolerance Test</span> <span class="chip symp" style="font-size:14px">Hypertrophy</span> <span class="chip anat" style="font-size:14px">Knee</span> ...</p>
+        <p class="small" style="font-size:15px;margin:0 0 6px">Gabarito: <b>Acromegaly</b>, <b>Carpal Tunnel Syndrome</b></p>
+        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:10px;font-size:15px;line-height:1.4">
+          <div><div class="sec" style="font-size:13.5px;margin-bottom:2px;color:#15803d">LLM sozinho</div>1 Carpal Tunnel Syndrome <span class="ok">✓</span><br>2 Acromegaly <span class="ok">✓</span><br>3 Diabetes Mellitus</div>
+          <div><div class="sec" style="font-size:13.5px;margin-bottom:2px;color:#b91c1c">LLM + dicas</div>1 Osteoarthritis<br>2 Arthritis<br>3 Diabetic Foot <span class="muted">...</span></div>
+        </div>
+        <p class="tiny" style="margin:6px 0 0">As 5 com dicas vêm da lista do grafo, que põe Osteoarthritis em 1º pela coocorrência com <i>Knee</i> (14 casos).</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Modo diagnóstico · 10/11</span></footer>
+</section>
+
+<!-- ============================== 11. Fechamento ============================== -->
+<section class="slide">
+  <div class="kicker">Fechamento</div>
+  <h1>Não supera, complementa; na aplicação, o LLM sozinho vence</h1>
+  <div class="grid4" style="gap:14px">
+    <div class="card" style="padding:12px 15px;border-top:5px solid #b91c1c"><div class="sec" style="margin-bottom:4px">Supera as regras?</div><p class="small" style="font-size:16.5px;margin:0"><b>Não, no gabarito humano.</b> P2 0,558; LLM 0,501; estudantes <span style="white-space:nowrap">0,41–0,43</span>. A perda vem do rótulo.</p></div>
+    <div class="card" style="padding:12px 15px;border-top:5px solid #15803d"><div class="sec" style="margin-bottom:4px">Complementa?</div><p class="small" style="font-size:16.5px;margin:0"><b>Sim.</b> Erram em lugares diferentes: P2 ∩ LLM chega a 0,623 e corta a negação para 20% <span class="muted">(post-hoc)</span>.</p></div>
+    <div class="card" style="padding:12px 15px;border-top:5px solid #94a3b8"><div class="sec" style="margin-bottom:4px">Onde o LLM vence?</div><p class="small" style="font-size:16.5px;margin:0"><b>No silver</b> (0,821), enviesado. Mas corrige um ponto cego real: <code>PERFORMED_ON</code> 0,35 → 0,80.</p></div>
+    <div class="card" style="padding:12px 15px;border-top:5px solid #b91c1c"><div class="sec" style="margin-bottom:4px">E a aplicação?</div><p class="small" style="font-size:16.5px;margin:0"><b>O LLM sozinho vence:</b> hit@5 de 58,5% contra <span style="white-space:nowrap">24,5–29,5%</span> dos grafos. Com o grafo, caiu para <span style="white-space:nowrap">32–35%</span>.</p></div>
+  </div>
+  <p class="tiny" style="margin:10px 0 0;color:#475569"><b style="color:#1e293b">O LLM combinado com:</b> destilação para a LogReg de N-gramas do P2 e para o BiomedBERT · interseção com o classificador do P2 · grafo como contexto (GraphRAG) · MeSH e PrimeKG na avaliação.</p>
+  <div class="sec" style="margin:10px 0 4px">Limitações → próximos passos</div>
+  <table class="t tight" style="font-size:16px">
+    <tr><td style="width:46%"><b>Gabaritos imperfeitos:</b> MACCROBAT com outro estilo e convenção; silver enviesado; PrimeKG casa só por nome.</td><td style="color:#1d4ed8">→ anotação por especialista de uma amostra do MultiCaRe.</td></tr>
+    <tr><td><b>Um LLM e um prompt por método;</b> destilação só com o rótulo (a API não dá probabilidades).</td><td style="color:#1d4ed8">→ outros modelos; prompt que trate distância e convenção; rótulos com incerteza.</td></tr>
+    <tr><td><b>Decisões post-hoc:</b> P2 ∩ LLM, o modo "dicas" e o grafo dado ao LLM.</td><td style="color:#1d4ed8">→ confirmar nos 136 relatos do MACCROBAT que não usamos.</td></tr>
+    <tr><td><b>Só dentro da frase</b> e NER do P1, como no P2.</td><td style="color:#1d4ed8">→ pares entre frases vizinhas; NER revisado.</td></tr>
+  </table>
+  <p class="tiny" style="margin:10px 0 0;color:#475569"><b style="color:#1e293b">Uso de LLM:</b> Gemini 3.5 Flash-Lite como professor, extrator direto e base do modo diagnóstico; BiomedBERT como estudante. Claude Code escreveu código e análises sob revisão da equipe. O silver do P2 foi pré-anotado por um LLM (Claude).</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+    <div style="font-size:34px;font-weight:700">Obrigado</div>
+    <span style="display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-weight:700;font-size:21px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 18px">github.com/mateusfarhaa/NLP-Projeto3-V2</span>
+  </div>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Fechamento · 11/11</span></footer>
+</section>
+
+<!-- ============================== A. Referências ============================== -->
+<section class="slide">
+  <div class="kicker">Apêndice</div>
+  <h1>Referências</h1>
+  <ul style="margin:0;padding-left:22px;font-size:16px;line-height:1.38;color:#334155">
+    <li style="margin-bottom:6px">Nievas Offidani, M. et al. (2025). An Open-Source Clinical Case Dataset for Medical Image Classification and Multimodal AI Applications. <i>Data</i>, 10(8), 123.</li>
+    <li style="margin-bottom:6px">Caufield, J. H. et al. (2019). A Comprehensive Typing System for Information Extraction from Clinical Narratives. <i>medRxiv</i>. Dataset MACCROBAT (figshare 9764942).</li>
+    <li style="margin-bottom:6px">Chandak, P., Huang, K., &amp; Zitnik, M. (2023). Building a knowledge graph to enable precision medicine. <i>Scientific Data</i>, 10, 67.</li>
+    <li style="margin-bottom:6px">Gu, Y. et al. (2021). Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing. <i>ACM Trans. Computing for Healthcare</i>, 3(1).</li>
+    <li style="margin-bottom:6px">Baldini Soares, L. et al. (2019). Matching the Blanks: Distributional Similarity for Relation Learning. <i>ACL 2019</i>, 2895–2905.</li>
+    <li style="margin-bottom:6px">Wang, S. et al. (2021). Want To Reduce Labeling Cost? GPT-3 Can Help. <i>Findings of EMNLP 2021</i>.</li>
+    <li style="margin-bottom:6px">Gilardi, F., Alizadeh, M., &amp; Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. <i>PNAS</i>, 120(30).</li>
+    <li style="margin-bottom:6px">Jimenez Gutierrez, B. et al. (2022). Thinking about GPT-3 In-Context Learning for Biomedical IE? Think Again. <i>Findings of EMNLP 2022</i>.</li>
+    <li style="margin-bottom:6px">Hinton, G., Vinyals, O., &amp; Dean, J. (2015). Distilling the Knowledge in a Neural Network. <i>arXiv:1503.02531</i>.</li>
+    <li style="margin-bottom:6px">Ratner, A. et al. (2017). Snorkel: Rapid Training Data Creation with Weak Supervision. <i>Proc. VLDB Endowment</i>, 11(3), 269–282.</li>
+    <li style="margin-bottom:6px">Edge, D. et al. (2024). From Local to Global: A Graph RAG Approach to Query-Focused Summarization. <i>arXiv:2404.16130</i>.</li>
+    <li style="margin-bottom:6px">U.S. National Library of Medicine. Medical Subject Headings (MeSH 2025) · Google. Gemini API.</li>
+    <li style="margin-bottom:6px">Projetos anteriores da equipe: P1 github.com/jrsbr/NLP-Projeto1 · P2 github.com/lucas-lembo/NLP-Projeto2</li>
+    <li style="margin-bottom:6px">Explorador clínico: htmlpreview.github.io/?https://github.com/mateusfarhaa/NLP-Projeto3-V2/blob/main/assets/app/index.html</li>
+  </ul>
+  <footer><span>NLP-Projeto 3 · github.com/mateusfarhaa/NLP-Projeto3-V2</span><span>Referências</span></footer>
+</section>
+
+</body>
+</html>

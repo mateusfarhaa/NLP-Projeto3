@@ -1,0 +1,9 @@
+system,n_negated,positive_negated,share_negated,share_not_negated,precision_negated
+gold,118,9,0.076,0.255,1.0
+p1_rules,118,107,0.907,0.978,0.075
+p2_logreg,118,58,0.492,0.476,0.121
+p2_logreg_5k,118,65,0.551,0.486,0.108
+llm_zero,118,48,0.407,0.719,0.167
+llm_few,118,45,0.381,0.63,0.156
+logreg_llm,118,91,0.771,0.944,0.088
+biomedbert,118,46,0.39,0.906,0.109
